@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#BB0000">
+<title>Buy Now or Wait?</title>
+<link rel="icon" type="image/png" href="red1-logo.png">
+<link rel="apple-touch-icon" href="red1-logo.png">
+<style>
+  :root {
+    --red: #BB0000;
+    --red-dark: #8E0000;
+    --red-soft: #FBEAEA;
+    --black: #111111;
+    --gray: #5F5F5F;
+    --line: #E3E3E3;
+    --bg: #F6F6F6;
+    --white: #FFFFFF;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--black);
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  header.brand {
+    background: var(--black);
+    color: var(--white);
+    padding: calc(14px + env(safe-area-inset-top)) 16px 14px;
+    display: flex; align-items: center; gap: 12px;
+    border-bottom: 4px solid var(--red);
+  }
+  .logo {
+    background: var(--red); color: var(--white);
+    font-weight: 900; letter-spacing: .5px;
+    border-radius: 8px; padding: 6px 10px; font-size: 15px; line-height: 1.1;
+    text-align: center; flex-shrink: 0;
+  }
+  .logo small { display: block; font-size: 9px; font-weight: 700; letter-spacing: 2px; }
+  .logo.has-img { background: transparent; padding: 0; }
+  .logo img { display: block; width: 46px; height: 46px; }
+  .agent { font-size: 14px; }
+  .agent b { display: block; font-size: 16px; }
+  .agent span { color: #CFCFCF; font-size: 12px; }
+  main { max-width: 640px; margin: 0 auto; padding: 18px 16px 40px; }
+  .card {
+    background: var(--white); border-radius: var(--radius);
+    padding: 22px 18px; box-shadow: 0 1px 3px rgba(0,0,0,.06);
+    margin-bottom: 16px;
+  }
+  .eyebrow { color: var(--red); font-weight: 800; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; margin: 0 0 6px; }
+  h1 { font-size: 30px; line-height: 1.15; margin: 0 0 10px; }
+  h1 .accent { color: var(--red); }
+  h2 { font-size: 22px; line-height: 1.25; margin: 0 0 8px; }
+  h3 { font-size: 16px; margin: 0 0 8px; }
+  p { margin: 0 0 12px; }
+  .muted { color: var(--gray); font-size: 14px; }
+  .tiny { color: var(--gray); font-size: 12px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+  .pill { background: var(--red-soft); color: var(--red-dark); border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 600; }
+  button { font: inherit; cursor: pointer; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    border: 0; border-radius: 12px; padding: 14px 20px; font-weight: 700; font-size: 16px;
+    min-height: 48px; text-decoration: none;
+  }
+  .btn-primary { background: var(--red); color: var(--white); }
+  .btn-primary:active { background: var(--red-dark); }
+  .btn-primary:disabled { background: #D9A3A3; cursor: not-allowed; }
+  .btn-dark { background: var(--black); color: var(--white); }
+  .btn-ghost { background: transparent; color: var(--black); border: 1.5px solid var(--line); }
+  .btn-block { width: 100%; }
+  .progress-wrap { margin-bottom: 14px; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--gray); letter-spacing: 1px; text-transform: uppercase; }
+  .progress { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; margin-top: 6px; }
+  .progress > div { height: 100%; background: var(--red); width: 0; transition: width .3s; }
+  .choices { display: grid; gap: 10px; margin: 14px 0; }
+  .choices.two { grid-template-columns: 1fr 1fr; }
+  .choices.four { grid-template-columns: repeat(4, 1fr); }
+  .choice {
+    background: var(--white); border: 1.5px solid var(--line); border-radius: 12px;
+    padding: 13px 14px; text-align: left; font-size: 15px; font-weight: 600; color: var(--black);
+    min-height: 48px;
+  }
+  .choices.four .choice { text-align: center; padding: 12px 6px; }
+  .choice[aria-pressed="true"] { border-color: var(--red); background: var(--red-soft); color: var(--red-dark); }
+  .choice[aria-pressed="true"]::before { content: "✓ "; }
+  .choices.four .choice[aria-pressed="true"]::before { content: ""; }
+  label.field { display: block; font-weight: 700; font-size: 14px; margin: 16px 0 6px; }
+  .input-row { display: flex; align-items: center; border: 1.5px solid var(--line); border-radius: 12px; background: var(--white); padding: 0 12px; }
+  .input-row:focus-within { border-color: var(--red); }
+  .input-row span { color: var(--gray); font-weight: 700; }
+  .input-row input { border: 0; outline: 0; font: inherit; font-size: 18px; font-weight: 700; padding: 12px 6px; width: 100%; background: transparent; color: var(--black); }
+  input[type=range] { width: 100%; accent-color: var(--red); margin: 10px 0 2px; }
+  .seg { display: inline-flex; border: 1.5px solid var(--line); border-radius: 10px; overflow: hidden; margin-top: 4px; }
+  .seg button { border: 0; background: var(--white); padding: 8px 14px; font-weight: 700; font-size: 14px; }
+  .seg button[aria-pressed="true"] { background: var(--black); color: var(--white); }
+  .hint { color: var(--gray); font-size: 13px; margin-top: 6px; }
+  .nav { display: flex; gap: 10px; margin-top: 20px; }
+  .nav .btn-primary { flex: 1; }
+  .hidden { display: none !important; }
+  .verdict { border-left: 6px solid var(--red); }
+  .verdict.wait { border-left-color: var(--black); }
+  .assume { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .assume div { background: var(--bg); border-radius: 10px; padding: 10px; }
+  .assume small { display: block; color: var(--gray); font-size: 12px; }
+  .assume b { font-size: 16px; }
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .col { border-radius: 12px; padding: 14px 12px; border: 1.5px solid var(--line); }
+  .col.now { border-color: var(--red); }
+  .col h3 { font-size: 14px; text-transform: uppercase; letter-spacing: 1px; }
+  .col.now h3 { color: var(--red); }
+  .row { display: flex; justify-content: space-between; font-size: 14px; padding: 4px 0; border-bottom: 1px dashed var(--line); gap: 6px; }
+  .row:last-of-type { border-bottom: 0; }
+  .row span { color: var(--gray); }
+  .big { font-size: 26px; font-weight: 800; margin-top: 8px; }
+  .big small { font-size: 13px; color: var(--gray); font-weight: 600; }
+  .scen { display: grid; gap: 10px; }
+  .scen div { background: var(--bg); border-radius: 10px; padding: 12px; }
+  .scen b { font-size: 18px; }
+  .up { color: var(--red); font-weight: 700; }
+  .down { color: #1B7F3B; font-weight: 700; }
+  details { margin-top: 6px; }
+  summary { font-weight: 700; cursor: pointer; padding: 6px 0; color: var(--red); }
+  .contact { background: var(--black); color: var(--white); }
+  .contact .muted { color: #CFCFCF; }
+  .contact-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+  .contact-actions .btn { padding: 12px 6px; font-size: 14px; }
+  footer { font-size: 12px; color: var(--gray); padding: 0 4px; }
+  @media (max-width: 380px) {
+    h1 { font-size: 26px; }
+    .compare { grid-template-columns: 1fr; }
+    .choices.four { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="brand">
+  <div class="logo" id="logo">RED 1<small>REALTY</small></div>
+  <div class="agent">
+    <b id="agentName">Will Gagnon</b>
+    <span id="agentTitle">REALTOR® · Red 1 Realty</span>
+  </div>
+</header>
+
+<main>
+  <!-- INTRO -->
+  <section id="intro" class="card">
+    <p class="eyebrow">Buy Now or Wait? Calculator</p>
+    <h1>Thinking about waiting to buy? <span class="accent">Check the math first.</span></h1>
+    <p>Enter what you expect rates and prices to do. We'll set buying now next to buying later so you can see the monthly cost, what you'd spend while you wait, and what you'd put off.</p>
+    <div class="pills">
+      <span class="pill">Takes about 2 minutes</span>
+      <span class="pill">No sign-up needed</span>
+      <span class="pill">You choose the assumptions</span>
+    </div>
+    <button class="btn btn-primary btn-block" id="startBtn">Start the comparison</button>
+    <p class="tiny" style="margin-top:12px">Results follow the numbers you enter. Nobody, including this app, can predict future rates or home prices.</p>
+  </section>
+
+  <!-- WIZARD -->
+  <section id="wizard" class="card hidden">
+    <div class="progress-wrap">
+      <div class="progress-label"><span id="stepLabel">Step 1 of 6</span><span id="stepPct">17%</span></div>
+      <div class="progress"><div id="bar"></div></div>
+    </div>
+
+    <!-- Step 1 -->
+    <div class="step" data-step="1">
+      <p class="eyebrow">Your reason</p>
+      <h2>What are you waiting for?</h2>
+      <p class="muted">Pick every reason that applies.</p>
+      <div class="choices" data-multi="reasons">
+        <button class="choice" data-val="rates">Lower mortgage rates</button>
+        <button class="choice" data-val="prices">Lower home prices</button>
+        <button class="choice" data-val="certainty">A steadier job or finances</button>
+        <button class="choice" data-val="inventory">More homes to choose from</button>
+        <button class="choice" data-val="timing">It just doesn't feel like the right time</button>
+        <button class="choice" data-val="other">Something else</button>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="step" data-step="2">
+      <p class="eyebrow">The home</p>
+      <h2>What price range are you looking at?</h2>
+      <p class="muted">A ballpark is fine.</p>
+      <label class="field" for="price">Home price</label>
+      <div class="input-row"><span>$</span><input id="price" type="number" inputmode="numeric" value="300000" min="50000" step="5000"></div>
+      <input id="priceRange" type="range" min="50000" max="1500000" step="5000" value="300000" aria-label="Home price slider">
+
+      <label class="field">Down payment</label>
+      <div class="seg" id="downMode">
+        <button data-mode="pct" aria-pressed="true">Percent</button>
+        <button data-mode="amt" aria-pressed="false">Dollars</button>
+      </div>
+      <div id="downPctWrap">
+        <div class="choices four" data-single="downPct">
+          <button class="choice" data-val="3.5">3.5%</button>
+          <button class="choice" data-val="5">5%</button>
+          <button class="choice" data-val="10" aria-pressed="true">10%</button>
+          <button class="choice" data-val="20">20%</button>
+        </div>
+        <div class="input-row"><input id="downPctCustom" type="number" inputmode="decimal" placeholder="Other %" min="0" max="100" step="0.5" aria-label="Custom down payment percent"><span>%</span></div>
+      </div>
+      <div id="downAmtWrap" class="hidden" style="margin-top:12px">
+        <div class="input-row"><span>$</span><input id="downAmt" type="number" inputmode="numeric" value="30000" min="0" step="1000" aria-label="Down payment dollars"></div>
+      </div>
+      <p class="hint" id="downHint"></p>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="step" data-step="3">
+      <p class="eyebrow">Your timeline</p>
+      <h2>How long would you wait?</h2>
+      <div class="choices two" data-single="months">
+        <button class="choice" data-val="6">6 months</button>
+        <button class="choice" data-val="12" aria-pressed="true">12 months</button>
+        <button class="choice" data-val="18">18 months</button>
+        <button class="choice" data-val="24">24 months</button>
+      </div>
+      <label class="field">Where do you live now?</label>
+      <div class="choices two" data-single="housing">
+        <button class="choice" data-val="rent" aria-pressed="true">I rent</button>
+        <button class="choice" data-val="norent">I don't pay rent</button>
+      </div>
+      <div id="rentWrap">
+        <label class="field" for="rent">Monthly rent</label>
+        <div class="input-row"><span>$</span><input id="rent" type="number" inputmode="numeric" value="1500" min="0" step="50"></div>
+        <p class="hint">Rent isn't "wasted." It's what housing costs while you wait, so we show it for context.</p>
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="step" data-step="4">
+      <p class="eyebrow">Your predictions</p>
+      <h2>Where do you think rates and prices are headed?</h2>
+      <p class="muted">These are your guesses, not ours. Try a few to see how much they matter.</p>
+      <label class="field" for="rateNow">Today's rate (30-year fixed)</label>
+      <div class="input-row"><input id="rateNow" type="number" inputmode="decimal" step="0.05" min="2" max="12"><span>%</span></div>
+      <p class="hint" id="rateNote"></p>
+
+      <label class="field" for="rateLater">The rate you expect when you'd buy later</label>
+      <div class="input-row"><input id="rateLater" type="number" inputmode="decimal" step="0.05" min="2" max="12"><span>%</span></div>
+      <input id="rateLaterRange" type="range" min="3" max="10" step="0.05" aria-label="Future rate slider">
+
+      <label class="field">How much will home prices change while you wait?</label>
+      <div class="choices four" data-single="pricePreset">
+        <button class="choice" data-val="-5">−5%</button>
+        <button class="choice" data-val="0">Flat</button>
+        <button class="choice" data-val="3" aria-pressed="true">+3%</button>
+        <button class="choice" data-val="5">+5%</button>
+      </div>
+      <input id="priceChg" type="range" min="-15" max="15" step="1" value="3" aria-label="Price change slider">
+      <p class="hint" id="priceChgHint"></p>
+    </div>
+
+    <!-- Step 5 -->
+    <div class="step" data-step="5">
+      <p class="eyebrow">What matters to you</p>
+      <h2>What would make waiting worth it?</h2>
+      <label class="field">How much extra could you save each month while you wait?</label>
+      <div class="choices four" data-single="savings">
+        <button class="choice" data-val="0">$0</button>
+        <button class="choice" data-val="250" aria-pressed="true">$250</button>
+        <button class="choice" data-val="500">$500</button>
+        <button class="choice" data-val="1000">$1,000</button>
+      </div>
+      <div class="input-row"><span>$</span><input id="savingsCustom" type="number" inputmode="numeric" placeholder="Other amount" min="0" step="50" aria-label="Custom monthly savings"></div>
+      <label class="field" style="display:flex;gap:10px;align-items:center;font-weight:600">
+        <input type="checkbox" id="applySavings" checked style="width:20px;height:20px;accent-color:var(--red)">
+        Put those savings toward my down payment
+      </label>
+
+      <label class="field">How much lower would your payment need to be to make waiting worth it?</label>
+      <div class="choices four" data-single="threshold">
+        <button class="choice" data-val="100">$100</button>
+        <button class="choice" data-val="200" aria-pressed="true">$200</button>
+        <button class="choice" data-val="300">$300</button>
+        <button class="choice" data-val="500">$500</button>
+      </div>
+      <div class="input-row"><span>$</span><input id="thresholdCustom" type="number" inputmode="numeric" placeholder="Other amount per month" min="0" step="25" aria-label="Custom payment difference"></div>
+    </div>
+
+    <!-- Step 6 -->
+    <div class="step" data-step="6">
+      <p class="eyebrow">Your life</p>
+      <h2>What would owning a home give you?</h2>
+      <p class="muted">Pick up to three, or choose "mostly about the money."</p>
+      <div class="choices" data-multi="life" data-max="3">
+        <button class="choice" data-val="space for the family">Space for the family</button>
+        <button class="choice" data-val="a yard">A yard</button>
+        <button class="choice" data-val="a home office">A home office</button>
+        <button class="choice" data-val="more privacy">More privacy</button>
+        <button class="choice" data-val="room to host">Room to host friends and family</button>
+        <button class="choice" data-val="room for pets">Room for pets</button>
+        <button class="choice" data-val="a garage or workshop">A garage or workshop</button>
+        <button class="choice" data-val="leaving apartment living">Leaving apartment living behind</button>
+        <button class="choice" data-val="putting down roots">Putting down roots</button>
+        <button class="choice" data-val="making the place your own">Making the place your own</button>
+      </div>
+      <p class="hint" id="lifeCount">0 of 3 picked</p>
+      <div class="choices">
+        <button class="choice" id="moneyOnly">It's mostly about the money</button>
+      </div>
+    </div>
+
+    <div class="nav">
+      <button class="btn btn-ghost" id="backBtn">Back</button>
+      <button class="btn btn-primary" id="nextBtn">Continue</button>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results" class="hidden">
+    <div class="card verdict" id="verdictCard">
+      <p class="eyebrow">Your result</p>
+      <h2 id="verdictTitle"></h2>
+      <p id="verdictText"></p>
+      <p class="tiny">This comes from your assumptions and priorities. It isn't a market forecast or advice from <span class="agentNameInline"></span>.</p>
+    </div>
+
+    <div class="card">
+      <h3>Buy now vs. buy later</h3>
+      <div class="compare">
+        <div class="col now">
+          <h3>Buy now</h3>
+          <div class="row"><span>Price</span><b id="nPrice"></b></div>
+          <div class="row"><span>Down</span><b id="nDown"></b></div>
+          <div class="row"><span>Rate</span><b id="nRate"></b></div>
+          <div class="big" id="nPmt"></div>
+        </div>
+        <div class="col">
+          <h3 id="wHead">Wait</h3>
+          <div class="row"><span>Price</span><b id="wPrice"></b></div>
+          <div class="row"><span>Down</span><b id="wDown"></b></div>
+          <div class="row"><span>Rate</span><b id="wRate"></b></div>
+          <div class="big" id="wPmt"></div>
+        </div>
+      </div>
+      <p class="tiny" style="margin-top:10px">Monthly payments include estimated property taxes, homeowners insurance and mortgage insurance (when less than 20% down). The "later" column only happens if your predictions come true.</p>
+      <p id="diffLine" style="margin-top:8px"></p>
+    </div>
+
+    <div class="card">
+      <h3>While you wait</h3>
+      <div class="row"><span>Rent paid</span><b id="rentPaid"></b></div>
+      <div class="row"><span>Extra savings set aside</span><b id="saved"></b></div>
+      <div class="row"><span>Equity you could build by buying now</span><b id="equity"></b></div>
+      <p class="tiny" style="margin-top:8px">Equity estimate = loan principal paid down plus the price change you predicted, over the waiting period. It's for context only.</p>
+    </div>
+
+    <div class="card">
+      <h3>What would have to happen?</h3>
+      <p id="breakeven"></p>
+      <details open>
+        <summary>Try other scenarios</summary>
+        <div class="scen" id="scenarios"></div>
+      </details>
+    </div>
+
+    <div class="card">
+      <h3>The bottom line</h3>
+      <div id="narrative"></div>
+      <p class="muted"><b>Keep in mind:</b> if rates fall after you buy, refinancing might be an option. That's not guaranteed: it depends on qualifying, and it has closing costs. This calculator doesn't count on it.</p>
+    </div>
+
+    <div class="card contact">
+      <p class="eyebrow" style="color:#FF6B6B">Let's talk it through</p>
+      <h2>Questions about your numbers?</h2>
+      <p class="muted"><span class="agentNameInline"></span> can walk you through these estimates, connect you with a lender for a real quote, and show you homes in your price range.</p>
+      <div class="contact-actions">
+        <a class="btn btn-primary" id="callBtn">Call</a>
+        <a class="btn btn-primary" id="textBtn">Text</a>
+        <a class="btn btn-primary" id="emailBtn">Email</a>
+      </div>
+      <p class="tiny" style="color:#CFCFCF;margin-top:12px" id="contactLine"></p>
+    </div>
+
+    <div class="nav" style="margin-bottom:18px">
+      <button class="btn btn-ghost" id="editBtn">Change answers</button>
+      <button class="btn btn-dark" id="restartBtn" style="flex:1">Start over</button>
+    </div>
+  </section>
+
+  <footer>
+    <details>
+      <summary style="color:var(--gray)">Disclaimer</summary>
+      <p>This calculator is for education and planning only. It is not a loan quote, a loan approval, a market forecast, or financial, legal or tax advice. Payments are estimates based on a 30-year fixed loan and simple assumptions for property taxes, homeowners insurance and mortgage insurance. Your actual rate, payment and costs depend on your credit, the property, the loan program and the lender. Talk with a licensed lender before making a decision.</p>
+      <p id="brokerLine"></p>
+    </details>
+  </footer>
+</main>
+
+<script>
+/* ============================================================
+   EDIT THIS BLOCK to brand the app. Everything else reads from it.
+   ============================================================ */
+const CONFIG = {
+  agentName:   "Will Gagnon",
+  agentTitle:  "REALTOR® · Red 1 Realty · Working Smarter For You",
+  phone:       "614-571-4697",
+  email:       "wilgagnonrealtor@gmail.com",
+  brokerage:   "Red 1 Realty",
+  brokerLine:  "Will Gagnon, REALTOR® · Red 1 Realty · Columbus, Ohio · Equal Housing Opportunity",
+  // Red 1 logo, embedded so the file works on its own. To swap it, put an image path here instead.
+  logoUrl:     "data:image/png;base64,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",
+  // Today's rate default. Update when you rebuild the app.
+  currentRate: 7.21,
+  rateNote:    "Starting point: national 30-year fixed average (Freddie Mac PMMS), Nov 25, 2026. Change it to a quote you've been given.",
+  // Payment assumptions (annual % values)
+  taxRate:       1.10,   // property tax, % of home price per year
+  insuranceRate: 0.35,   // homeowners insurance, % of home price per year
+  pmiRate:       0.65,   // mortgage insurance, % of loan per year when down < 20%
+  termYears:     30,
+  // "Market doesn't move much" scenario: assumed price change over the wait
+  flatMarketPriceChange: 2
+};
+/* ============================================================ */
+
+const $ = (id) => document.getElementById(id);
+const money = (n) => (n < 0 ? "−$" : "$") + Math.round(Math.abs(n)).toLocaleString("en-US");
+const pct = (n) => (+n).toFixed(2).replace(/\.?0+$/, "") + "%";
+
+// ---------- State ----------
+const state = {
+  reasons: new Set(),
+  price: 300000,
+  downMode: "pct",
+  downPct: 10,
+  downAmt: 30000,
+  months: 12,
+  housing: "rent",
+  rent: 1500,
+  rateNow: CONFIG.currentRate,
+  rateLater: Math.max(3, +(CONFIG.currentRate - 0.5).toFixed(2)),
+  priceChg: 3,
+  savings: 250,
+  applySavings: true,
+  threshold: 200,
+  life: new Set(),
+  moneyOnly: false
+};
+
+// ---------- Branding ----------
+function applyBranding() {
+  $("agentName").textContent = CONFIG.agentName;
+  $("agentTitle").textContent = CONFIG.agentTitle;
+  document.querySelectorAll(".agentNameInline").forEach(e => e.textContent = CONFIG.agentName);
+  $("brokerLine").textContent = CONFIG.brokerLine;
+  $("rateNote").textContent = CONFIG.rateNote;
+  $("contactLine").textContent = CONFIG.agentName + " · " + CONFIG.phone + " · " + CONFIG.email + " · " + CONFIG.brokerage;
+  if (CONFIG.logoUrl) { $("logo").classList.add("has-img"); $("logo").innerHTML = '<img src="' + CONFIG.logoUrl + '" alt="' + CONFIG.brokerage + ' logo">'; }
+}
+
+// ---------- Math ----------
+function pAndI(loan, ratePct, years) {
+  const r = ratePct / 100 / 12, n = years * 12;
+  if (loan <= 0) return 0;
+  if (r === 0) return loan / n;
+  return loan * r / (1 - Math.pow(1 + r, -n));
+}
+function monthly(price, down, ratePct) {
+  const loan = Math.max(0, price - down);
+  const pi = pAndI(loan, ratePct, CONFIG.termYears);
+  const tax = price * CONFIG.taxRate / 100 / 12;
+  const ins = price * CONFIG.insuranceRate / 100 / 12;
+  const pmi = down / price < 0.2 ? loan * CONFIG.pmiRate / 100 / 12 : 0;
+  return { loan, pi, tax, ins, pmi, total: pi + tax + ins + pmi };
+}
+function principalPaid(loan, ratePct, months) {
+  const r = ratePct / 100 / 12, pmt = pAndI(loan, ratePct, CONFIG.termYears);
+  let bal = loan;
+  for (let i = 0; i < months; i++) bal -= (pmt - bal * r);
+  return loan - bal;
+}
+function downNow() {
+  return state.downMode === "pct" ? state.price * state.downPct / 100 : Math.min(state.downAmt, state.price);
+}
+function scenario(ratePct, chgPct) {
+  const dNow = downNow();
+  const now = monthly(state.price, dNow, state.rateNow);
+  const futPrice = state.price * (1 + chgPct / 100);
+  let futDown = state.downMode === "pct" ? futPrice * state.downPct / 100 : dNow;
+  const saved = state.savings * state.months;
+  if (state.applySavings) futDown += saved;
+  futDown = Math.min(futDown, futPrice);
+  const later = monthly(futPrice, futDown, ratePct);
+  return { dNow, now, futPrice, futDown, later, saved, diff: now.total - later.total };
+}
+function solveRate() { // rate with prices flat that gives `threshold` improvement
+  let lo = 0.5, hi = state.rateNow;
+  if (scenario(lo, 0).diff < state.threshold) return null;
+  for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; scenario(m, 0).diff >= state.threshold ? lo = m : hi = m; }
+  return lo;
+}
+function solvePrice() { // price change with rate unchanged that gives `threshold` improvement
+  let lo = -60, hi = 30;
+  if (scenario(state.rateNow, lo).diff < state.threshold) return null;
+  for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; scenario(state.rateNow, m).diff >= state.threshold ? lo = m : hi = m; }
+  return lo;
+}
+
+// ---------- Wizard ----------
+let step = 1;
+const TOTAL = 6;
+function showStep(n) {
+  step = n;
+  document.querySelectorAll(".step").forEach(s => s.classList.toggle("hidden", +s.dataset.step !== n));
+  $("stepLabel").textContent = "Step " + n + " of " + TOTAL;
+  const p = Math.round(n / TOTAL * 100);
+  $("stepPct").textContent = p + "%";
+  $("bar").style.width = p + "%";
+  $("nextBtn").textContent = n === TOTAL ? "See my results" : "Continue";
+  validate();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function validate() {
+  let ok = true;
+  if (step === 1) ok = state.reasons.size > 0;
+  if (step === 2) ok = state.price >= 10000 && downNow() >= 0 && downNow() < state.price;
+  if (step === 3) ok = state.housing === "norent" || state.rent >= 0;
+  if (step === 4) ok = state.rateNow > 0 && state.rateLater > 0;
+  if (step === 6) ok = state.life.size > 0 || state.moneyOnly;
+  $("nextBtn").disabled = !ok;
+}
+
+function bindMulti(group, key) {
+  const max = +(group.dataset.max || 99);
+  group.querySelectorAll(".choice").forEach(b => {
+    b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", () => {
+      const v = b.dataset.val, set = state[key];
+      if (set.has(v)) set.delete(v);
+      else { if (set.size >= max) return; set.add(v); }
+      b.setAttribute("aria-pressed", set.has(v));
+      if (key === "life") { state.moneyOnly = false; $("moneyOnly").setAttribute("aria-pressed", "false"); updateLifeCount(); }
+      validate();
+    });
+  });
+}
+function bindSingle(group, onPick) {
+  group.querySelectorAll(".choice").forEach(b => {
+    if (!b.hasAttribute("aria-pressed")) b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", () => {
+      group.querySelectorAll(".choice").forEach(x => x.setAttribute("aria-pressed", "false"));
+      b.setAttribute("aria-pressed", "true");
+      onPick(b.dataset.val);
+      validate();
+    });
+  });
+}
+function clearSingle(name) {
+  document.querySelectorAll('[data-single="' + name + '"] .choice').forEach(x => x.setAttribute("aria-pressed", "false"));
+}
+function updateLifeCount() { $("lifeCount").textContent = state.life.size + " of 3 picked"; }
+function updateDownHint() {
+  const d = downNow();
+  $("downHint").textContent = "That's about " + money(d) + " down (" + pct(d / state.price * 100) + ")." + (d / state.price < 0.2 ? " Under 20% down usually adds mortgage insurance." : "");
+}
+function updatePriceHint() {
+  $("priceChgHint").textContent = (state.priceChg > 0 ? "+" : "") + state.priceChg + "%: a " + money(state.price) + " home would cost about " + money(state.price * (1 + state.priceChg / 100)) + " when you buy.";
+}
+
+function initInputs() {
+  document.querySelectorAll("[data-multi]").forEach(g => bindMulti(g, g.dataset.multi));
+  bindSingle(document.querySelector('[data-single="downPct"]'), v => { state.downPct = +v; $("downPctCustom").value = ""; updateDownHint(); });
+  bindSingle(document.querySelector('[data-single="months"]'), v => state.months = +v);
+  bindSingle(document.querySelector('[data-single="housing"]'), v => { state.housing = v; $("rentWrap").classList.toggle("hidden", v !== "rent"); });
+  bindSingle(document.querySelector('[data-single="pricePreset"]'), v => { state.priceChg = +v; $("priceChg").value = v; updatePriceHint(); });
+  bindSingle(document.querySelector('[data-single="savings"]'), v => { state.savings = +v; $("savingsCustom").value = ""; });
+  bindSingle(document.querySelector('[data-single="threshold"]'), v => { state.threshold = +v; $("thresholdCustom").value = ""; });
+
+  const price = $("price"), priceR = $("priceRange");
+  price.addEventListener("input", () => { state.price = +price.value || 0; priceR.value = state.price; updateDownHint(); validate(); });
+  priceR.addEventListener("input", () => { state.price = +priceR.value; price.value = state.price; updateDownHint(); validate(); });
+
+  document.querySelectorAll("#downMode button").forEach(b => b.addEventListener("click", () => {
+    state.downMode = b.dataset.mode;
+    document.querySelectorAll("#downMode button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    $("downPctWrap").classList.toggle("hidden", state.downMode !== "pct");
+    $("downAmtWrap").classList.toggle("hidden", state.downMode !== "amt");
+    updateDownHint(); validate();
+  }));
+  $("downPctCustom").addEventListener("input", e => { if (e.target.value !== "") { state.downPct = +e.target.value; clearSingle("downPct"); } updateDownHint(); validate(); });
+  $("downAmt").addEventListener("input", e => { state.downAmt = +e.target.value || 0; updateDownHint(); validate(); });
+  $("rent").addEventListener("input", e => { state.rent = +e.target.value || 0; validate(); });
+
+  $("rateNow").value = state.rateNow;
+  $("rateLater").value = state.rateLater;
+  $("rateLaterRange").value = state.rateLater;
+  $("rateNow").addEventListener("input", e => { state.rateNow = +e.target.value || 0; validate(); });
+  $("rateLater").addEventListener("input", e => { state.rateLater = +e.target.value || 0; $("rateLaterRange").value = state.rateLater; validate(); });
+  $("rateLaterRange").addEventListener("input", e => { state.rateLater = +e.target.value; $("rateLater").value = state.rateLater; validate(); });
+  $("priceChg").addEventListener("input", e => { state.priceChg = +e.target.value; clearSingle("pricePreset"); updatePriceHint(); });
+
+  $("savingsCustom").addEventListener("input", e => { if (e.target.value !== "") { state.savings = +e.target.value; clearSingle("savings"); } });
+  $("thresholdCustom").addEventListener("input", e => { if (e.target.value !== "") { state.threshold = +e.target.value; clearSingle("threshold"); } });
+  $("applySavings").addEventListener("change", e => state.applySavings = e.target.checked);
+
+  $("moneyOnly").setAttribute("aria-pressed", "false");
+  $("moneyOnly").addEventListener("click", () => {
+    state.moneyOnly = !state.moneyOnly;
+    $("moneyOnly").setAttribute("aria-pressed", state.moneyOnly);
+    if (state.moneyOnly) { state.life.clear(); document.querySelectorAll('[data-multi="life"] .choice').forEach(x => x.setAttribute("aria-pressed", "false")); updateLifeCount(); }
+    validate();
+  });
+
+  updateDownHint(); updatePriceHint(); updateLifeCount();
+}
+
+// ---------- Results ----------
+function listJoin(arr) {
+  if (arr.length <= 1) return arr.join("");
+  return arr.slice(0, -1).join(", ") + " and " + arr[arr.length - 1];
+}
+function renderResults() {
+  const s = scenario(state.rateLater, state.priceChg);
+  const m = state.months;
+  const lifeList = [...state.life];
+  const waitWorks = s.diff >= state.threshold;
+
+  // Verdict
+  const vc = $("verdictCard");
+  vc.classList.toggle("wait", waitWorks);
+  if (waitWorks) {
+    $("verdictTitle").textContent = "Based on your numbers, waiting could pay off";
+    $("verdictText").textContent = "If your predictions come true, your payment would drop about " + money(s.diff) + " a month, which beats the " + money(state.threshold) + " you said would make waiting worth it." + (lifeList.length ? " The trade-off is putting off " + listJoin(lifeList) + " for " + m + " months." : "");
+  } else {
+    $("verdictTitle").textContent = "Based on your numbers, buying sooner may fit better";
+    const gap = s.diff >= 0
+      ? "Even if your predictions come true, your payment would only drop about " + money(s.diff) + " a month, short of the " + money(state.threshold) + " you said would make waiting worth it."
+      : "If your predictions come true, your payment would actually be about " + money(-s.diff) + " a month higher by waiting.";
+    $("verdictText").textContent = gap + (lifeList.length ? " Waiting also means putting off " + listJoin(lifeList) + "." : "");
+  }
+
+  // Compare
+  $("nPrice").textContent = money(state.price);
+  $("nDown").textContent = money(s.dNow);
+  $("nRate").textContent = pct(state.rateNow);
+  $("nPmt").innerHTML = money(s.now.total) + " <small>/mo</small>";
+  $("wHead").textContent = "Wait " + m + " mo";
+  $("wPrice").textContent = money(s.futPrice);
+  $("wDown").textContent = money(s.futDown);
+  $("wRate").textContent = pct(state.rateLater);
+  $("wPmt").innerHTML = money(s.later.total) + " <small>/mo</small>";
+  $("diffLine").innerHTML = s.diff >= 0
+    ? "Waiting would save about <span class='down'>" + money(s.diff) + "/mo</span>, or " + money(s.diff * 12) + " a year after you buy."
+    : "Waiting would cost about <span class='up'>" + money(-s.diff) + "/mo more</span>, or " + money(-s.diff * 12) + " a year after you buy.";
+
+  // While you wait
+  const rentPaid = state.housing === "rent" ? state.rent * m : 0;
+  const equity = principalPaid(s.now.loan, state.rateNow, m) + state.price * state.priceChg / 100;
+  $("rentPaid").textContent = money(rentPaid);
+  $("saved").textContent = money(s.saved) + (state.applySavings ? " (added to down payment)" : "");
+  $("equity").textContent = money(equity);
+
+  // Break-even
+  const rNeed = solveRate(), pNeed = solvePrice();
+  const parts = [];
+  if (rNeed !== null) parts.push("rates would need to fall to about <b>" + pct(rNeed) + "</b> with prices flat");
+  if (pNeed !== null) parts.push("prices would need to " + (pNeed < 0 ? "drop about <b>" + Math.abs(pNeed).toFixed(1) + "%</b>" : "rise no more than <b>" + pNeed.toFixed(1) + "%</b>") + " with today's rate");
+  $("breakeven").innerHTML = parts.length
+    ? "To save the " + money(state.threshold) + "/mo you're after, " + parts.join(", or ") + "."
+    : "With these numbers, no realistic rate or price change gets you a " + money(state.threshold) + "/mo savings.";
+
+  const scens = [
+    { name: "If your predictions come true", r: state.rateLater, c: state.priceChg },
+    { name: "If only half of it happens", r: (state.rateNow + state.rateLater) / 2, c: state.priceChg / 2 },
+    { name: "If the market barely moves", r: state.rateNow, c: CONFIG.flatMarketPriceChange }
+  ];
+  $("scenarios").innerHTML = scens.map(x => {
+    const r = scenario(x.r, x.c);
+    const cls = r.diff >= 0 ? "down" : "up";
+    const word = r.diff >= 0 ? "lower" : "higher";
+    return "<div><small class='muted'>" + x.name + " · Rate " + pct(x.r.toFixed(2)) + " · Prices " + (x.c > 0 ? "+" : "") + (+x.c.toFixed(1)) + "%</small><br><b>" + money(r.later.total) + "/mo</b> <span class='" + cls + "'>" + money(Math.abs(r.diff)) + " " + word + " than buying now</span></div>";
+  }).join("");
+
+  // Narrative
+  const reasons = [...state.reasons];
+  const n = [];
+  if (reasons.includes("rates")) n.push("You're hoping rates fall from " + pct(state.rateNow) + " to " + pct(state.rateLater) + ". That prediction is doing most of the work in this result, so if rates don't move, the savings from waiting may not show up.");
+  if (reasons.includes("prices")) n.push(state.priceChg < 0 ? "You're expecting prices to drop " + Math.abs(state.priceChg) + "%. If they hold steady or rise instead, buying later costs more." : "You said you're hoping prices come down, but the change you entered is " + (state.priceChg > 0 ? "+" : "") + state.priceChg + "%. Tap Change answers and try a negative number to see what a drop would do.");
+  if (reasons.includes("certainty")) n.push("Wanting steadier finances is a solid reason to wait, and the math above doesn't measure that. Use the extra savings field to see how building a cushion changes things.");
+  if (reasons.includes("inventory")) n.push("More homes to pick from can be worth waiting for. Ask " + CONFIG.agentName + " what's on the market in your range right now; it may be more than you think.");
+  if (state.housing === "rent") n.push("Over " + m + " months you'd pay about " + money(rentPaid) + " in rent. Buying now could instead build roughly " + money(equity) + " in equity over that time (based on your price prediction).");
+  if (lifeList.length) n.push("You also told us owning would mean " + listJoin(lifeList) + ". Only you can decide what getting that " + m + " months sooner is worth.");
+  $("narrative").innerHTML = n.map(t => "<p>" + t + "</p>").join("");
+
+  // Contact links
+  const summary = "Hi " + CONFIG.agentName.split(" ")[0] + ", I used your Buy Now or Wait calculator. Home price " + money(state.price) + ", buy now " + money(s.now.total) + "/mo vs. wait " + m + " months " + money(s.later.total) + "/mo. Can we talk?";
+  const digits = CONFIG.phone.replace(/[^\d+]/g, "");
+  $("callBtn").href = "tel:" + digits;
+  $("textBtn").href = "sms:" + digits + "?body=" + encodeURIComponent(summary);
+  $("emailBtn").href = "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent("Buy Now or Wait results") + "&body=" + encodeURIComponent(summary);
+}
+
+// ---------- Navigation ----------
+function show(id) {
+  ["intro", "wizard", "results"].forEach(x => $(x).classList.toggle("hidden", x !== id));
+  window.scrollTo({ top: 0 });
+}
+$("startBtn").addEventListener("click", () => { show("wizard"); showStep(1); });
+$("backBtn").addEventListener("click", () => step === 1 ? show("intro") : showStep(step - 1));
+$("nextBtn").addEventListener("click", () => {
+  if (step < TOTAL) showStep(step + 1);
+  else { renderResults(); show("results"); }
+});
+$("editBtn").addEventListener("click", () => { show("wizard"); showStep(1); });
+$("restartBtn").addEventListener("click", () => location.reload());
+
+applyBranding();
+initInputs();
+</script>
+</body>
+</html>
