@@ -26,15 +26,14 @@
   }
   header.brand {
     background: var(--black); color: var(--white);
-    padding: calc(14px + env(safe-area-inset-top)) 16px 14px;
-    display: flex; align-items: center; gap: 12px; border-bottom: 4px solid var(--red);
+    padding: calc(22px + env(safe-area-inset-top)) 16px 20px;
+    display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; border-bottom: 4px solid var(--red);
   }
-  header.brand img { display: block; width: 46px; height: 46px; flex-shrink: 0; }
-  .agent { font-size: 14px; flex: 1; min-width: 0; }
-  .agent b { display: block; font-size: 16px; }
-  .agent span { color: #CFCFCF; font-size: 12px; }
-  .hdr-call { color: var(--white); background: var(--red); text-decoration: none; font-weight: 700; font-size: 13px; padding: 8px 12px; border-radius: 10px; white-space: nowrap; }
-  .hero { background: var(--black); color: var(--white); padding: 28px 16px 34px; text-align: center; }
+  header.brand img { display: block; width: 84px; height: 84px; }
+  .agent b { display: block; font-size: 26px; line-height: 1.15; letter-spacing: .3px; }
+  .agent span { display: block; color: #CFCFCF; font-size: 15px; margin-top: 3px; }
+  @media (min-width: 640px) { header.brand img { width: 100px; height: 100px; } .agent b { font-size: 32px; } .agent span { font-size: 17px; } }
+  .hero { background: var(--black); color: var(--white); padding: 26px 16px 34px; text-align: center; }
   .hero-inner { max-width: 760px; margin: 0 auto; }
   .eyebrow { color: #FF6B6B; font-weight: 800; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; margin: 0 0 8px; }
   h1 { font-size: 32px; line-height: 1.12; margin: 0 0 12px; }
@@ -90,7 +89,6 @@
 <header class="brand">
   <img src="/red1-logo.png" alt="Red 1 Realty">
   <div class="agent"><b>Will Gagnon</b><span>REALTOR® · Red 1 Realty</span></div>
-  <a class="hdr-call" href="tel:+16145714697">Call Will</a>
 </header>
 
 <section class="hero">
