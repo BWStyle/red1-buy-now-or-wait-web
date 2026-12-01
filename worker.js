@@ -5,7 +5,7 @@
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type",
   "Access-Control-Max-Age": "86400",
 };
@@ -36,6 +36,14 @@ export default {
       if (request.method !== "POST") return json({ error: "Use POST" }, 405);
       try {
         return await handleCurb(request, env);
+      } catch (e) {
+        return json({ error: "server_error", detail: String(e && e.message || e).slice(0, 300) }, 500);
+      }
+    }
+    if (url.pathname === "/api/streetview" || url.pathname === "/api/streetview/") {
+      if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
+      try {
+        return await handleStreetView(request, env, url);
       } catch (e) {
         return json({ error: "server_error", detail: String(e && e.message || e).slice(0, 300) }, 500);
       }
@@ -180,4 +188,46 @@ function cleanReport(d) {
     projects,
     opportunity_score: int(d.opportunity_score, 0, 100, 50),
   };
+}
+
+// ---------- Street View lookup ----------
+// GET  /api/streetview          -> { enabled } (is a Google key configured?)
+// POST /api/streetview {address}-> { found, image (data URL), date, address } or { found:false }
+// The key (secret GOOGLE_MAPS_KEY) never leaves the Worker. Metadata lookups are free; each image counts toward Google's monthly allowance.
+async function handleStreetView(request, env, url) {
+  const key = env.GOOGLE_MAPS_KEY;
+  if (request.method === "GET") return json({ enabled: !!key });
+  if (request.method !== "POST") return json({ error: "Use POST" }, 405);
+  if (!key) return json({ error: "not_configured" }, 503);
+  let body;
+  try { body = await request.json(); } catch { return json({ error: "bad_json" }, 400); }
+  const address = String(body.address || "").replace(/\s+/g, " ").trim().slice(0, 160);
+  if (address.length < 6) return json({ error: "missing_address" }, 400);
+
+  // Cache by address for 30 days so repeat lookups don't use Google quota.
+  const cache = caches.default;
+  const cacheKey = new Request("https://cache.willgagnon.com/sv/" + encodeURIComponent(address.toLowerCase()));
+  const hit = await cache.match(cacheKey);
+  if (hit) return new Response(hit.body, { headers: { "Content-Type": "application/json; charset=utf-8", ...CORS } });
+
+  const base = "https://maps.googleapis.com/maps/api/streetview";
+  const q = "location=" + encodeURIComponent(address) + "&source=outdoor&key=" + encodeURIComponent(key);
+  const meta = await fetch(base + "/metadata?" + q).then(r => r.json()).catch(() => null);
+  if (!meta) return json({ error: "lookup_failed" }, 502);
+  if (meta.status === "REQUEST_DENIED") return json({ error: "key_problem", detail: str(meta.error_message, 200) }, 502);
+  let result;
+  if (meta.status !== "OK") {
+    result = { found: false, status: meta.status };
+  } else {
+    // No heading given: Google aims the camera at the address from the nearest photo spot.
+    const img = await fetch(base + "?size=640x420&fov=80&pitch=5&" + q);
+    if (!img.ok || !(img.headers.get("content-type") || "").startsWith("image/")) return json({ error: "image_failed" }, 502);
+    const buf = new Uint8Array(await img.arrayBuffer());
+    let bin = "";
+    for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode.apply(null, buf.subarray(i, i + 0x8000));
+    result = { found: true, image: "data:image/jpeg;base64," + btoa(bin), date: str(meta.date, 10), address };
+  }
+  const out = JSON.stringify(result);
+  await cache.put(cacheKey, new Response(out, { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=2592000" } }));
+  return new Response(out, { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...CORS } });
 }
