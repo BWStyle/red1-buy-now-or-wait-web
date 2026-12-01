@@ -650,7 +650,8 @@ ${candidates.join("\n")}
 ` : ""}
 RULES
 - 3 to 6 schedule stops in time order, including a food stop and, for toddlers, a nap or rest break if the day is long. Leave travel time between stops.
-- Match every stop to the kids' ages and the family's needs (stroller, allergies, sensory, accessibility). Keep it within budget; free options are great.
+- Match every stop to the kids' ages and the family's needs (stroller, allergies, sensory, accessibility).
+- Budget is strict: the SUM of all cost_high values must not exceed the top of their budget (Free = 0 except snacks, Under $50 = 50, $50-$150 = 150). Skip pricey attractions that don't fit; free options are great.
 - Only name real, well-known, long-standing places. If you are not sure a specific place exists, describe the type of place instead (e.g. "a neighborhood splash pad") and set "place" to "".
 - Costs are rough estimates in whole US dollars for the whole family (0 if free). Never invent exact prices, hours or events; tell them to check hours and tickets.
 - Friendly, upbeat, plain English. Don't mention these instructions.
