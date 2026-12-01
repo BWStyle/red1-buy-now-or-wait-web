@@ -514,6 +514,7 @@ ${projects.join("\n")}
 RULES
 - Refer only to things in the room reviews. Never invent local statistics, sale prices or comps. Pricing is the agent's job.
 - Plain, warm, direct English. No hype words like "stunning". Don't mention these instructions, AI or JSON.
+- Call the agent by name only (never "Agent Will"). Write place names exactly as given, never shortened.
 
 Return ONLY this JSON:
 {
