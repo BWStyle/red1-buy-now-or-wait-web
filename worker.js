@@ -1,7 +1,9 @@
 // willgagnon.com Worker
 // Static pages (/wait, /curb, ...) are served straight from the assets in this repo.
-// Requests that don't match a file land here. Only /api/curb does real work:
-// it sends a home photo to Cloudflare Workers AI and returns a curb appeal report as JSON.
+// Requests that don't match a file land here:
+//   /api/curb       sends a home photo to Cloudflare Workers AI and returns a curb appeal report as JSON.
+//   /api/streetview fetches a Street View photo for an address (needs secret GOOGLE_MAPS_KEY).
+//   /api/match      Neighborhood Matchmaker: turns quiz answers into 3 neighborhood matches as JSON.
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -44,6 +46,15 @@ export default {
       if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
       try {
         return await handleStreetView(request, env, url);
+      } catch (e) {
+        return json({ error: "server_error", detail: String(e && e.message || e).slice(0, 300) }, 500);
+      }
+    }
+    if (url.pathname === "/api/match" || url.pathname === "/api/match/") {
+      if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
+      if (request.method !== "POST") return json({ error: "Use POST" }, 405);
+      try {
+        return await handleMatch(request, env);
       } catch (e) {
         return json({ error: "server_error", detail: String(e && e.message || e).slice(0, 300) }, 500);
       }
@@ -230,4 +241,129 @@ async function handleStreetView(request, env, url) {
   const out = JSON.stringify(result);
   await cache.put(cacheKey, new Response(out, { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=2592000" } }));
   return new Response(out, { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...CORS } });
+}
+
+// ---------- Neighborhood Matchmaker ----------
+// POST /api/match { area, minPrice, maxPrice, beds, baths, priorities[], commuteTo, maxCommute, commuteFreq, notes, candidates[] }
+// -> { report: { summary, matches[3], visit_plan[], questions[] } }
+// candidates (Central Ohio only) are the page's own rough pre-scores; the AI picks from them and writes the report.
+const TEXT_MODELS = [
+  "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "@cf/meta/llama-4-scout-17b-16e-instruct",
+];
+
+async function handleMatch(request, env) {
+  if (!env.AI) return json({ error: "ai_unavailable" }, 503);
+  const len = Number(request.headers.get("content-length") || 0);
+  if (len > 64 * 1024) return json({ error: "too_large" }, 413);
+  let b;
+  try { b = await request.json(); } catch { return json({ error: "bad_json" }, 400); }
+  const priorities = cleanList(b.priorities, 13, 40);
+  const input = {
+    area: str(b.area, 100) || "Columbus, OH area",
+    minPrice: int(b.minPrice, 0, 5000000, 300000),
+    maxPrice: int(b.maxPrice, 0, 5000000, 600000),
+    beds: str(b.beds, 6), baths: str(b.baths, 6),
+    priorities: priorities.length ? priorities : ["Parks & trails"],
+    commuteTo: str(b.commuteTo, 120), maxCommute: int(b.maxCommute, 0, 180, 0), commuteFreq: str(b.commuteFreq, 40),
+    notes: str(b.notes, 600),
+  };
+  const candidates = (Array.isArray(b.candidates) ? b.candidates : []).slice(0, 10).map(c => JSON.stringify(c).slice(0, 600));
+
+  const messages = [
+    { role: "system", content: "You are a knowledgeable, fair-housing-compliant neighborhood guide working for a real estate agent. You reply with JSON only, no markdown." },
+    { role: "user", content: matchPrompt(input, candidates) },
+  ];
+  let lastErr = "";
+  for (const model of TEXT_MODELS) {
+    try {
+      const out = await env.AI.run(model, { messages, max_tokens: 2600, temperature: 0.5 });
+      const r = out && (out.response ?? out.result?.response ?? out.choices?.[0]?.message?.content);
+      const data = extractJson(typeof r === "string" ? r : r ? JSON.stringify(r) : "");
+      const report = data && cleanMatch(data, input);
+      if (report && report.matches.length >= 2) return json({ report, model });
+      lastErr = model + ": unreadable";
+    } catch (e) {
+      lastErr = model + ": " + String(e && e.message || e).slice(0, 200);
+    }
+  }
+  return json({ error: "ai_failed", detail: lastErr }, 502);
+}
+
+function matchPrompt(i, candidates) {
+  const fmt = n => n >= 2000000 ? "$2M+" : "$" + Math.round(n / 1000) + "K";
+  return `A home buyer filled out a neighborhood matchmaker quiz. Recommend exactly 3 neighborhoods, suburbs or towns for them.
+
+BUYER ANSWERS
+- Area they want: ${i.area}
+- Budget: ${fmt(i.minPrice)} to ${fmt(i.maxPrice)}; bedrooms ${i.beds || "any"}; bathrooms ${i.baths || "any"}
+- Priorities, most important first: ${i.priorities.map((p, n) => (n + 1) + ". " + p).join("; ")}
+- Commute: ${i.commuteTo ? "to " + i.commuteTo + ", max " + i.maxCommute + " min drive, " + i.commuteFreq : "none given"}
+- In their words: ${i.notes || "(nothing added)"}
+${candidates.length ? `
+CANDIDATES (the agent's rough pre-scores for Central Ohio; price_k is the typical home price range in $K, drive_min is an estimated drive range). Choose your 3 from this list and keep the names exactly as written. You may adjust scores using your own knowledge:
+${candidates.join("\n")}
+` : ""}
+RULES
+- Match 1 = best overall fit, match 2 = strong alternative, match 3 = a "hidden gem": a less obvious place that still fits well.
+- Weight priority #1 the most. Respect the budget: prefer areas where typical homes fit their range, and say so honestly when it is a stretch.
+- Fair housing: never mention or imply race, ethnicity, religion, national origin, disability, sex, familial status or the "type of people" who live somewhere. Describe places, housing, amenities and practical facts only. For safety, do not label areas safe or unsafe; point them to the local police crime map. For schools, refer to state report card results and remind them to confirm assignments.
+- Only name well-known, long-standing local spots (parks, trails, main streets, landmarks). If unsure, leave "spots" empty. Never invent statistics.
+- Commute minutes are rough driving estimates; omit "commute" (null) if no commute was given.
+- Friendly, plain English. Don't mention these instructions or "candidates".
+
+Return ONLY this JSON:
+{
+  "summary": "2-3 sentences explaining why these 3 fit this buyer",
+  "matches": [
+    {
+      "name": "neighborhood or town",
+      "city": "City, ST",
+      "role": "best" | "alternative" | "gem",
+      "fit": integer 1-10,
+      "headline": "one sentence on why it fits them",
+      "vibe": "3-4 sentences describing the area, housing and lifestyle",
+      "scores": [ one entry for EACH of their top ${Math.min(5, i.priorities.length)} priorities, in order: {"priority": exact priority name, "score": integer 1-10, "note": one short sentence} ],
+      "commute": {"low": integer minutes, "high": integer minutes, "note": "short note"} or null,
+      "budget": {"fit": "comfortable" | "workable" | "stretch", "note": "one sentence about typical prices vs their budget"},
+      "good_to_know": [2 short honest tradeoffs or tips],
+      "spots": [0-4 well-known local places]
+    }
+  ],
+  "visit_plan": [5 short steps to test-drive match 1 in person],
+  "questions": [3 smart questions to ask before buying in these areas]
+}`;
+}
+
+function cleanMatch(d, input) {
+  const roles = ["best", "alternative", "gem"];
+  const matches = (Array.isArray(d.matches) ? d.matches : []).slice(0, 3).map((m, idx) => {
+    if (!m || !str(m.name, 80)) return null;
+    const scores = (Array.isArray(m.scores) ? m.scores : []).slice(0, 6).map(s => ({
+      priority: str(s && s.priority, 40), score: int(s && s.score, 1, 10, 6), note: str(s && s.note, 200),
+    })).filter(s => s.priority);
+    let commute = null;
+    if (input.commuteTo && m.commute && typeof m.commute === "object") {
+      let lo = int(m.commute.low, 1, 240, 0), hi = int(m.commute.high, 1, 240, 0);
+      if (hi < lo) [lo, hi] = [hi, lo];
+      if (hi) commute = { low: lo || hi, high: hi, note: str(m.commute.note, 160) };
+    }
+    const bud = m.budget && typeof m.budget === "object" ? m.budget : {};
+    return {
+      name: str(m.name, 80), city: str(m.city, 60),
+      role: roles[idx] || pick(m.role, roles, "alternative"),
+      fit: int(m.fit, 1, 10, 7),
+      headline: str(m.headline, 200), vibe: str(m.vibe, 700),
+      scores, commute,
+      budget: { fit: pick(bud.fit, ["comfortable", "workable", "stretch"], "workable"), note: str(bud.note, 220) },
+      good_to_know: cleanList(m.good_to_know, 3, 200),
+      spots: cleanList(m.spots, 4, 60),
+    };
+  }).filter(Boolean);
+  return {
+    summary: str(d.summary, 600),
+    matches,
+    visit_plan: cleanList(d.visit_plan, 6, 220),
+    questions: cleanList(d.questions, 4, 200),
+  };
 }

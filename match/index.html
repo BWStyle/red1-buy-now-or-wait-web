@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#BB0000">
+<title>Neighborhood Matchmaker | Red 1 Realty</title>
+<meta name="description" content="Find the Central Ohio neighborhoods that fit your budget and lifestyle. A free matchmaker report from Will Gagnon, REALTOR® with Red 1 Realty.">
+<link rel="icon" type="image/png" href="red1-logo.png">
+<link rel="apple-touch-icon" href="red1-logo.png">
+<style>
+  :root {
+    --red: #BB0000; --red-dark: #8E0000; --red-soft: #FBEAEA;
+    --black: #111111; --gray: #5F5F5F; --line: #E3E3E3; --bg: #F6F6F6; --white: #FFFFFF;
+    --green: #1B7F3B; --amber: #B26B00; --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg); color: var(--black); line-height: 1.45; -webkit-font-smoothing: antialiased;
+  }
+  header.brand {
+    background: var(--black); color: var(--white);
+    padding: calc(14px + env(safe-area-inset-top)) 16px 14px;
+    display: flex; align-items: center; gap: 12px; border-bottom: 4px solid var(--red);
+  }
+  .logo { background: var(--red); color: var(--white); font-weight: 900; border-radius: 8px; padding: 6px 10px; font-size: 15px; line-height: 1.1; text-align: center; flex-shrink: 0; }
+  .logo small { display: block; font-size: 9px; font-weight: 700; letter-spacing: 2px; }
+  .logo.has-img { background: transparent; padding: 0; }
+  .logo img { display: block; width: 46px; height: 46px; }
+  .agent { font-size: 14px; flex: 1; min-width: 0; }
+  .agent b { display: block; font-size: 16px; }
+  .agent span { color: #CFCFCF; font-size: 12px; }
+  .hdr-call { color: var(--white); background: var(--red); text-decoration: none; font-weight: 700; font-size: 13px; padding: 8px 12px; border-radius: 10px; white-space: nowrap; }
+  main { max-width: 680px; margin: 0 auto; padding: 18px 16px 40px; }
+  .card { background: var(--white); border-radius: var(--radius); padding: 22px 18px; box-shadow: 0 1px 3px rgba(0,0,0,.06); margin-bottom: 16px; }
+  .eyebrow { color: var(--red); font-weight: 800; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; margin: 0 0 6px; }
+  h1 { font-size: 30px; line-height: 1.15; margin: 0 0 10px; }
+  h1 .accent { color: var(--red); }
+  h2 { font-size: 22px; line-height: 1.25; margin: 0 0 8px; }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  p { margin: 0 0 12px; }
+  .muted { color: var(--gray); font-size: 14px; }
+  .tiny { color: var(--gray); font-size: 12px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+  .pill { background: var(--red-soft); color: var(--red-dark); border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 600; }
+  button { font: inherit; cursor: pointer; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 12px; padding: 14px 20px; font-weight: 700; font-size: 16px; min-height: 48px; text-decoration: none; }
+  .btn-primary { background: var(--red); color: var(--white); }
+  .btn-primary:active { background: var(--red-dark); }
+  .btn-primary:disabled { background: #D9A3A3; cursor: not-allowed; }
+  .btn-dark { background: var(--black); color: var(--white); }
+  .btn-ghost { background: transparent; color: var(--black); border: 1.5px solid var(--line); }
+  .btn-light { background: var(--white); color: var(--black); }
+  .btn-block { width: 100%; }
+  label.field, .field-label { display: block; font-weight: 700; font-size: 14px; margin: 18px 0 6px; }
+  .input { width: 100%; border: 1.5px solid var(--line); border-radius: 12px; background: var(--white); font: inherit; font-size: 16px; padding: 12px 14px; color: var(--black); outline: 0; }
+  .input:focus { border-color: var(--red); }
+  textarea.input { min-height: 110px; resize: vertical; }
+  select.input { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--gray) 50%), linear-gradient(135deg, var(--gray) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
+  .hidden { display: none !important; }
+  .features { display: grid; gap: 10px; margin: 16px 0 6px; }
+  .feature { display: flex; gap: 12px; align-items: flex-start; }
+  .feature .ico { width: 36px; height: 36px; border-radius: 10px; background: var(--red-soft); display: grid; place-items: center; font-size: 18px; flex-shrink: 0; }
+  .feature b { display: block; font-size: 15px; }
+  .feature span { color: var(--gray); font-size: 13px; }
+
+  /* Stepper */
+  .stepper { display: flex; gap: 6px; margin-bottom: 18px; }
+  .stepper div { flex: 1; text-align: center; font-size: 11px; font-weight: 800; letter-spacing: 1px; color: var(--gray); text-transform: uppercase; }
+  .stepper div::before { content: ""; display: block; height: 6px; border-radius: 99px; background: var(--line); margin-bottom: 6px; }
+  .stepper div.on { color: var(--red); }
+  .stepper div.on::before { background: var(--red); }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .row2 .field-label { margin-top: 18px; }
+
+  /* Range slider (two thumbs) */
+  .price-out { font-size: 24px; font-weight: 900; margin: 2px 0 4px; }
+  .dual { position: relative; height: 34px; }
+  .dual .track { position: absolute; left: 0; right: 0; top: 14px; height: 6px; border-radius: 99px; background: var(--line); }
+  .dual .fill { position: absolute; top: 14px; height: 6px; border-radius: 99px; background: var(--red); }
+  .dual input[type=range] { position: absolute; left: 0; width: 100%; top: 4px; margin: 0; height: 26px; background: none; pointer-events: none; -webkit-appearance: none; appearance: none; }
+  .dual input[type=range]::-webkit-slider-thumb { pointer-events: auto; -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%; background: var(--white); border: 3px solid var(--red); box-shadow: 0 1px 3px rgba(0,0,0,.25); cursor: pointer; }
+  .dual input[type=range]::-moz-range-thumb { pointer-events: auto; width: 22px; height: 22px; border-radius: 50%; background: var(--white); border: 3px solid var(--red); cursor: pointer; }
+  .dual input[type=range]::-moz-range-track { background: none; }
+  .scale { display: flex; justify-content: space-between; font-size: 12px; color: var(--gray); }
+  input.single { width: 100%; accent-color: var(--red); }
+
+  /* Priorities */
+  .prio { display: flex; flex-wrap: wrap; gap: 8px; }
+  .prio button { border: 1.5px solid var(--line); background: var(--white); border-radius: 999px; padding: 9px 13px; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; gap: 7px; }
+  .prio button .n { display: none; width: 20px; height: 20px; border-radius: 50%; background: var(--white); color: var(--red); font-size: 12px; place-items: center; }
+  .prio button.sel { background: var(--red); border-color: var(--red); color: var(--white); }
+  .prio button.sel .n { display: inline-grid; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .seg button { border: 1.5px solid var(--line); background: var(--white); border-radius: 10px; padding: 10px 6px; font-size: 14px; font-weight: 700; }
+  .seg button[aria-pressed="true"] { border-color: var(--red); background: var(--red-soft); color: var(--red-dark); }
+  .nav { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; margin-top: 22px; }
+  .err { color: var(--red); font-weight: 700; font-size: 14px; margin-top: 8px; }
+
+  /* Loading */
+  .loading { text-align: center; padding: 34px 18px; }
+  .spinner { width: 54px; height: 54px; border-radius: 50%; border: 5px solid var(--red-soft); border-top-color: var(--red); margin: 0 auto 18px; animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .lsteps { list-style: none; padding: 0; margin: 16px auto 0; max-width: 340px; text-align: left; display: grid; gap: 8px; }
+  .lsteps li { font-size: 14px; color: #A0A0A0; display: flex; gap: 10px; align-items: center; }
+  .lsteps li::before { content: ""; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--line); flex-shrink: 0; }
+  .lsteps li.on { color: var(--black); font-weight: 700; }
+  .lsteps li.on::before { border-color: var(--red); border-top-color: transparent; animation: spin 1s linear infinite; }
+  .lsteps li.done { color: var(--black); }
+  .lsteps li.done::before { background: var(--red); border-color: var(--red); content: "✓"; color: #fff; font-size: 11px; display: grid; place-items: center; font-weight: 900; }
+
+  /* Report */
+  .rep-head { background: var(--black); color: var(--white); }
+  .rep-head h1 { color: var(--white); }
+  .rep-head .muted { color: #CFCFCF; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+  .facts div { background: #222; border-radius: 10px; padding: 10px; }
+  .facts small { display: block; font-size: 11px; color: #BDBDBD; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+  .facts b { font-size: 15px; }
+  .qs { display: grid; gap: 8px; }
+  .qs a { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; background: var(--bg); border-radius: 12px; padding: 12px; }
+  .qs .rk { width: 30px; height: 30px; border-radius: 50%; background: var(--black); color: #fff; font-weight: 900; display: grid; place-items: center; flex-shrink: 0; font-size: 14px; }
+  .qs .rk.gem { background: var(--amber); }
+  .qs .rk.one { background: var(--red); }
+  .qs .nm { flex: 1; min-width: 0; }
+  .qs .nm b { display: block; font-size: 15px; }
+  .qs .nm span { font-size: 12px; color: var(--gray); font-weight: 700; text-transform: uppercase; letter-spacing: .8px; }
+  .qs .fit { font-weight: 900; font-size: 20px; }
+  .qs .fit small { font-size: 12px; color: var(--gray); }
+  .cmp { margin-top: 18px; display: grid; gap: 14px; }
+  .cmp h4 { margin: 0 0 6px; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--gray); }
+  .cmp .r { display: grid; grid-template-columns: 1fr 2fr 24px; gap: 8px; align-items: center; font-size: 13px; margin-bottom: 4px; }
+  .cmp .r span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cmp .r b { text-align: right; }
+  .bar { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
+  .bar > div { height: 100%; border-radius: 99px; background: var(--red); }
+  .match .top { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; }
+  .ring { --pct: 0; flex-shrink: 0; width: 86px; height: 86px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--red) calc(var(--pct) * 1%), var(--line) 0); }
+  .ring > div { width: 68px; height: 68px; border-radius: 50%; background: var(--white); display: grid; place-items: center; text-align: center; }
+  .ring b { font-size: 26px; line-height: 1; font-weight: 900; }
+  .ring small { display: block; font-size: 10px; color: var(--gray); font-weight: 700; }
+  .match.gem .ring { background: conic-gradient(var(--amber) calc(var(--pct) * 1%), var(--line) 0); }
+  .match.gem .eyebrow { color: var(--amber); }
+  .match h2 { margin-bottom: 2px; }
+  .match .city { font-size: 13px; color: var(--gray); font-weight: 700; }
+  .headline { font-weight: 700; font-size: 16px; }
+  .sc { display: grid; gap: 12px; margin: 16px 0; }
+  .sc .t { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; }
+  .sc .t b:last-child { font-weight: 900; }
+  .sc p { font-size: 13px; color: var(--gray); margin: 3px 0 0; }
+  .boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 6px 0 14px; }
+  .boxes div { background: var(--bg); border-radius: 10px; padding: 11px 12px; }
+  .boxes small { display: block; font-size: 11px; color: var(--gray); font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+  .boxes b { font-size: 16px; display: block; margin: 2px 0; }
+  .boxes p { font-size: 13px; color: var(--gray); margin: 0; }
+  .ok { color: var(--green); } .warn { color: var(--amber); } .bad { color: var(--red); }
+  ul.list { padding-left: 18px; margin: 6px 0 12px; }
+  ul.list li { margin-bottom: 5px; font-size: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 12px; }
+  .chip { font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: var(--bg); }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .links a { font-size: 13px; font-weight: 700; color: var(--black); text-decoration: none; border: 1.5px solid var(--line); border-radius: 999px; padding: 7px 12px; }
+  .links a.hot { background: var(--red); color: #fff; border-color: var(--red); }
+  ol.plan { padding-left: 0; list-style: none; counter-reset: s; margin: 10px 0 0; display: grid; gap: 8px; }
+  ol.plan li { counter-increment: s; display: flex; gap: 10px; font-size: 15px; background: var(--bg); border-radius: 10px; padding: 10px 12px; }
+  ol.plan li::before { content: counter(s); background: var(--red); color: #fff; border-radius: 50%; width: 22px; height: 22px; font-size: 12px; font-weight: 800; display: grid; place-items: center; flex-shrink: 0; margin-top: 1px; }
+  .res a { display: block; color: var(--black); font-weight: 700; padding: 10px 0; border-bottom: 1px solid var(--line); text-decoration: none; font-size: 15px; }
+  .res a span { display: block; font-weight: 400; color: var(--gray); font-size: 13px; }
+  .res a:last-child { border-bottom: 0; }
+  .contact { background: var(--black); color: var(--white); }
+  .contact .muted { color: #CFCFCF; }
+  .contact h2 { color: #fff; }
+  .contact-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+  .contact-actions .btn { padding: 12px 6px; font-size: 14px; }
+  .contact a.more { color: #fff; font-weight: 700; display: inline-block; margin-top: 14px; font-size: 14px; }
+  .actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .actions .btn { padding: 12px 6px; font-size: 14px; }
+  .disclaimer { font-size: 12px; color: var(--gray); }
+  .disclaimer b { color: var(--black); }
+  footer { font-size: 12px; color: var(--gray); padding: 0 4px; }
+  @media (max-width: 380px) {
+    h1 { font-size: 26px; }
+    .hdr-call { display: none; }
+    .facts { grid-template-columns: 1fr 1fr; }
+  }
+  @media print {
+    header.brand, .no-print { display: none !important; }
+    body { background: #fff; }
+    .card { box-shadow: none; border: 1px solid var(--line); break-inside: avoid; }
+    .rep-head, .contact { background: #fff; color: #000; }
+    .rep-head h1, .contact h2 { color: #000; }
+    .rep-head .muted, .contact .muted { color: #333; }
+    .facts div { background: #f3f3f3; } .facts small { color: #555; }
+  }
+</style>
+</head>
+<body>
+
+<header class="brand">
+  <div class="logo" id="logo">RED 1<small>REALTY</small></div>
+  <div class="agent">
+    <b id="agentName">Will Gagnon</b>
+    <span id="agentTitle">REALTOR® · Red 1 Realty</span>
+  </div>
+  <a class="hdr-call" id="hdrCall" href="#">Call Will</a>
+</header>
+
+<main>
+  <!-- LANDING -->
+  <section id="landing">
+    <div class="card">
+      <p class="eyebrow">Neighborhood Matchmaker</p>
+      <h1>Which neighborhood is <span class="accent">your match?</span></h1>
+      <p>Tell me your budget and what matters most to you. You'll get a personal report with your three best-fit areas, how each one scores on your priorities, commute and budget notes, and a plan for checking them out in person.</p>
+      <div class="pills">
+        <span class="pill">Free</span>
+        <span class="pill">About 2 minutes</span>
+        <span class="pill">No sign-up</span>
+      </div>
+      <div class="features">
+        <div class="feature"><div class="ico">🎯</div><div><b>Ranked to your priorities</b><span>Your #1 priority counts the most, so the matches reflect how you actually live.</span></div></div>
+        <div class="feature"><div class="ico">🚗</div><div><b>Commute and budget check</b><span>See rough drive times and whether each area fits your price range.</span></div></div>
+        <div class="feature"><div class="ico">🗺️</div><div><b>A plan to go explore</b><span>Map links, a test-drive checklist, and questions to ask before you buy.</span></div></div>
+      </div>
+      <button class="btn btn-primary btn-block" id="startBtn" style="margin-top:14px">Find my match</button>
+    </div>
+    <div class="card disclaimer">
+      <b>Good to know:</b> Matches are a starting point for your own research, not a rating of any community. Scores are general estimates and can't predict how happy you'll be in a place. Always confirm school assignments, commute times and prices yourself.
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="card hidden">
+    <div class="stepper"><div id="st1">Basics</div><div id="st2">Priorities</div><div id="st3">Details</div></div>
+
+    <div id="step1">
+      <h2>Where are you looking?</h2>
+      <p class="muted">Start with the area and your budget.</p>
+      <label class="field" for="area">City or area</label>
+      <input class="input" id="area" type="text" placeholder="e.g. Columbus, OH or northwest suburbs" value="Columbus, OH area">
+      <span class="field-label">Price range</span>
+      <div class="price-out" id="priceOut">$300K – $600K</div>
+      <div class="dual">
+        <div class="track"></div><div class="fill" id="priceFill"></div>
+        <input type="range" id="pMin" min="100000" max="2000000" step="25000" value="300000" aria-label="Minimum price">
+        <input type="range" id="pMax" min="100000" max="2000000" step="25000" value="600000" aria-label="Maximum price">
+      </div>
+      <div class="scale"><span>$100K</span><span>$2M+</span></div>
+      <div class="row2">
+        <div><label class="field-label" for="beds">Bedrooms</label>
+          <select class="input" id="beds"><option value="">Any</option><option>1+</option><option>2+</option><option>3+</option><option>4+</option><option>5+</option></select></div>
+        <div><label class="field-label" for="baths">Bathrooms</label>
+          <select class="input" id="baths"><option value="">Any</option><option>1+</option><option>1.5+</option><option>2+</option><option>3+</option></select></div>
+      </div>
+    </div>
+
+    <div id="step2" class="hidden">
+      <h2>What matters most?</h2>
+      <p class="muted">Tap your priorities in order. Your first pick carries the most weight. Pick as many as you like.</p>
+      <div class="prio" id="prio"></div>
+      <p class="tiny" id="prioHint" style="margin-top:8px">Tap again to remove one.</p>
+      <label class="field" for="commuteTo">Where do you commute to? <span class="muted" style="font-weight:400">(optional)</span></label>
+      <input class="input" id="commuteTo" type="text" placeholder="e.g. Downtown Columbus, Ohio State, Easton, an address">
+      <div id="commuteMore" class="hidden">
+        <span class="field-label">Longest drive you'd accept: <span id="maxOut">30 min</span></span>
+        <input class="single" type="range" id="maxCommute" min="10" max="90" step="5" value="30" aria-label="Maximum commute in minutes">
+        <div class="scale"><span>10 min</span><span>90 min</span></div>
+        <span class="field-label">How often will you make that drive?</span>
+        <div class="seg" id="freq">
+          <button data-v="5+ days a week" aria-pressed="true">5+ days a week</button>
+          <button data-v="2–4 days a week" aria-pressed="false">2–4 days a week</button>
+          <button data-v="about once a week" aria-pressed="false">About once a week</button>
+          <button data-v="rarely, I work remote" aria-pressed="false">Rarely / remote</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="step3" class="hidden">
+      <h2>Anything else?</h2>
+      <p class="muted">Describe the kind of place you'd love in your own words. This is optional, but it makes your matches more personal.</p>
+      <label class="field" for="notes">Lifestyle and must-haves</label>
+      <textarea class="input" id="notes" maxlength="600" placeholder="e.g. I want a big yard for my dog, walking distance to a coffee shop, and an older home with character."></textarea>
+      <p class="tiny">Please don't include anything personal like your name or address.</p>
+    </div>
+
+    <p class="err hidden" id="quizErr"></p>
+    <div class="nav">
+      <button class="btn btn-ghost" id="backBtn">Back</button>
+      <button class="btn btn-primary" id="nextBtn">Continue</button>
+    </div>
+  </section>
+
+  <!-- LOADING -->
+  <section id="loading" class="card loading hidden">
+    <div class="spinner"></div>
+    <h2>Finding your matches</h2>
+    <p class="muted">This usually takes 20 to 40 seconds.</p>
+    <ul class="lsteps" id="lsteps">
+      <li>Reading your priorities</li>
+      <li>Comparing neighborhoods in your area</li>
+      <li>Scoring how each one fits you</li>
+      <li>Checking commute and budget</li>
+      <li>Writing your visit plan</li>
+    </ul>
+  </section>
+
+  <!-- REPORT -->
+  <section id="report" class="hidden">
+    <div class="card rep-head">
+      <p class="eyebrow">Your Match Report</p>
+      <h1>Neighborhood Matchmaker</h1>
+      <p class="muted" id="repSub"></p>
+      <div class="facts" id="facts"></div>
+    </div>
+
+    <div class="card">
+      <p class="eyebrow">Quick summary</p>
+      <h2>How your 3 matches compare</h2>
+      <div class="qs" id="qs"></div>
+      <div class="cmp" id="cmp"></div>
+    </div>
+
+    <div class="card">
+      <p class="eyebrow">The big picture</p>
+      <p id="summary" style="margin:0"></p>
+    </div>
+
+    <div id="matches"></div>
+
+    <div class="card" id="planCard">
+      <p class="eyebrow">Go explore</p>
+      <h2 id="planTitle">Test-drive your top match</h2>
+      <ol class="plan" id="plan"></ol>
+      <h3 style="margin-top:18px">Questions worth asking</h3>
+      <ul class="list" id="questions"></ul>
+    </div>
+
+    <div class="card" id="resCard">
+      <p class="eyebrow">Check the details</p>
+      <h2>Helpful official resources</h2>
+      <p class="muted">Use these to confirm school assignments, property info and transit before you decide.</p>
+      <div class="res" id="res"></div>
+    </div>
+
+    <div class="card contact">
+      <p class="eyebrow">Ready for the next step?</p>
+      <h2>Let's go see these areas together</h2>
+      <p class="muted" id="ctaText">I can set up a home search in your top matches, send new listings the day they hit the market, and give you a driving tour so you can feel each neighborhood for yourself. No pressure.</p>
+      <div class="contact-actions">
+        <a class="btn btn-primary" id="callBtn" href="#">Call</a>
+        <a class="btn btn-light" id="textBtn" href="#">Text</a>
+        <a class="btn btn-light" id="emailBtn" href="#">Email</a>
+      </div>
+      <a class="more" id="searchLink" href="#" target="_blank" rel="noopener">Browse homes for sale in Central Ohio →</a>
+    </div>
+
+    <div class="actions no-print">
+      <button class="btn btn-ghost" id="saveBtn">Save PDF</button>
+      <button class="btn btn-ghost" id="shareBtn">Share</button>
+      <button class="btn btn-ghost" id="againBtn">New search</button>
+    </div>
+    <p class="tiny" id="repNote" style="margin-top:14px"></p>
+    <div class="card disclaimer" style="margin-top:14px">
+      <b>About this report:</b> Generated with the help of AI for education and planning. Scores reflect the priorities you chose, not an objective rating of any neighborhood, and they can't predict your satisfaction. Drive times and price ranges are rough estimates. Confirm school boundaries, prices, taxes and other details with official sources. Red 1 Realty and Will Gagnon support the Fair Housing Act and Equal Housing Opportunity.
+    </div>
+  </section>
+
+  <footer>
+    <p id="brokerLine"></p>
+  </footer>
+</main>
+
+<script>
+/* ============================================================
+   EDIT THIS BLOCK to brand the app. Everything else reads from it.
+   ============================================================ */
+const CONFIG = {
+  agentName:  "Will Gagnon",
+  agentTitle: "REALTOR® · Red 1 Realty · Working Smarter For You",
+  phone:      "614-571-4697",
+  email:      "willgagnonrealtor@gmail.com",
+  brokerage:  "Red 1 Realty",
+  brokerLine: "Will Gagnon, REALTOR® · Red 1 Realty · Columbus, Ohio · Working Smarter For You · Equal Housing Opportunity",
+  searchUrl:  "https://williamgagnon.red1realty.com",
+  // Matching service (Cloudflare Worker + Workers AI). The website uses its own domain; the app calls this URL.
+  apiUrl:     "https://willgagnon.com/api/match",
+  logoUrl:    "data:image/png;base64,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"
+};
+
+const $ = id => document.getElementById(id);
+const IS_FILE = location.protocol === "file:";
+const API = IS_FILE ? CONFIG.apiUrl : "/api/match";
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+
+const PRIORITIES = [
+  ["schools", "Highly rated schools"], ["commute", "Easy commute"], ["walk", "Walkable"],
+  ["dining", "Restaurants & nightlife"], ["coffee", "Coffee shops"], ["parks", "Parks & trails"],
+  ["quiet", "Quiet & elbow room"], ["safety", "Low crime"], ["family", "Kid-friendly amenities"],
+  ["transit", "Bus & transit"], ["shopping", "Shopping nearby"], ["fitness", "Gyms & fitness"],
+  ["invest", "Room to appreciate"]
+];
+const PLABEL = Object.fromEntries(PRIORITIES);
+
+/* ---------- Central Ohio starter data ----------
+   Rough, general estimates used to suggest candidates to the AI and to build an offline report.
+   p = typical single-family/condo price band in $K. Scores 1-10. gem = lesser-known pick. */
+const AREAS = [
+  { n: "Clintonville", c: "Columbus", lat: 40.035, lng: -83.017, p: [300, 575], gem: false, s: { schools: 6, walk: 8, dining: 7, coffee: 9, parks: 9, quiet: 7, safety: 8, family: 8, transit: 7, shopping: 6, fitness: 7, invest: 7 }, b: "Tree-lined streets, ravines and a long stretch of local shops along High Street give Clintonville a laid-back, neighborly feel close to campus and downtown." },
+  { n: "Short North & Italian Village", c: "Columbus", lat: 39.982, lng: -83.003, p: [350, 850], gem: false, s: { schools: 4, walk: 10, dining: 10, coffee: 10, parks: 6, quiet: 2, safety: 6, family: 4, transit: 9, shopping: 8, fitness: 9, invest: 7 }, b: "Galleries, patios and some of the city's best restaurants line High Street here, with condos, rowhomes and restored brick houses steps away." },
+  { n: "German Village", c: "Columbus", lat: 39.951, lng: -82.995, p: [450, 1100], gem: false, s: { schools: 4, walk: 9, dining: 9, coffee: 8, parks: 7, quiet: 6, safety: 7, family: 5, transit: 7, shopping: 6, fitness: 7, invest: 7 }, b: "Brick streets, 1800s cottages and Schiller Park make German Village one of the most charming and walkable spots just south of downtown." },
+  { n: "Downtown & Arena District", c: "Columbus", lat: 39.966, lng: -83.003, p: [225, 650], gem: false, s: { schools: 3, walk: 10, dining: 9, coffee: 9, parks: 8, quiet: 2, safety: 6, family: 3, transit: 10, shopping: 6, fitness: 9, invest: 7 }, b: "Condo and loft living next to the Scioto Mile, ballparks, arenas and offices, for people who want the city at their door." },
+  { n: "Merion Village & Schumacher Place", c: "Columbus", lat: 39.940, lng: -82.990, p: [250, 525], gem: true, s: { schools: 4, walk: 8, dining: 7, coffee: 7, parks: 6, quiet: 6, safety: 6, family: 6, transit: 7, shopping: 5, fitness: 6, invest: 8 }, b: "German Village's quieter neighbors offer similar older homes and easy downtown access, often for noticeably less money." },
+  { n: "Olde Towne East", c: "Columbus", lat: 39.962, lng: -82.965, p: [200, 600], gem: true, s: { schools: 4, walk: 7, dining: 6, coffee: 7, parks: 6, quiet: 5, safety: 5, family: 5, transit: 7, shopping: 4, fitness: 5, invest: 9 }, b: "Grand Victorian and Queen Anne homes, a growing food scene and a historic-district feel just east of downtown." },
+  { n: "University District & Old North", c: "Columbus", lat: 40.003, lng: -83.008, p: [250, 475], gem: false, s: { schools: 4, walk: 9, dining: 8, coffee: 9, parks: 6, quiet: 3, safety: 5, family: 4, transit: 9, shopping: 6, fitness: 8, invest: 7 }, b: "Lively, walkable and right next to Ohio State, with older homes, plenty of rentals and a young, energetic vibe." },
+  { n: "Grandview Heights", c: "Grandview Heights", lat: 39.980, lng: -83.040, p: [400, 850], gem: false, s: { schools: 9, walk: 9, dining: 8, coffee: 8, parks: 7, quiet: 7, safety: 9, family: 9, transit: 6, shopping: 7, fitness: 8, invest: 8 }, b: "A small, close-knit city with its own school district, a walkable Grandview Avenue strip and Grandview Yard minutes from downtown." },
+  { n: "Upper Arlington", c: "Upper Arlington", lat: 40.027, lng: -83.062, p: [450, 1100], gem: false, s: { schools: 10, walk: 6, dining: 7, coffee: 7, parks: 9, quiet: 8, safety: 10, family: 10, transit: 4, shopping: 7, fitness: 8, invest: 7 }, b: "Established suburb with highly rated schools, mature trees, lots of parks and pools, and a quick drive to campus and downtown." },
+  { n: "Bexley", c: "Bexley", lat: 39.969, lng: -82.937, p: [400, 1100], gem: false, s: { schools: 9, walk: 8, dining: 7, coffee: 8, parks: 8, quiet: 8, safety: 9, family: 9, transit: 6, shopping: 6, fitness: 7, invest: 7 }, b: "A historic small city east of downtown with stately homes, its own schools and a walkable Main Street with an independent movie theater." },
+  { n: "Worthington", c: "Worthington", lat: 40.093, lng: -83.018, p: [350, 725], gem: false, s: { schools: 9, walk: 7, dining: 7, coffee: 7, parks: 8, quiet: 8, safety: 9, family: 9, transit: 5, shopping: 7, fitness: 7, invest: 7 }, b: "New England-style Old Worthington, a Saturday farmers market and solid schools, with quick access to 315 and 270." },
+  { n: "Dublin", c: "Dublin", lat: 40.099, lng: -83.114, p: [400, 950], gem: false, s: { schools: 10, walk: 6, dining: 8, coffee: 7, parks: 9, quiet: 8, safety: 10, family: 10, transit: 3, shopping: 8, fitness: 9, invest: 8 }, b: "Polished suburb with top schools, miles of trails, the Bridge Park dining district and a historic downtown along the Scioto River." },
+  { n: "Hilliard", c: "Hilliard", lat: 40.033, lng: -83.158, p: [300, 575], gem: false, s: { schools: 8, walk: 5, dining: 6, coffee: 6, parks: 8, quiet: 8, safety: 9, family: 9, transit: 3, shopping: 7, fitness: 7, invest: 8 }, b: "Family-friendly west-side suburb with a revived Old Hilliard district, good schools and a lot of house for the money." },
+  { n: "Powell", c: "Powell", lat: 40.158, lng: -83.075, p: [450, 850], gem: false, s: { schools: 10, walk: 4, dining: 5, coffee: 5, parks: 8, quiet: 9, safety: 10, family: 10, transit: 2, shopping: 6, fitness: 7, invest: 7 }, b: "Quiet, upscale neighborhoods in the Olentangy schools with newer homes, bigger lots and the zoo nearby." },
+  { n: "Lewis Center & Orange Township", c: "Lewis Center", lat: 40.180, lng: -83.010, p: [350, 675], gem: false, s: { schools: 10, walk: 3, dining: 6, coffee: 5, parks: 8, quiet: 8, safety: 9, family: 10, transit: 2, shopping: 9, fitness: 8, invest: 8 }, b: "Newer subdivisions in the Olentangy schools with Polaris shopping and Highbanks Metro Park close by." },
+  { n: "Westerville", c: "Westerville", lat: 40.126, lng: -82.929, p: [300, 625], gem: false, s: { schools: 8, walk: 7, dining: 7, coffee: 7, parks: 9, quiet: 8, safety: 9, family: 9, transit: 4, shopping: 7, fitness: 7, invest: 7 }, b: "Uptown Westerville's shops and restaurants, Otterbein University and a big park and trail system give this suburb real small-town charm." },
+  { n: "Gahanna", c: "Gahanna", lat: 40.019, lng: -82.879, p: [300, 575], gem: false, s: { schools: 8, walk: 5, dining: 6, coffee: 6, parks: 8, quiet: 8, safety: 9, family: 9, transit: 4, shopping: 6, fitness: 7, invest: 7 }, b: "Creekside Gahanna offers a walkable town center on Big Walnut Creek, good parks and easy access to the airport and Easton." },
+  { n: "New Albany", c: "New Albany", lat: 40.081, lng: -82.809, p: [550, 1500], gem: false, s: { schools: 10, walk: 5, dining: 5, coffee: 5, parks: 9, quiet: 9, safety: 10, family: 10, transit: 2, shopping: 5, fitness: 8, invest: 8 }, b: "Georgian-style homes, white fences and leisure trails, with strong schools and a fast-growing business park nearby." },
+  { n: "Pickerington", c: "Pickerington", lat: 39.884, lng: -82.754, p: [300, 575], gem: false, s: { schools: 8, walk: 4, dining: 5, coffee: 5, parks: 7, quiet: 8, safety: 9, family: 9, transit: 2, shopping: 6, fitness: 6, invest: 7 }, b: "Southeast suburb with newer neighborhoods, well-regarded schools and an Olde Pickerington Village core." },
+  { n: "Canal Winchester", c: "Canal Winchester", lat: 39.843, lng: -82.805, p: [275, 500], gem: true, s: { schools: 7, walk: 5, dining: 5, coffee: 5, parks: 7, quiet: 8, safety: 8, family: 8, transit: 2, shopping: 5, fitness: 6, invest: 7 }, b: "A historic canal town with a charming downtown, newer subdivisions around it and prices that often beat the northern suburbs." },
+  { n: "Grove City", c: "Grove City", lat: 39.881, lng: -83.093, p: [275, 500], gem: true, s: { schools: 7, walk: 5, dining: 6, coffee: 5, parks: 8, quiet: 7, safety: 8, family: 8, transit: 3, shopping: 7, fitness: 7, invest: 7 }, b: "A growing south-side suburb with a busy Town Center, lots of parks and a quick hop up 71 to downtown." },
+  { n: "Delaware", c: "Delaware", lat: 40.299, lng: -83.068, p: [300, 550], gem: true, s: { schools: 7, walk: 7, dining: 6, coffee: 7, parks: 8, quiet: 8, safety: 8, family: 8, transit: 1, shopping: 6, fitness: 6, invest: 8 }, b: "A true small-town downtown with a college campus, older homes with character and newer neighborhoods on the edges." },
+  { n: "Reynoldsburg", c: "Reynoldsburg", lat: 39.955, lng: -82.812, p: [225, 400], gem: false, s: { schools: 6, walk: 4, dining: 5, coffee: 4, parks: 6, quiet: 6, safety: 6, family: 7, transit: 5, shopping: 6, fitness: 5, invest: 7 }, b: "Budget-friendly east-side suburb with quick freeway access and a mix of ranches, split-levels and newer builds." },
+  { n: "Sunbury & Galena", c: "Sunbury", lat: 40.243, lng: -82.859, p: [350, 675], gem: true, s: { schools: 8, walk: 4, dining: 4, coffee: 5, parks: 8, quiet: 9, safety: 9, family: 9, transit: 1, shopping: 3, fitness: 5, invest: 9 }, b: "Small-town squares, Hoover Reservoir nearby and lots of new construction in one of the fastest-growing parts of the region." },
+  { n: "Plain City & Jerome Township", c: "Plain City", lat: 40.107, lng: -83.267, p: [350, 675], gem: true, s: { schools: 9, walk: 3, dining: 4, coffee: 4, parks: 7, quiet: 9, safety: 9, family: 9, transit: 1, shopping: 4, fitness: 5, invest: 8 }, b: "Wide-open spaces and newer neighborhoods west of Dublin, with a quaint village center and room to breathe." }
+];
+
+const PLACES = [
+  { k: ["downtown columbus", "downtown", "arena district", "statehouse"], lat: 39.9612, lng: -82.9988, n: "Downtown Columbus" },
+  { k: ["ohio state", "osu", "campus", "wexner"], lat: 40.0067, lng: -83.0305, n: "Ohio State" },
+  { k: ["easton"], lat: 40.0507, lng: -82.9155, n: "Easton" },
+  { k: ["polaris"], lat: 40.1453, lng: -82.9813, n: "Polaris" },
+  { k: ["airport", "cmh", "john glenn"], lat: 39.998, lng: -82.8919, n: "John Glenn Airport" },
+  { k: ["rickenbacker"], lat: 39.8138, lng: -82.9277, n: "Rickenbacker" },
+  { k: ["intel", "licking county", "johnstown"], lat: 40.105, lng: -82.715, n: "the Intel site" },
+  { k: ["children's", "childrens", "nationwide children"], lat: 39.953, lng: -82.979, n: "Nationwide Children's" },
+  { k: ["riverside"], lat: 40.034, lng: -83.033, n: "Riverside Methodist" },
+  { k: ["honda", "marysville"], lat: 40.278, lng: -83.32, n: "Marysville" },
+  { k: ["bridge park"], lat: 40.099, lng: -83.115, n: "Bridge Park" },
+  { k: ["short north"], lat: 39.982, lng: -83.003, n: "the Short North" },
+  { k: ["tuttle"], lat: 40.07, lng: -83.13, n: "Tuttle" }
+];
+
+/* ---------- State ---------- */
+let step = 1;
+let picks = [];           // priority keys, in order
+let freq = "5+ days a week";
+let lastData = null;      // { input, report, source }
+
+/* ---------- Branding ---------- */
+function applyBranding() {
+  $("agentName").textContent = CONFIG.agentName;
+  $("agentTitle").textContent = CONFIG.agentTitle;
+  $("brokerLine").textContent = CONFIG.brokerLine;
+  if (CONFIG.logoUrl && CONFIG.logoUrl.indexOf("__") !== 0) {
+    $("logo").classList.add("has-img");
+    $("logo").innerHTML = '<img src="' + CONFIG.logoUrl + '" alt="' + esc(CONFIG.brokerage) + ' logo">';
+  }
+  const digits = CONFIG.phone.replace(/[^\d+]/g, "");
+  $("hdrCall").href = "tel:" + digits;
+  $("hdrCall").textContent = "Call " + CONFIG.agentName.split(" ")[0];
+  $("callBtn").href = "tel:" + digits;
+  $("searchLink").href = CONFIG.searchUrl;
+}
+
+function show(id) {
+  ["landing", "quiz", "loading", "report"].forEach(s => $(s).classList.toggle("hidden", s !== id));
+  window.scrollTo(0, 0);
+}
+
+/* ---------- Quiz ---------- */
+const money = v => v >= 2000000 ? "$2M+" : v >= 1000000 ? "$" + (v / 1000000).toFixed(v % 1000000 ? 2 : 0).replace(/0$/, "") + "M" : "$" + Math.round(v / 1000) + "K";
+function syncPrice(e) {
+  let lo = +$("pMin").value, hi = +$("pMax").value;
+  if (lo > hi - 50000) {
+    if (e && e.target.id === "pMin") { lo = hi - 50000; $("pMin").value = lo; }
+    else { hi = lo + 50000; $("pMax").value = hi; }
+  }
+  const span = 2000000 - 100000;
+  $("priceFill").style.left = ((lo - 100000) / span * 100) + "%";
+  $("priceFill").style.right = (100 - (hi - 100000) / span * 100) + "%";
+  $("priceOut").textContent = money(lo) + " – " + money(hi);
+}
+
+function renderPrio() {
+  $("prio").innerHTML = PRIORITIES.map(([k, l]) => {
+    const i = picks.indexOf(k);
+    return '<button type="button" data-k="' + k + '" class="' + (i >= 0 ? "sel" : "") + '" aria-pressed="' + (i >= 0) + '"><span class="n">' + (i >= 0 ? i + 1 : "") + "</span>" + esc(l) + "</button>";
+  }).join("");
+}
+
+function goStep(n) {
+  step = n;
+  [1, 2, 3].forEach(i => {
+    $("step" + i).classList.toggle("hidden", i !== n);
+    $("st" + i).classList.toggle("on", i <= n);
+  });
+  $("nextBtn").textContent = n === 3 ? "Get my match report" : "Continue";
+  $("quizErr").classList.add("hidden");
+  window.scrollTo(0, 0);
+}
+
+function quizError(msg) { $("quizErr").textContent = msg; $("quizErr").classList.remove("hidden"); }
+
+function collect() {
+  const commuteTo = $("commuteTo").value.trim().slice(0, 120);
+  return {
+    area: ($("area").value.trim() || "Columbus, OH area").slice(0, 100),
+    minPrice: +$("pMin").value, maxPrice: +$("pMax").value,
+    beds: $("beds").value, baths: $("baths").value,
+    priorities: (picks.length ? picks : ["parks", "dining", "schools"]).slice(),
+    commuteTo, maxCommute: commuteTo ? +$("maxCommute").value : 0,
+    commuteFreq: commuteTo ? freq : "",
+    notes: $("notes").value.trim().slice(0, 600)
+  };
+}
+
+/* ---------- Local scoring (Central Ohio) ---------- */
+function isCentralOhio(area) {
+  const a = (" " + area.toLowerCase() + " ").replace(/[^a-z0-9' ]/g, " ");
+  if (/columbus|central ohio|franklin county|delaware county|licking county|fairfield county/.test(a)) return true;
+  if (/\b(oh|ohio)\b/.test(a) && !/cincinnati|cleveland|dayton|toledo|akron|youngstown|canton/.test(a)) return true;
+  return AREAS.some(x => a.includes(" " + x.c.toLowerCase() + " ") || x.n.toLowerCase().split(/ & | and /).some(p => a.includes(p.trim())));
+}
+function hav(aLat, aLng, bLat, bLng) {
+  const R = 3958.8, r = Math.PI / 180;
+  const dLat = (bLat - aLat) * r, dLng = (bLng - aLng) * r;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(aLat * r) * Math.cos(bLat * r) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+function findPlace(text) {
+  const t = text.toLowerCase();
+  if (!t) return null;
+  const p = PLACES.find(pl => pl.k.some(k => t.includes(k)));
+  if (p) return p;
+  const a = AREAS.find(x => t.includes(x.c.toLowerCase()) || x.n.toLowerCase().split(/ & | and /).some(s => t.includes(s.trim())));
+  return a ? { lat: a.lat, lng: a.lng, n: a.c } : null;
+}
+function driveMin(area, place) {
+  const miles = hav(area.lat, area.lng, place.lat, place.lng) * 1.3;
+  const m = 5 + miles * 1.45;
+  return [Math.max(5, Math.round(m * 0.85 / 5) * 5), Math.max(10, Math.round(m * 1.25 / 5) * 5)];
+}
+const FREQ_W = { "5+ days a week": 5, "2–4 days a week": 3, "about once a week": 1.5, "rarely, I work remote": 0.5 };
+
+function scoreLocal(input) {
+  const place = findPlace(input.commuteTo);
+  const pr = input.priorities;
+  const lo = input.minPrice / 1000, hi = input.maxPrice >= 2000000 ? 99999 : input.maxPrice / 1000;
+  return AREAS.map(a => {
+    let sum = 0, wsum = 0;
+    const scores = {};
+    let commute = null;
+    if (place) {
+      commute = driveMin(a, place);
+      scores.commute = clamp(Math.round(11 - (commute[0] + commute[1]) / 2 / 5), 1, 10);
+    } else if (pr.includes("commute")) {
+      const dt = driveMin(a, PLACES[0]);
+      scores.commute = clamp(Math.round(11 - (dt[0] + dt[1]) / 2 / 5), 1, 10);
+    }
+    pr.forEach((k, i) => {
+      const w = Math.max(1, 6 - i);
+      const v = k === "commute" ? scores.commute : a.s[k];
+      if (v != null) { sum += v * w; wsum += w; scores[k] = v; }
+    });
+    if (place && !pr.includes("commute")) {
+      const w = FREQ_W[input.commuteFreq] || 2;
+      sum += scores.commute * w; wsum += w;
+    }
+    let base = wsum ? sum / wsum : 6;
+    const overlap = Math.max(0, Math.min(hi, a.p[1]) - Math.max(lo, a.p[0]));
+    const bfit = overlap / (a.p[1] - a.p[0]);
+    let budget = bfit >= 0.5 ? "comfortable" : bfit > 0.12 ? "workable" : "stretch";
+    if (hi < a.p[0] * 0.9 || lo > a.p[1]) budget = "stretch";
+    let total = base * (0.62 + 0.38 * Math.min(1, bfit * 1.6));
+    if (commute && input.maxCommute && commute[0] > input.maxCommute) total -= 1.5;
+    return { a, scores, commute, budget, bfit, total, fit: clamp(Math.round(total + 0.6), 1, 10) };
+  }).sort((x, y) => y.total - x.total);
+}
+
+function pickThree(ranked) {
+  const top = ranked.slice(0, 2);
+  const gem = ranked.slice(2).find(r => r.a.gem && r.budget !== "stretch") || ranked[2];
+  return [top[0], top[1], gem];
+}
+
+/* ---------- Offline / fallback report ---------- */
+function scoreNote(k, v, a) {
+  const L = PLABEL[k].toLowerCase();
+  if (k === "commute") return v >= 8 ? "A short drive for your commute." : v >= 5 ? "A manageable drive most days." : "Expect a longer drive; test it at rush hour.";
+  if (k === "schools") return v >= 9 ? "Served by a district with strong state report card results. Confirm the exact school assignment." : v >= 7 ? "Solid school options; check the state report card for the specific buildings." : "School results vary here; many buyers look at specific buildings, charters or private options.";
+  if (k === "safety") return "Check the local police department's crime map for current, street-level information.";
+  return v >= 9 ? "A real strength for " + L + "." : v >= 7 ? "Good options for " + L + " nearby." : v >= 5 ? "Some " + L + ", but not the main draw." : "Limited " + L + "; you'd likely drive for it.";
+}
+function localReport(input) {
+  const ranked = scoreLocal(input);
+  const three = pickThree(ranked);
+  const roles = ["best", "alternative", "gem"];
+  const place = findPlace(input.commuteTo);
+  return {
+    summary: "Based on your budget of " + money(input.minPrice) + " to " + money(input.maxPrice) + " and your top priorities (" + input.priorities.slice(0, 3).map(k => PLABEL[k].toLowerCase()).join(", ") + "), " + three[0].a.n + " comes out on top, with " + three[1].a.n + " close behind. " + three[2].a.n + " is a lesser-known option worth a drive-through.",
+    matches: three.map((r, i) => ({
+      name: r.a.n, city: r.a.c + ", OH", role: roles[i], fit: r.fit,
+      headline: i === 0 ? "Your strongest overall fit." : i === 1 ? "A strong alternative with a slightly different feel." : "A hidden gem that fits more than you might expect.",
+      vibe: r.a.b,
+      scores: input.priorities.slice(0, 5).map(k => ({ key: k, priority: PLABEL[k], score: r.scores[k] || 6, note: scoreNote(k, r.scores[k] || 6, r.a) })),
+      commute: r.commute ? { low: r.commute[0], high: r.commute[1], note: "Rough drive to " + place.n + ". Traffic can add more at rush hour." } : null,
+      budget: { fit: r.budget, note: "Homes here commonly sell from about $" + r.a.p[0] + "K to $" + r.a.p[1] + "K" + (r.a.p[1] >= 1000 ? "+" : "") + ", depending on size and condition." },
+      good_to_know: [], spots: []
+    })),
+    visit_plan: [
+      place ? "Drive from " + place.n + " to " + three[0].a.n + " at the time you'd normally head home." : "Drive into " + three[0].a.n + " on a weekday evening and again on a weekend morning.",
+      "Park and walk the main street or town center for 20 to 30 minutes.",
+      "Drive a few residential streets with homes in your price range.",
+      "Visit one park, café or spot tied to your #1 priority.",
+      "Ask me to pull the homes currently for sale there so you can compare prices."
+    ],
+    questions: [
+      "Which school buildings serve the specific streets I like?",
+      "What are property taxes on homes in my price range here?",
+      "How fast are homes selling, and are buyers paying over asking?"
+    ]
+  };
+}
+
+/* ---------- Submit ---------- */
+let stepTimer = null;
+function startLoadingAnim() {
+  const lis = [...$("lsteps").children];
+  lis.forEach(li => li.className = "");
+  let i = 0;
+  lis[0].className = "on";
+  clearInterval(stepTimer);
+  stepTimer = setInterval(() => {
+    if (i < lis.length - 1) { lis[i].className = "done"; i++; lis[i].className = "on"; }
+  }, 5500);
+}
+
+async function submit() {
+  const input = collect();
+  const local = isCentralOhio(input.area);
+  show("loading");
+  startLoadingAnim();
+  let candidates = [];
+  if (local) {
+    candidates = scoreLocal(input).slice(0, 9).map(r => ({
+      name: r.a.n, city: r.a.c, price_k: r.a.p, fit_estimate: r.fit, budget: r.budget, lesser_known: r.a.gem,
+      drive_min: r.commute, scores: Object.fromEntries(input.priorities.map(k => [PLABEL[k], r.scores[k]]).filter(x => x[1] != null))
+    }));
+  }
+  const payload = Object.assign({}, input, {
+    priorities: input.priorities.map(k => PLABEL[k]),
+    candidates
+  });
+  let report = null, source = "ai";
+  try {
+    const ctl = new AbortController();
+    const to = setTimeout(() => ctl.abort(), 75000);
+    const res = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload), signal: ctl.signal });
+    clearTimeout(to);
+    const data = await res.json().catch(() => ({}));
+    if (res.ok && data.report && data.report.matches && data.report.matches.length) report = data.report;
+  } catch (e) { /* fall through */ }
+  if (!report) {
+    if (local) { report = localReport(input); source = "local"; }
+  }
+  clearInterval(stepTimer);
+  if (!report) {
+    show("quiz"); goStep(3);
+    quizError("Sorry, the matchmaker couldn't reach its service just now. Check your connection and try again. For areas outside Central Ohio it needs an internet connection.");
+    return;
+  }
+  report.matches = report.matches.slice(0, 3);
+  lastData = { input, report, source };
+  renderReport(lastData);
+  show("report");
+}
+
+/* ---------- Report ---------- */
+const ROLE = { best: "Best overall match", alternative: "Strong alternative", gem: "Hidden gem worth a look" };
+const BUDGET = { comfortable: ["Fits your budget", "ok"], workable: ["Workable", "warn"], stretch: ["A stretch", "bad"] };
+const mapQ = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+
+function renderReport({ input, report, source }) {
+  const today = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  $("repSub").textContent = "Your personal neighborhood matches for " + input.area + ", ranked by how well they fit what you told me. Prepared " + today + ".";
+  $("facts").innerHTML =
+    '<div><small>Budget</small><b>' + esc(money(input.minPrice) + "–" + money(input.maxPrice)) + "</b></div>" +
+    '<div><small>Beds</small><b>' + esc(input.beds || "Any") + "</b></div>" +
+    '<div><small>Baths</small><b>' + esc(input.baths || "Any") + "</b></div>";
+
+  const ms = report.matches;
+  $("qs").innerHTML = ms.map((m, i) =>
+    '<a href="#m' + i + '"><span class="rk ' + (m.role === "gem" ? "gem" : i === 0 ? "one" : "") + '">' + (m.role === "gem" ? "★" : i + 1) + '</span><span class="nm"><b>' + esc(m.name) + "</b><span>" + esc(ROLE[m.role] || "Match") + '</span></span><span class="fit">' + m.fit + "<small>/10</small></span></a>").join("");
+
+  // Priority comparison (top 4 priorities that have scores)
+  const labels = [];
+  ms.forEach(m => (m.scores || []).forEach(s => { if (!labels.includes(s.priority)) labels.push(s.priority); }));
+  $("cmp").innerHTML = labels.slice(0, 4).map(l =>
+    "<div><h4>" + esc(l) + "</h4>" + ms.map(m => {
+      const s = (m.scores || []).find(x => x.priority === l);
+      const v = s ? s.score : null;
+      return '<div class="r"><span>' + esc(m.name) + '</span><div class="bar"><div style="width:' + (v ? v * 10 : 0) + '%"></div></div><b>' + (v || "–") + "</b></div>";
+    }).join("") + "</div>").join("");
+
+  $("summary").textContent = report.summary || "";
+
+  const dest = input.commuteTo;
+  $("matches").innerHTML = ms.map((m, i) => {
+    const where = m.name + ", " + (m.city || input.area);
+    const b = m.budget ? (BUDGET[m.budget.fit] || BUDGET.workable) : null;
+    const commute = m.commute && m.commute.high ? '<div><small>Commute</small><b>' + m.commute.low + "–" + m.commute.high + " min</b><p>" + esc(m.commute.note || "") + "</p></div>" : "";
+    const budget = b ? '<div><small>Budget</small><b class="' + b[1] + '">' + b[0] + "</b><p>" + esc(m.budget.note || "") + "</p></div>" : "";
+    const links = [
+      '<a href="' + mapQ(where) + '" target="_blank" rel="noopener">📍 Map</a>',
+      '<a href="' + mapQ("restaurants near " + where) + '" target="_blank" rel="noopener">🍽️ Restaurants</a>',
+      '<a href="' + mapQ("parks near " + where) + '" target="_blank" rel="noopener">🌳 Parks</a>',
+      '<a href="' + mapQ("schools near " + where) + '" target="_blank" rel="noopener">🏫 Schools</a>',
+      dest ? '<a href="https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(where) + "&destination=" + encodeURIComponent(dest) + '&travelmode=driving" target="_blank" rel="noopener">🚗 Check commute</a>' : "",
+      '<a class="hot" href="' + CONFIG.searchUrl + '" target="_blank" rel="noopener">🏠 Homes for sale</a>'
+    ].join("");
+    return '<div class="card match' + (m.role === "gem" ? " gem" : "") + '" id="m' + i + '">' +
+      '<p class="eyebrow">' + esc(ROLE[m.role] || "Match") + "</p>" +
+      '<div class="top"><div class="ring" style="--pct:' + m.fit * 10 + '"><div><b>' + m.fit + "</b><small>OF 10</small></div></div>" +
+      "<div><h2>" + esc(m.name) + '</h2><div class="city">' + esc(m.city || "") + "</div></div></div>" +
+      (m.headline ? '<p class="headline">' + esc(m.headline) + "</p>" : "") +
+      "<p>" + esc(m.vibe || "") + "</p>" +
+      '<div class="sc">' + (m.scores || []).map(s =>
+        '<div><div class="t"><b>' + esc(s.priority) + "</b><b>" + s.score + '/10</b></div><div class="bar" style="margin-top:4px"><div style="width:' + s.score * 10 + '%"></div></div>' + (s.note ? "<p>" + esc(s.note) + "</p>" : "") + "</div>").join("") + "</div>" +
+      ((commute || budget) ? '<div class="boxes">' + commute + budget + "</div>" : "") +
+      ((m.good_to_know && m.good_to_know.length) ? '<h3>Good to know</h3><ul class="list">' + m.good_to_know.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>" : "") +
+      ((m.spots && m.spots.length) ? '<h3>Local spots to check out</h3><div class="chips">' + m.spots.map(x => '<span class="chip">' + esc(x) + "</span>").join("") + "</div>" : "") +
+      '<div class="links no-print">' + links + "</div></div>";
+  }).join("");
+
+  $("planTitle").textContent = "Test-drive " + (ms[0] ? ms[0].name : "your top match");
+  $("plan").innerHTML = (report.visit_plan || []).map(x => "<li>" + esc(x) + "</li>").join("");
+  $("questions").innerHTML = (report.questions || []).map(x => "<li>" + esc(x) + "</li>").join("");
+
+  const ohio = isCentralOhio(input.area) || /\b(oh|ohio)\b/i.test(input.area);
+  const res = ohio ? [
+    ["https://reportcard.education.ohio.gov/", "Ohio School Report Cards", "Official ratings for every Ohio district and school building."],
+    ["https://www.cota.com/", "COTA", "Central Ohio bus routes, schedules and trip planning."],
+    ["https://www.franklincountyauditor.com/", "Franklin County Auditor", "Property values, taxes and records (Columbus and most suburbs)."],
+    ["https://www.columbus.gov/", "City of Columbus", "City services, neighborhood info and public safety resources."]
+  ] : [
+    [mapQ(input.area + " school district"), "Local school districts", "Look up the official district site and state report card."],
+    [mapQ(input.area + " county auditor"), "County property records", "Find the county auditor or assessor for values and taxes."],
+    [mapQ(input.area + " city hall"), "City government", "Official city services and neighborhood resources."]
+  ];
+  $("res").innerHTML = res.map(r => '<a href="' + r[0] + '" target="_blank" rel="noopener">' + esc(r[1]) + "<span>" + esc(r[2]) + "</span></a>").join("");
+
+  // Contact buttons carry the results so Will has context
+  const digits = CONFIG.phone.replace(/[^\d+]/g, "");
+  const list = ms.map((m, i) => (i + 1) + ". " + m.name + " (" + m.fit + "/10)").join("\n");
+  const msg = "Hi " + CONFIG.agentName.split(" ")[0] + ", I used your Neighborhood Matchmaker. My matches:\n" + list +
+    "\nBudget: " + money(input.minPrice) + "–" + money(input.maxPrice) + (input.beds ? ", " + input.beds + " beds" : "") +
+    "\nCan you send me homes in these areas?";
+  $("textBtn").href = "sms:" + digits + "?body=" + encodeURIComponent(msg);
+  $("emailBtn").href = "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent("My Neighborhood Matchmaker results") + "&body=" + encodeURIComponent(msg);
+  $("repNote").textContent = source === "local"
+    ? "This report was built from my built-in Central Ohio guide because the AI service wasn't reachable. Connect to the internet and run a new search for a more detailed version."
+    : "";
+}
+
+function shareText() {
+  if (!lastData) return "";
+  return "My Neighborhood Matchmaker results from " + CONFIG.agentName + ", " + CONFIG.brokerage + ":\n" +
+    lastData.report.matches.map((m, i) => (i + 1) + ". " + m.name + " – " + m.fit + "/10").join("\n") +
+    "\nTry it: https://willgagnon.com/match";
+}
+
+/* ---------- Wire up ---------- */
+applyBranding();
+renderPrio();
+syncPrice();
+$("pMin").addEventListener("input", syncPrice);
+$("pMax").addEventListener("input", syncPrice);
+$("startBtn").onclick = () => { show("quiz"); goStep(1); };
+$("prio").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const k = b.dataset.k, i = picks.indexOf(k);
+  if (i >= 0) picks.splice(i, 1); else picks.push(k);
+  renderPrio();
+});
+$("commuteTo").addEventListener("input", () => $("commuteMore").classList.toggle("hidden", !$("commuteTo").value.trim()));
+$("maxCommute").addEventListener("input", () => $("maxOut").textContent = $("maxCommute").value + " min");
+$("freq").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  freq = b.dataset.v;
+  [...$("freq").children].forEach(x => x.setAttribute("aria-pressed", x === b));
+});
+$("backBtn").onclick = () => { if (step === 1) show("landing"); else goStep(step - 1); };
+$("nextBtn").onclick = () => {
+  if (step === 1) {
+    if ($("area").value.trim().length < 2) return quizError("Please enter a city or area.");
+    goStep(2);
+  } else if (step === 2) {
+    if (!picks.length) return quizError("Pick at least one priority so I know what to match on.");
+    goStep(3);
+  } else submit();
+};
+$("againBtn").onclick = () => { show("quiz"); goStep(1); };
+$("saveBtn").onclick = () => {
+  if (window.AndroidApp && AndroidApp.print) AndroidApp.print("Neighborhood Match Report");
+  else window.print();
+};
+$("shareBtn").onclick = async () => {
+  const t = shareText();
+  if (window.AndroidApp && AndroidApp.share) return AndroidApp.share(t);
+  if (navigator.share) { try { await navigator.share({ title: "My Neighborhood Matches", text: t }); } catch (e) {} return; }
+  try { await navigator.clipboard.writeText(t); $("shareBtn").textContent = "Copied!"; setTimeout(() => $("shareBtn").textContent = "Share", 1800); } catch (e) {}
+};
+</script>
+</body>
+</html>
