@@ -4,6 +4,7 @@
   "assets": { "directory": "." },
   "workers_dev": true,
   "routes": [
-    { "pattern": "willgagnon.com", "custom_domain": true }
+    { "pattern": "willgagnon.com", "custom_domain": true },
+    { "pattern": "www.willgagnon.com", "custom_domain": true }
   ]
 }
