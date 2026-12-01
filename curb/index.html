@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#BB0000">
+<title>Curb Appeal Grader | Red 1 Realty</title>
+<meta name="description" content="Free curb appeal grade for your home from Will Gagnon, REALTOR® with Red 1 Realty. Snap a photo, get a letter grade and a game plan.">
+<link rel="icon" type="image/png" href="red1-logo.png">
+<link rel="apple-touch-icon" href="red1-logo.png">
+<style>
+  :root {
+    --red: #BB0000; --red-dark: #8E0000; --red-soft: #FBEAEA;
+    --black: #111111; --gray: #5F5F5F; --line: #E3E3E3; --bg: #F6F6F6; --white: #FFFFFF;
+    --green: #1B7F3B; --amber: #B26B00; --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg); color: var(--black); line-height: 1.45; -webkit-font-smoothing: antialiased;
+  }
+  header.brand {
+    background: var(--black); color: var(--white);
+    padding: calc(14px + env(safe-area-inset-top)) 16px 14px;
+    display: flex; align-items: center; gap: 12px; border-bottom: 4px solid var(--red);
+  }
+  .logo { background: var(--red); color: var(--white); font-weight: 900; border-radius: 8px; padding: 6px 10px; font-size: 15px; line-height: 1.1; text-align: center; flex-shrink: 0; }
+  .logo small { display: block; font-size: 9px; font-weight: 700; letter-spacing: 2px; }
+  .logo.has-img { background: transparent; padding: 0; }
+  .logo img { display: block; width: 46px; height: 46px; }
+  .agent { font-size: 14px; flex: 1; min-width: 0; }
+  .agent b { display: block; font-size: 16px; }
+  .agent span { color: #CFCFCF; font-size: 12px; }
+  .hdr-call { color: var(--white); background: var(--red); text-decoration: none; font-weight: 700; font-size: 13px; padding: 8px 12px; border-radius: 10px; white-space: nowrap; }
+  main { max-width: 640px; margin: 0 auto; padding: 18px 16px 40px; }
+  .card { background: var(--white); border-radius: var(--radius); padding: 22px 18px; box-shadow: 0 1px 3px rgba(0,0,0,.06); margin-bottom: 16px; }
+  .eyebrow { color: var(--red); font-weight: 800; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; margin: 0 0 6px; }
+  h1 { font-size: 30px; line-height: 1.15; margin: 0 0 10px; }
+  h1 .accent { color: var(--red); }
+  h2 { font-size: 22px; line-height: 1.25; margin: 0 0 8px; }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  p { margin: 0 0 12px; }
+  .muted { color: var(--gray); font-size: 14px; }
+  .tiny { color: var(--gray); font-size: 12px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+  .pill { background: var(--red-soft); color: var(--red-dark); border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 600; }
+  button { font: inherit; cursor: pointer; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 12px; padding: 14px 20px; font-weight: 700; font-size: 16px; min-height: 48px; text-decoration: none; }
+  .btn-primary { background: var(--red); color: var(--white); }
+  .btn-primary:active { background: var(--red-dark); }
+  .btn-primary:disabled { background: #D9A3A3; cursor: not-allowed; }
+  .btn-dark { background: var(--black); color: var(--white); }
+  .btn-ghost { background: transparent; color: var(--black); border: 1.5px solid var(--line); }
+  .btn-light { background: var(--white); color: var(--black); }
+  .btn-block { width: 100%; }
+  .link-btn { background: none; border: 0; color: var(--red); font-weight: 700; text-decoration: underline; padding: 8px 0; font-size: 14px; }
+  label.field { display: block; font-weight: 700; font-size: 14px; margin: 16px 0 6px; }
+  .input { width: 100%; border: 1.5px solid var(--line); border-radius: 12px; background: var(--white); font: inherit; font-size: 16px; padding: 12px 14px; color: var(--black); outline: 0; }
+  .input:focus { border-color: var(--red); }
+  .drop { margin-top: 6px; border: 2px dashed #CFCFCF; border-radius: 14px; padding: 22px 14px; text-align: center; background: #FCFCFC; cursor: pointer; display: block; }
+  .drop:hover, .drop.drag { border-color: var(--red); background: var(--red-soft); }
+  .drop .ico { font-size: 34px; line-height: 1; display: block; margin-bottom: 6px; }
+  .drop b { display: block; font-size: 16px; }
+  .thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+  .thumb { position: relative; aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: var(--line); }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .thumb button { position: absolute; top: 4px; right: 4px; width: 26px; height: 26px; border-radius: 50%; border: 0; background: rgba(0,0,0,.7); color: #fff; font-size: 15px; line-height: 26px; padding: 0; }
+  .thumb .feat { position: absolute; left: 4px; bottom: 4px; background: var(--red); color: #fff; font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 6px; letter-spacing: .5px; }
+  .tips { margin: 12px 0 0; padding-left: 18px; color: var(--gray); font-size: 13px; }
+  .tips li { margin-bottom: 3px; }
+  .disclaimer { font-size: 12px; color: var(--gray); }
+  .disclaimer b { color: var(--black); }
+  .hidden { display: none !important; }
+
+  /* Loading */
+  .loading { text-align: center; padding: 40px 18px; }
+  .spinner { width: 54px; height: 54px; border-radius: 50%; border: 5px solid var(--red-soft); border-top-color: var(--red); margin: 0 auto 18px; animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .scanwrap { position: relative; max-width: 320px; margin: 0 auto 18px; border-radius: 12px; overflow: hidden; }
+  .scanwrap img { width: 100%; display: block; filter: saturate(.9); }
+  .scanwrap::after { content: ""; position: absolute; left: 0; right: 0; height: 30%; background: linear-gradient(180deg, rgba(187,0,0,0), rgba(187,0,0,.35), rgba(187,0,0,0)); animation: scan 1.8s ease-in-out infinite; }
+  @keyframes scan { 0% { top: -30%; } 100% { top: 100%; } }
+
+  /* Results */
+  .hero-photo { width: 100%; border-radius: 12px; display: block; margin-bottom: 16px; max-height: 340px; object-fit: cover; }
+  .grade-row { display: flex; gap: 16px; align-items: center; }
+  .ring { --pct: 0; --col: var(--red); flex-shrink: 0; width: 112px; height: 112px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--col) calc(var(--pct) * 1%), var(--line) 0); }
+  .ring > div { width: 90px; height: 90px; border-radius: 50%; background: var(--white); display: grid; place-items: center; text-align: center; }
+  .ring b { font-size: 38px; line-height: 1; font-weight: 900; }
+  .ring small { display: block; font-size: 12px; color: var(--gray); font-weight: 700; margin-top: 2px; }
+  .grade-copy h2 { margin-bottom: 4px; }
+  .style-tag { display: inline-block; font-size: 12px; font-weight: 700; color: var(--gray); background: var(--bg); padding: 3px 8px; border-radius: 6px; margin-top: 4px; }
+  .notice { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .notice li { background: var(--bg); border-radius: 10px; padding: 10px 12px; font-weight: 600; font-size: 15px; display: flex; gap: 10px; align-items: flex-start; }
+  .notice li span { background: var(--black); color: #fff; border-radius: 50%; width: 22px; height: 22px; font-size: 12px; display: grid; place-items: center; flex-shrink: 0; margin-top: 1px; }
+  .rc { display: grid; gap: 12px; }
+  .rc-item .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .rc-item .top b { font-size: 15px; }
+  .rc-item .lg { font-weight: 900; font-size: 15px; min-width: 30px; text-align: right; }
+  .bar { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; margin: 5px 0 4px; }
+  .bar > div { height: 100%; border-radius: 99px; width: 0; transition: width .8s ease; }
+  .rc-item p { font-size: 13px; color: var(--gray); margin: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: var(--bg); color: var(--black); }
+  .chip.good { background: #E7F4EC; color: var(--green); }
+  .filter { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 14px; }
+  .filter button { border: 1.5px solid var(--line); background: var(--white); border-radius: 999px; padding: 7px 12px; font-size: 13px; font-weight: 700; }
+  .filter button[aria-pressed="true"] { background: var(--black); color: #fff; border-color: var(--black); }
+  .tier { margin-top: 14px; }
+  .tier > h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--gray); margin-bottom: 8px; }
+  .tier.start > h3 { color: var(--red); }
+  .proj { border: 1.5px solid var(--line); border-radius: 12px; padding: 13px 14px; margin-bottom: 10px; }
+  .tier.start .proj { border-color: var(--red); }
+  .proj h4 { margin: 0 0 4px; font-size: 16px; }
+  .proj p { margin: 0 0 8px; font-size: 14px; color: var(--gray); }
+  .chip.hi { background: var(--red-soft); color: var(--red-dark); }
+  .chip.dark { background: var(--black); color: #fff; }
+  .opp { display: flex; align-items: center; gap: 14px; }
+  .opp .num { font-size: 40px; font-weight: 900; color: var(--red); line-height: 1; min-width: 70px; }
+  .meter { height: 12px; border-radius: 99px; background: linear-gradient(90deg, #E3E3E3, #F2B8B8, var(--red)); position: relative; margin-top: 8px; }
+  .meter i { position: absolute; top: -5px; width: 4px; height: 22px; background: var(--black); border-radius: 2px; transform: translateX(-2px); }
+  .totals { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .totals div { background: var(--bg); border-radius: 10px; padding: 10px 12px; }
+  .totals small { display: block; color: var(--gray); font-size: 12px; }
+  .totals b { font-size: 17px; }
+  .seg { display: inline-flex; border: 1.5px solid var(--line); border-radius: 10px; overflow: hidden; margin: 6px 0 12px; }
+  .seg button { border: 0; background: var(--white); padding: 8px 14px; font-weight: 700; font-size: 14px; }
+  .seg button[aria-pressed="true"] { background: var(--black); color: var(--white); }
+  .jokes { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .jokes li { background: #FFF6E5; border-left: 4px solid var(--amber); padding: 10px 12px; border-radius: 8px; font-size: 15px; }
+  .contact { background: var(--black); color: var(--white); }
+  .contact .muted { color: #CFCFCF; }
+  .contact h2 { color: #fff; }
+  .contact-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+  .contact-actions .btn { padding: 12px 6px; font-size: 14px; }
+  .contact a.more { color: #fff; font-weight: 700; display: inline-block; margin-top: 14px; font-size: 14px; }
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  /* Self-check */
+  .q { border-bottom: 1px dashed var(--line); padding: 12px 0; }
+  .q:last-child { border-bottom: 0; }
+  .q b { display: block; font-size: 15px; }
+  .q small { color: var(--gray); font-size: 13px; display: block; margin-bottom: 8px; }
+  .q .opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .q .opts button { border: 1.5px solid var(--line); background: #fff; border-radius: 10px; padding: 9px 4px; font-size: 13px; font-weight: 700; }
+  .q .opts button[aria-pressed="true"] { border-color: var(--red); background: var(--red-soft); color: var(--red-dark); }
+
+  footer { font-size: 12px; color: var(--gray); padding: 0 4px; }
+  @media (max-width: 380px) {
+    h1 { font-size: 26px; }
+    .ring { width: 96px; height: 96px; } .ring > div { width: 76px; height: 76px; } .ring b { font-size: 32px; }
+    .hdr-call { display: none; }
+  }
+  @media print {
+    header.brand, .no-print, #roastCard, .filter { display: none !important; }
+    body { background: #fff; }
+    .card { box-shadow: none; border: 1px solid var(--line); break-inside: avoid; }
+    .contact { background: #fff; color: #000; } .contact .muted { color: #333; }
+  }
+</style>
+</head>
+<body>
+
+<header class="brand">
+  <div class="logo" id="logo">RED 1<small>REALTY</small></div>
+  <div class="agent">
+    <b id="agentName">Will Gagnon</b>
+    <span id="agentTitle">REALTOR® · Red 1 Realty</span>
+  </div>
+  <a class="hdr-call" id="hdrCall" href="#">Call Will</a>
+</header>
+
+<main>
+  <!-- START -->
+  <section id="start">
+    <div class="card">
+      <p class="eyebrow">Curb Appeal Grader</p>
+      <h1>What do buyers see when they pull up to <span class="accent">your house?</span></h1>
+      <p>Add a photo of the front of your home and get a curb appeal grade, a report card for each part of the outside, and a simple game plan with rough costs.</p>
+      <div class="pills">
+        <span class="pill">Free</span>
+        <span class="pill">About 30 seconds</span>
+        <span class="pill">No sign-up</span>
+      </div>
+
+      <label class="field" for="address">Home address <span class="muted" style="font-weight:400">(optional, goes on your report)</span></label>
+      <input class="input" id="address" type="text" autocomplete="street-address" placeholder="123 Main St, Columbus, OH">
+
+      <label class="field">Photos of the front of your home</label>
+      <label class="drop" id="drop" for="photoInput">
+        <span class="ico">📷</span>
+        <b id="dropTitle">Take or choose a photo</b>
+        <span class="muted" id="dropSub">Up to 4 angles of the same house. The first one is featured.</span>
+      </label>
+      <input id="photoInput" type="file" accept="image/*" multiple class="hidden">
+      <div class="thumbs" id="thumbs"></div>
+      <ul class="tips">
+        <li>Stand across the street so the whole house fits in the frame.</li>
+        <li>Daylight works best. Avoid shooting straight into the sun.</li>
+        <li>Extra angles help when a tree or car blocks the view.</li>
+      </ul>
+
+      <button class="btn btn-primary btn-block" id="gradeBtn" disabled style="margin-top:16px">Grade My Home</button>
+      <p style="text-align:center;margin:8px 0 0"><button class="link-btn" id="selfCheckLink">No photo handy? Take the 1-minute self-check</button></p>
+    </div>
+
+    <div class="card disclaimer">
+      <p><b>About your results.</b> Grades are generated by AI from the photos you share and are for planning and fun only. This is not a home inspection, appraisal or valuation, and it only reflects what's visible. Project costs and times are rough Central Ohio ranges; get quotes before you start.</p>
+      <p style="margin:0">Your photos are used to create your report and aren't saved or shared.</p>
+    </div>
+  </section>
+
+  <!-- LOADING -->
+  <section id="loading" class="card loading hidden">
+    <div class="scanwrap"><img id="scanImg" alt=""></div>
+    <div class="spinner" id="spinner"></div>
+    <h2 id="loadTitle">Grading your curb appeal...</h2>
+    <p class="muted" id="loadMsg">Looking at the lawn and landscaping</p>
+  </section>
+
+  <!-- PHOTO PROBLEM / ERROR -->
+  <section id="problem" class="card hidden">
+    <p class="eyebrow" id="probEyebrow">Let's try that again</p>
+    <h2 id="probTitle">We need a better look</h2>
+    <p id="probMsg" class="muted"></p>
+    <div class="actions">
+      <button class="btn btn-primary" id="probRetry">Try another photo</button>
+      <button class="btn btn-ghost" id="probSelf">Use the self-check</button>
+    </div>
+  </section>
+
+  <!-- SELF-CHECK -->
+  <section id="selfcheck" class="card hidden">
+    <p class="eyebrow">1-minute self-check</p>
+    <h2>Rate what you see from the street</h2>
+    <p class="muted">Stand at the curb (or picture it) and be honest. Tap one answer for each.</p>
+    <div id="questions"></div>
+    <div class="actions" style="margin-top:16px">
+      <button class="btn btn-ghost" id="selfBack">Back</button>
+      <button class="btn btn-primary" id="selfGo" disabled>See my grade</button>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results" class="hidden">
+    <div class="card">
+      <p class="eyebrow">Your curb appeal grade</p>
+      <img class="hero-photo hidden" id="resPhoto" alt="Your home">
+      <div class="grade-row">
+        <div class="ring" id="ring"><div><span><b id="resGrade">B</b><small id="resScore">80 / 100</small></span></div></div>
+        <div class="grade-copy">
+          <h2 id="resHeadline"></h2>
+          <div class="muted" id="resAddress"></div>
+          <span class="style-tag hidden" id="resStyle"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="noticeCard">
+      <p class="eyebrow">First impressions</p>
+      <h2>What buyers notice first</h2>
+      <ul class="notice" id="resNotice"></ul>
+    </div>
+
+    <div class="card">
+      <p class="eyebrow">Report card</p>
+      <h2>How each area scores</h2>
+      <div class="rc" id="resCats"></div>
+      <div id="strengthsWrap" style="margin-top:16px">
+        <h3>Already working for you</h3>
+        <div class="chips" id="resStrengths"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="eyebrow">Room to grow</p>
+      <h2>Opportunity score</h2>
+      <div class="opp">
+        <div class="num" id="oppNum">50</div>
+        <div style="flex:1">
+          <div class="muted" id="oppText"></div>
+          <div class="meter"><i id="oppPin"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="planCard">
+      <p class="eyebrow">Your game plan</p>
+      <h2>Projects that move the needle</h2>
+      <p class="muted">Start at the top. Costs are rough ranges for DIY or hiring help.</p>
+      <div class="filter" id="filter">
+        <button data-f="all" aria-pressed="true">All</button>
+        <button data-f="quick" aria-pressed="false">Afternoon fixes</button>
+        <button data-f="weekend" aria-pressed="false">Weekend projects</button>
+        <button data-f="bigger" aria-pressed="false">Bigger jobs</button>
+      </div>
+      <div id="resPlan"></div>
+      <div class="totals" id="totals"></div>
+    </div>
+
+    <div class="card" id="roastCard">
+      <p class="eyebrow">Just for fun</p>
+      <h2>Roast my house 🔥</h2>
+      <p class="muted">A few jokes about your home's curb appeal. Only the house gets roasted, never the people.</p>
+      <div class="seg" id="roastLevel">
+        <button data-l="gentle" aria-pressed="false">Gentle</button>
+        <button data-l="medium" aria-pressed="true">Medium</button>
+        <button data-l="spicy" aria-pressed="false">Spicy</button>
+      </div>
+      <button class="btn btn-dark btn-block" id="roastBtn">Roast it</button>
+      <ul class="jokes" id="jokes" style="margin-top:12px"></ul>
+    </div>
+
+    <div class="card contact">
+      <p class="eyebrow">Thinking about selling?</p>
+      <h2 id="ctaTitle">Let's make your first impression count</h2>
+      <p class="muted" id="ctaText">I can tell you which of these projects actually pay off in your neighborhood, which to skip, and what your home could sell for. No pressure, just a straight answer.</p>
+      <div class="contact-actions">
+        <a class="btn btn-primary" id="callBtn" href="#">Call</a>
+        <a class="btn btn-light" id="textBtn" href="#">Text</a>
+        <a class="btn btn-light" id="emailBtn" href="#">Email</a>
+      </div>
+      <a class="more" id="searchLink" href="#" target="_blank" rel="noopener">Browse homes for sale in Central Ohio →</a>
+    </div>
+
+    <div class="actions no-print">
+      <button class="btn btn-ghost" id="saveBtn">Save as PDF</button>
+      <button class="btn btn-ghost" id="againBtn">Grade another home</button>
+    </div>
+    <p class="tiny" style="margin-top:14px" id="resNote"></p>
+  </section>
+
+  <footer>
+    <p id="brokerLine"></p>
+  </footer>
+</main>
+
+<script>
+/* ============================================================
+   EDIT THIS BLOCK to brand the app. Everything else reads from it.
+   ============================================================ */
+const CONFIG = {
+  agentName:  "Will Gagnon",
+  agentTitle: "REALTOR® · Red 1 Realty · Working Smarter For You",
+  phone:      "614-571-4697",
+  email:      "willgagnonrealtor@gmail.com",
+  brokerage:  "Red 1 Realty",
+  brokerLine: "Will Gagnon, REALTOR® · Red 1 Realty · Columbus, Ohio · Working Smarter For You · Equal Housing Opportunity",
+  searchUrl:  "https://williamgagnon.red1realty.com",
+  // Grading service (Cloudflare Worker + Workers AI). The website uses its own domain; the app calls this URL.
+  apiUrl:     "https://willgagnon.com/api/curb",
+  logoUrl:    "data:image/png;base64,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"
+};
+
+const $ = id => document.getElementById(id);
+const IS_FILE = location.protocol === "file:";
+const API = IS_FILE ? CONFIG.apiUrl : "/api/curb";
+const CATS = ["Landscaping & Lawn", "Front Door & Entry", "Paint & Siding", "Roof & Gutters", "Windows & Trim", "Driveway & Walkways", "Lighting & Details"];
+
+let photos = [];        // [{url (small preview dataURL), img (HTMLImageElement)}]
+let lastImage = "";     // image sent for grading (for roast)
+let report = null;
+
+// ---------- Branding ----------
+function applyBranding() {
+  $("agentName").textContent = CONFIG.agentName;
+  $("agentTitle").textContent = CONFIG.agentTitle;
+  $("brokerLine").textContent = CONFIG.brokerLine;
+  if (CONFIG.logoUrl && CONFIG.logoUrl.indexOf("__") !== 0) {
+    $("logo").classList.add("has-img");
+    $("logo").innerHTML = '<img src="' + CONFIG.logoUrl + '" alt="' + CONFIG.brokerage + ' logo">';
+  }
+  const digits = CONFIG.phone.replace(/[^\d+]/g, "");
+  $("hdrCall").href = "tel:" + digits;
+  $("hdrCall").textContent = "Call " + CONFIG.agentName.split(" ")[0];
+  $("searchLink").href = CONFIG.searchUrl;
+}
+
+function show(id) {
+  ["start", "loading", "problem", "selfcheck", "results"].forEach(x => $(x).classList.toggle("hidden", x !== id));
+  window.scrollTo({ top: 0 });
+}
+
+// ---------- Photos ----------
+function loadImage(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("bad image")); };
+    img.src = url;
+  });
+}
+function drawScaled(img, maxEdge) {
+  const s = Math.min(1, maxEdge / Math.max(img.naturalWidth, img.naturalHeight));
+  const c = document.createElement("canvas");
+  c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
+  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+  return c;
+}
+async function addFiles(fileList) {
+  const files = [...fileList].filter(f => /^image\//.test(f.type) || /\.(jpe?g|png|webp|heic)$/i.test(f.name));
+  for (const f of files) {
+    if (photos.length >= 4) break;
+    try {
+      const img = await loadImage(f);
+      photos.push({ img, url: drawScaled(img, 300).toDataURL("image/jpeg", 0.8) });
+    } catch (e) { alertMsg("One of those photos couldn't be opened. Try a JPG or PNG."); }
+  }
+  renderThumbs();
+}
+function renderThumbs() {
+  $("thumbs").innerHTML = photos.map((p, i) =>
+    '<div class="thumb"><img src="' + p.url + '" alt="Photo ' + (i + 1) + '">' +
+    (i === 0 ? '<span class="feat">FEATURED</span>' : '') +
+    '<button data-i="' + i + '" aria-label="Remove photo">×</button></div>').join("");
+  $("gradeBtn").disabled = photos.length === 0;
+  $("dropTitle").textContent = photos.length ? (photos.length < 4 ? "Add another angle" : "4 photos added") : "Take or choose a photo";
+}
+$("thumbs").addEventListener("click", e => {
+  const b = e.target.closest("button[data-i]"); if (!b) return;
+  photos.splice(+b.dataset.i, 1); renderThumbs();
+});
+$("photoInput").addEventListener("change", e => { addFiles(e.target.files); e.target.value = ""; });
+["dragenter", "dragover"].forEach(ev => $("drop").addEventListener(ev, e => { e.preventDefault(); $("drop").classList.add("drag"); }));
+["dragleave", "drop"].forEach(ev => $("drop").addEventListener(ev, e => { e.preventDefault(); $("drop").classList.remove("drag"); }));
+$("drop").addEventListener("drop", e => addFiles(e.dataTransfer.files));
+
+// Combine up to 4 photos into one image so the AI sees every angle at once.
+function buildImage() {
+  if (photos.length === 1) return drawScaled(photos[0].img, 1280).toDataURL("image/jpeg", 0.82);
+  const cols = 2, rows = photos.length > 2 ? 2 : 1, cw = 640, ch = 480;
+  const c = document.createElement("canvas");
+  c.width = cols * cw; c.height = rows * ch;
+  const g = c.getContext("2d");
+  g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+  photos.forEach((p, i) => {
+    const x = (i % cols) * cw, y = Math.floor(i / cols) * ch;
+    const s = Math.max(cw / p.img.naturalWidth, ch / p.img.naturalHeight);
+    const w = p.img.naturalWidth * s, h = p.img.naturalHeight * s;
+    g.save(); g.beginPath(); g.rect(x, y, cw, ch); g.clip();
+    g.drawImage(p.img, x + (cw - w) / 2, y + (ch - h) / 2, w, h);
+    g.restore();
+    g.strokeStyle = "#fff"; g.lineWidth = 6; g.strokeRect(x, y, cw, ch);
+  });
+  return c.toDataURL("image/jpeg", 0.82);
+}
+
+// ---------- Grading ----------
+const LOAD_MSGS = ["Looking at the lawn and landscaping", "Checking the front door and entry", "Sizing up paint, siding and trim", "Scanning the roofline and gutters", "Walking the driveway and path", "Adding up your game plan"];
+let loadTimer = null;
+function startLoading(img, title) {
+  $("scanImg").src = img || "";
+  $("scanImg").parentElement.classList.toggle("hidden", !img);
+  $("spinner").classList.toggle("hidden", !!img);
+  $("loadTitle").textContent = title;
+  let i = 0; $("loadMsg").textContent = LOAD_MSGS[0];
+  clearInterval(loadTimer);
+  loadTimer = setInterval(() => { i = (i + 1) % LOAD_MSGS.length; $("loadMsg").textContent = LOAD_MSGS[i]; }, 2200);
+  show("loading");
+}
+async function callApi(payload, timeoutMs) {
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), timeoutMs || 60000);
+  try {
+    const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload), signal: ctl.signal });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) throw Object.assign(new Error(data.error || ("HTTP " + r.status)), { code: data.error });
+    return data;
+  } finally { clearTimeout(t); }
+}
+$("gradeBtn").addEventListener("click", async () => {
+  if (!photos.length) return;
+  lastImage = buildImage();
+  startLoading(lastImage, "Grading your curb appeal...");
+  try {
+    const data = await callApi({ image: lastImage, address: $("address").value.trim() }, 70000);
+    clearInterval(loadTimer);
+    const rep = data.report;
+    if (!rep || !rep.is_house) {
+      return problem("We need a better look", (rep && rep.photo_problem ? rep.photo_problem + ". " : "") + "Try a daytime photo taken from across the street with the whole front of the house in view.");
+    }
+    report = rep;
+    renderResults(rep, { photo: photos[0].url && drawScaled(photos[0].img, 1100).toDataURL("image/jpeg", 0.85), ai: true });
+  } catch (e) {
+    clearInterval(loadTimer);
+    const offline = !navigator.onLine;
+    problem(offline ? "You're offline" : "We couldn't finish grading",
+      offline ? "Photo grading needs an internet connection. You can still take the 1-minute self-check right now."
+              : "The grading service didn't answer this time. Give it another try in a minute, or use the 1-minute self-check instead.", true);
+  }
+});
+function problem(title, msg, isError) {
+  $("probEyebrow").textContent = isError ? "Something went wrong" : "Let's try that again";
+  $("probTitle").textContent = title;
+  $("probMsg").textContent = msg;
+  $("probRetry").textContent = isError ? "Try again" : "Try another photo";
+  show("problem");
+}
+$("probRetry").addEventListener("click", () => show("start"));
+$("probSelf").addEventListener("click", () => openSelfCheck());
+
+// ---------- Helpers ----------
+function letter(score) {
+  const s = Math.round(score);
+  if (s >= 97) return "A+"; if (s >= 93) return "A"; if (s >= 90) return "A-";
+  if (s >= 87) return "B+"; if (s >= 83) return "B"; if (s >= 80) return "B-";
+  if (s >= 77) return "C+"; if (s >= 73) return "C"; if (s >= 70) return "C-";
+  if (s >= 67) return "D+"; if (s >= 63) return "D"; if (s >= 60) return "D-";
+  return "F";
+}
+function catLetter(n) { return ["F","F","D-","D","C-","C","C+","B","B+","A","A+"][Math.max(0, Math.min(10, Math.round(n)))]; }
+function colorFor(score) { return score >= 85 ? "#1B7F3B" : score >= 70 ? "#111111" : "#BB0000"; }
+function money(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
+function range(lo, hi) {
+  if (!hi && !lo) return "Little to no cost";
+  if (lo === hi) return money(lo);
+  return money(lo) + "–" + money(hi);
+}
+function esc(s) { return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function alertMsg(m) { const p = $("dropSub"); p.textContent = m; p.style.color = "var(--red)"; setTimeout(() => { p.textContent = "Up to 4 angles of the same house. The first one is featured."; p.style.color = ""; }, 4000); }
+const EFFORT = { quick: "Afternoon fix", weekend: "Weekend project", bigger: "Bigger job" };
+const IMPACT = { high: "High impact", medium: "Medium impact", low: "Nice touch" };
+const TIERS = [["start_here", "Start here", "start"], ["consider", "Worth considering", ""], ["optional", "Extra polish", ""]];
+
+// ---------- Results ----------
+let planFilter = "all";
+function renderResults(rep, opts) {
+  const score = rep.overall_score, g = letter(score);
+  $("resGrade").textContent = g;
+  $("resGrade").style.color = colorFor(score);
+  $("resScore").textContent = score + " / 100";
+  const ring = $("ring"); ring.style.setProperty("--col", colorFor(score)); ring.style.setProperty("--pct", 0);
+  requestAnimationFrame(() => setTimeout(() => animateRing(score), 50));
+  $("resHeadline").textContent = rep.headline || headlineFor(score);
+  const addr = $("address").value.trim();
+  $("resAddress").textContent = addr;
+  $("resStyle").textContent = rep.home_style || "";
+  $("resStyle").classList.toggle("hidden", !rep.home_style);
+  if (opts.photo) { $("resPhoto").src = opts.photo; $("resPhoto").classList.remove("hidden"); }
+  else $("resPhoto").classList.add("hidden");
+
+  $("noticeCard").classList.toggle("hidden", !rep.buyer_first_notice.length);
+  $("resNotice").innerHTML = rep.buyer_first_notice.map((t, i) => "<li><span>" + (i + 1) + "</span>" + esc(t) + "</li>").join("");
+
+  $("resCats").innerHTML = rep.categories.map(c => {
+    const pct = c.score * 10, col = c.score >= 8 ? "#1B7F3B" : c.score >= 6 ? "#111111" : "#BB0000";
+    return '<div class="rc-item"><div class="top"><b>' + esc(c.name) + '</b><span class="lg" style="color:' + col + '">' + catLetter(c.score) + '</span></div>' +
+      '<div class="bar"><div data-w="' + pct + '" style="background:' + col + '"></div></div>' +
+      (c.note ? '<p>' + esc(c.note) + '</p>' : '') + '</div>';
+  }).join("");
+  setTimeout(() => document.querySelectorAll("#resCats .bar > div").forEach(d => d.style.width = d.dataset.w + "%"), 120);
+  $("strengthsWrap").classList.toggle("hidden", !rep.strengths.length);
+  $("resStrengths").innerHTML = rep.strengths.map(s => '<span class="chip good">✓ ' + esc(s) + '</span>').join("");
+
+  const opp = rep.opportunity_score;
+  $("oppNum").textContent = opp;
+  $("oppPin").style.left = opp + "%";
+  $("oppText").textContent = opp >= 70 ? "Lots of easy upside. A few affordable projects could noticeably raise your grade."
+    : opp >= 40 ? "Some solid upside. Pick two or three projects below and you'll see a difference."
+    : "Your home is already close to its best. Focus on upkeep and small finishing touches.";
+
+  planFilter = "all";
+  document.querySelectorAll("#filter button").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === "all"));
+  renderPlan(rep);
+
+  $("roastCard").classList.toggle("hidden", !opts.ai);
+  $("jokes").innerHTML = "";
+
+  // Contact links with a summary
+  const top = rep.projects.slice(0, 3).map(p => p.title).join("; ");
+  const first = CONFIG.agentName.split(" ")[0];
+  const summary = "Hi " + first + ", I used your Curb Appeal Grader" + (addr ? " for " + addr : "") + ". My home got a " + g + " (" + score + "/100)." +
+    (top ? " Top projects: " + top + "." : "") + " I'd like to talk about what's worth doing.";
+  const digits = CONFIG.phone.replace(/[^\d+]/g, "");
+  $("callBtn").href = "tel:" + digits;
+  $("textBtn").href = "sms:" + digits + "?body=" + encodeURIComponent(summary);
+  $("emailBtn").href = "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent("My Curb Appeal Grade: " + g) + "&body=" + encodeURIComponent(summary);
+  $("ctaTitle").textContent = score >= 85 ? "Your home makes a great first impression" : "Let's make your first impression count";
+  $("resNote").textContent = (opts.ai ? "Graded by AI from your photo" : "Based on your self-check answers") + " on " + new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) + ". For planning only; not an inspection, appraisal or valuation. Costs are rough Central Ohio ranges.";
+  $("saveBtn").classList.toggle("hidden", IS_FILE);
+  show("results");
+}
+function animateRing(score) {
+  const ring = $("ring"), start = performance.now(), dur = 900;
+  (function step(t) {
+    const k = Math.min(1, (t - start) / dur), e = 1 - Math.pow(1 - k, 3);
+    ring.style.setProperty("--pct", (score * e).toFixed(1));
+    if (k < 1) requestAnimationFrame(step);
+  })(start);
+}
+function headlineFor(s) {
+  return s >= 90 ? "This home is ready for its close-up." : s >= 80 ? "A strong first impression with a few easy wins left." :
+    s >= 70 ? "Good bones from the curb, with some clear upgrades available." : "There's real upside here with some focused work.";
+}
+function renderPlan(rep) {
+  const list = rep.projects.filter(p => planFilter === "all" || p.effort === planFilter);
+  let html = "";
+  TIERS.forEach(([key, label, cls]) => {
+    const items = list.filter(p => p.priority === key);
+    if (!items.length) return;
+    html += '<div class="tier ' + cls + '"><h3>' + label + '</h3>' + items.map(p =>
+      '<div class="proj"><h4>' + esc(p.title) + '</h4>' + (p.why ? '<p>' + esc(p.why) + '</p>' : '') +
+      '<div class="chips"><span class="chip dark">' + range(p.cost_low, p.cost_high) + '</span>' +
+      '<span class="chip">' + EFFORT[p.effort] + '</span>' +
+      '<span class="chip ' + (p.impact === "high" ? "hi" : "") + '">' + IMPACT[p.impact] + '</span>' +
+      '<span class="chip">' + (p.kind === "upkeep" ? "Upkeep" : "Upgrade") + '</span></div></div>').join("") + '</div>';
+  });
+  $("resPlan").innerHTML = html || '<p class="muted">No projects in this group. Try another filter.</p>';
+  const sumLo = list.reduce((a, p) => a + p.cost_low, 0), sumHi = list.reduce((a, p) => a + p.cost_high, 0);
+  const startItems = rep.projects.filter(p => p.priority === "start_here");
+  $("totals").innerHTML = list.length ? '<div><small>' + (planFilter === "all" ? "Everything listed" : "These projects") + '</small><b>' + range(sumLo, sumHi) + '</b></div>' +
+    '<div><small>"Start here" only</small><b>' + (startItems.length ? range(startItems.reduce((a, p) => a + p.cost_low, 0), startItems.reduce((a, p) => a + p.cost_high, 0)) : "—") + '</b></div>' : "";
+  $("planCard").classList.toggle("hidden", !rep.projects.length);
+}
+$("filter").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b || !report) return;
+  planFilter = b.dataset.f;
+  document.querySelectorAll("#filter button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  renderPlan(report);
+});
+
+// ---------- Roast ----------
+let roastLevel = "medium";
+$("roastLevel").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  roastLevel = b.dataset.l;
+  document.querySelectorAll("#roastLevel button").forEach(x => x.setAttribute("aria-pressed", x === b));
+});
+$("roastBtn").addEventListener("click", async () => {
+  if (!lastImage) return;
+  const btn = $("roastBtn"); btn.disabled = true; btn.textContent = "Warming up the jokes...";
+  try {
+    const data = await callApi({ image: lastImage, mode: "roast", intensity: roastLevel }, 45000);
+    $("jokes").innerHTML = (data.jokes || []).map(j => "<li>" + esc(j) + "</li>").join("") || "<li>Your house left us speechless. Try again?</li>";
+    btn.textContent = "Roast it again";
+  } catch (e) {
+    $("jokes").innerHTML = "<li>The comedians are on break. Try again in a minute.</li>";
+    btn.textContent = "Roast it";
+  } finally { btn.disabled = false; }
+});
+
+// ---------- Self-check (works offline) ----------
+const SELF = [
+  { name: "Landscaping & Lawn", ask: "Lawn, beds, shrubs and trees", tip: { 0: ["Edge, weed and fresh-mulch the beds", "Fresh mulch and crisp bed edges are the cheapest big upgrade you can make.", "quick", 100, 400, "high", "upkeep"], 1: ["Add seasonal color by the entry", "A couple of planters or a row of flowers draws the eye to the front door.", "quick", 60, 250, "medium", "upgrade"] } },
+  { name: "Front Door & Entry", ask: "Door, hardware, porch and steps", tip: { 0: ["Refresh the front door", "A new coat of paint and updated handle set makes the whole entry feel cared for.", "quick", 80, 350, "high", "upgrade"], 1: ["Add a new doormat and planters", "Small touches frame the door and make the entry feel welcoming.", "quick", 50, 200, "medium", "upgrade"] } },
+  { name: "Paint & Siding", ask: "Color, condition, peeling or stains", tip: { 0: ["Power wash, then touch up paint", "Washing off grime and mildew often makes siding look years newer before you spend on paint.", "weekend", 150, 600, "high", "upkeep"], 1: ["Power wash the siding", "A once-a-year wash keeps colors bright and buyers impressed.", "quick", 100, 300, "medium", "upkeep"] } },
+  { name: "Roof & Gutters", ask: "Shingles, moss, gutters and downspouts", tip: { 0: ["Have the roof and gutters looked at", "Visible roof wear worries buyers. A repair estimate now beats a surprise during the inspection.", "bigger", 300, 2500, "high", "upkeep"], 1: ["Clean and straighten the gutters", "Clean, straight gutters and downspouts quietly say the home is well maintained.", "quick", 100, 300, "low", "upkeep"] } },
+  { name: "Windows & Trim", ask: "Glass, shutters, trim and screens", tip: { 0: ["Repaint trim and fix shutters", "Crisp trim and straight shutters sharpen the whole front of the house.", "weekend", 200, 900, "medium", "upkeep"], 1: ["Wash windows and screens", "Sparkling glass reads as bright and well kept from the street.", "quick", 0, 150, "low", "upkeep"] } },
+  { name: "Driveway & Walkways", ask: "Cracks, stains, weeds, edges", tip: { 0: ["Patch, clean and seal the driveway", "Filling cracks and sealing turns a tired driveway into a clean frame for the house.", "weekend", 150, 700, "medium", "upkeep"], 1: ["Pull weeds from the cracks and edge the walk", "Clean lines along the walk make the path to the door feel inviting.", "quick", 0, 60, "low", "upkeep"] } },
+  { name: "Lighting & Details", ask: "House numbers, mailbox, lights", tip: { 0: ["Update lights, house numbers and mailbox", "Matching modern fixtures and numbers are an affordable way to make the house look updated.", "quick", 150, 600, "high", "upgrade"], 1: ["Add path or porch lighting", "Soft evening lighting helps the home shine in online photos and drive-bys.", "quick", 60, 300, "medium", "upgrade"] } },
+];
+const selfAns = {};
+function openSelfCheck() {
+  $("questions").innerHTML = SELF.map((q, i) =>
+    '<div class="q"><b>' + q.name + '</b><small>' + q.ask + '</small><div class="opts" data-q="' + i + '">' +
+    ["Needs work", "It's OK", "Looks great"].map((t, v) => '<button data-v="' + v + '" aria-pressed="' + (selfAns[i] === v) + '">' + t + '</button>').join("") + '</div></div>').join("");
+  updateSelfGo();
+  show("selfcheck");
+}
+function updateSelfGo() { $("selfGo").disabled = Object.keys(selfAns).length < SELF.length; }
+$("questions").addEventListener("click", e => {
+  const b = e.target.closest("button[data-v]"); if (!b) return;
+  const wrap = b.parentElement; selfAns[wrap.dataset.q] = +b.dataset.v;
+  wrap.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  updateSelfGo();
+});
+$("selfCheckLink").addEventListener("click", openSelfCheck);
+$("selfBack").addEventListener("click", () => show("start"));
+$("selfGo").addEventListener("click", () => {
+  const pts = [4, 7, 9.5];
+  const cats = SELF.map((q, i) => ({ name: q.name, score: Math.round(pts[selfAns[i]]), note: ["You rated this as needing work.", "You rated this as OK.", "You rated this as looking great."][selfAns[i]] }));
+  const avg = cats.reduce((a, c) => a + c.score, 0) / cats.length;
+  const score = Math.max(40, Math.min(98, Math.round(avg * 10)));
+  const projects = [];
+  SELF.forEach((q, i) => {
+    const v = selfAns[i]; if (v === 2) return;
+    const t = q.tip[v];
+    projects.push({ title: t[0], why: t[1], effort: t[2], cost_low: t[3], cost_high: t[4], impact: t[5], kind: t[6], priority: v === 0 ? (t[5] === "high" ? "start_here" : "consider") : "optional" });
+  });
+  const order = { start_here: 0, consider: 1, optional: 2 };
+  projects.sort((a, b) => order[a.priority] - order[b.priority]);
+  if (projects.length && !projects.some(p => p.priority === "start_here")) projects[0].priority = "start_here";
+  const weak = cats.filter(c => c.score <= 4).length;
+  report = {
+    overall_score: score, headline: headlineFor(score), home_style: "",
+    buyer_first_notice: [], categories: cats,
+    strengths: cats.filter(c => c.score >= 9).map(c => c.name),
+    projects, opportunity_score: Math.min(95, 20 + weak * 15 + projects.length * 5),
+  };
+  renderResults(report, { photo: photos[0] ? drawScaled(photos[0].img, 1100).toDataURL("image/jpeg", 0.85) : null, ai: false });
+});
+
+// ---------- Misc ----------
+$("againBtn").addEventListener("click", () => { photos = []; report = null; lastImage = ""; renderThumbs(); show("start"); });
+$("saveBtn").addEventListener("click", () => window.print());
+
+applyBranding();
+renderThumbs();
+</script>
+</body>
+</html>

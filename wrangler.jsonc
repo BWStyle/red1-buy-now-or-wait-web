@@ -1,7 +1,9 @@
 {
   "name": "red1-buy-now-or-wait-web",
+  "main": "worker.js",
   "compatibility_date": "2026-11-01",
   "assets": { "directory": "." },
+  "ai": { "binding": "AI" },
   "workers_dev": true,
   "routes": [
     { "pattern": "willgagnon.com", "custom_domain": true },
