@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#BB0000">
+<title>Home Value Maximizer | Red 1 Realty</title>
+<meta name="description" content="Upload photos of your home and get a free, room-by-room pre-sale prep plan: what to fix, what to skip, and how to show it. From Will Gagnon, REALTOR® with Red 1 Realty.">
+<link rel="icon" type="image/png" href="red1-logo.png">
+<link rel="apple-touch-icon" href="red1-logo.png">
+<style>
+  :root {
+    --red: #BB0000; --red-dark: #8E0000; --red-deep: #5A0303; --red-soft: #FBEAEA;
+    --black: #111111; --ink2: #3a3a3a; --gray: #5F5F5F; --line: #E3E3E3; --bg: #F6F6F6; --white: #FFFFFF;
+    --green: #1B7F3B; --green-bg: #EAF6EE; --amber: #8A6100; --amber-bg: #FFF6E0; --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background: var(--bg); color: var(--black); line-height: 1.45; -webkit-font-smoothing: antialiased; }
+  header.brand { background: var(--black); color: var(--white); padding: calc(14px + env(safe-area-inset-top)) 16px 14px; display: flex; align-items: center; gap: 12px; border-bottom: 4px solid var(--red); }
+  .logo { background: var(--red); color: var(--white); font-weight: 900; border-radius: 8px; padding: 6px 10px; font-size: 15px; line-height: 1.1; text-align: center; flex-shrink: 0; }
+  .logo small { display: block; font-size: 9px; font-weight: 700; letter-spacing: 2px; }
+  .logo.has-img { background: transparent; padding: 0; }
+  .logo img { display: block; width: 46px; height: 46px; }
+  .agent { font-size: 14px; flex: 1; min-width: 0; }
+  .agent b { display: block; font-size: 16px; }
+  .agent span { color: #CFCFCF; font-size: 12px; }
+  .hdr-call { color: var(--white); background: var(--red); text-decoration: none; font-weight: 700; font-size: 13px; padding: 8px 12px; border-radius: 10px; white-space: nowrap; }
+  main { max-width: 760px; margin: 0 auto; padding: 18px 16px 40px; }
+  .card { background: var(--white); border-radius: var(--radius); padding: 22px 18px; box-shadow: 0 1px 3px rgba(0,0,0,.06); margin-bottom: 16px; }
+  .eyebrow { color: var(--red); font-weight: 800; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; margin: 0 0 6px; }
+  h1 { font-size: 30px; line-height: 1.15; margin: 0 0 10px; }
+  h1 .accent { color: var(--red); }
+  h2 { font-size: 22px; line-height: 1.25; margin: 0 0 8px; }
+  h3 { font-size: 17px; margin: 18px 0 10px; }
+  p { margin: 0 0 12px; }
+  .muted { color: var(--gray); font-size: 14px; }
+  .tiny { color: var(--gray); font-size: 12px; }
+  button { font: inherit; cursor: pointer; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 12px; padding: 14px 20px; font-weight: 700; font-size: 16px; min-height: 48px; text-decoration: none; }
+  .btn-primary { background: var(--red); color: var(--white); }
+  .btn-primary:active { background: var(--red-dark); }
+  .btn-primary:disabled { background: #D9A3A3; cursor: not-allowed; }
+  .btn-ghost { background: transparent; color: var(--black); border: 1.5px solid var(--line); }
+  .btn-light { background: var(--white); color: var(--black); }
+  .btn-block { width: 100%; }
+  .field-label { display: block; font-weight: 700; font-size: 14px; margin: 18px 0 6px; }
+  .input { width: 100%; border: 1.5px solid var(--line); border-radius: 12px; background: var(--white); font: inherit; font-size: 16px; padding: 12px 14px; color: var(--black); outline: 0; }
+  .input:focus { border-color: var(--red); }
+  textarea.input { min-height: 90px; resize: vertical; }
+  select.input { appearance: none; -webkit-appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--gray) 50%), linear-gradient(135deg, var(--gray) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 15px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 36px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hidden { display: none !important; }
+  .features { display: grid; gap: 10px; margin: 16px 0 6px; }
+  .feature { display: flex; gap: 12px; align-items: flex-start; }
+  .feature .ico { width: 36px; height: 36px; border-radius: 10px; background: var(--red-soft); display: grid; place-items: center; font-size: 18px; flex-shrink: 0; }
+  .feature b { display: block; font-size: 15px; }
+  .feature span { color: var(--gray); font-size: 13px; }
+  .err { color: var(--red); font-weight: 700; font-size: 14px; margin-top: 8px; }
+
+  /* Photo picker */
+  .drop { border: 2px dashed #D3B3B3; background: #FFFAFA; border-radius: var(--radius); padding: 22px 14px; text-align: center; cursor: pointer; display: block; }
+  .drop.drag { border-color: var(--red); background: var(--red-soft); }
+  .drop .big { font-size: 34px; }
+  .drop b { display: block; font-size: 17px; margin-top: 4px; }
+  .thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 14px; }
+  .thumb { position: relative; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; }
+  .thumb img { display: block; width: 100%; height: 110px; object-fit: cover; }
+  .thumb select { width: 100%; border: 0; border-top: 1px solid var(--line); font: inherit; font-size: 13px; padding: 8px; background: #fff; }
+  .thumb .x { position: absolute; top: 6px; right: 6px; width: 28px; height: 28px; border-radius: 50%; border: 0; background: rgba(0,0,0,.65); color: #fff; font-size: 18px; line-height: 28px; padding: 0; }
+  .count { font-weight: 700; font-size: 14px; margin-top: 10px; }
+  .tips { font-size: 13px; color: var(--gray); margin: 10px 0 0; padding-left: 18px; }
+
+  /* Loading */
+  .loading { text-align: center; padding: 34px 18px; }
+  .spinner { width: 54px; height: 54px; border-radius: 50%; border: 5px solid var(--red-soft); border-top-color: var(--red); margin: 0 auto 18px; animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .bar { height: 10px; background: var(--line); border-radius: 99px; overflow: hidden; margin: 16px auto 8px; max-width: 360px; }
+  .bar div { height: 100%; width: 0; background: var(--red); transition: width .4s; }
+  .lthumbs { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
+  .lthumbs span { width: 46px; height: 46px; border-radius: 8px; background-size: cover; background-position: center; position: relative; opacity: .45; }
+  .lthumbs span.done { opacity: 1; outline: 3px solid var(--green); }
+  .lthumbs span.on { opacity: 1; outline: 3px solid var(--red); }
+  .lthumbs span.bad { opacity: .3; outline: 3px solid #999; }
+
+  /* Report */
+  .rep-head { background: linear-gradient(120deg, #1E0000 0%, var(--red-deep) 50%, var(--red) 100%); color: var(--white); }
+  .rep-head h1 { color: #fff; font-size: 28px; }
+  .rep-head .muted { color: #F1D6D6; }
+  .rmeta { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+  .readiness { background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.25); border-radius: 14px; padding: 10px 16px; display: flex; align-items: center; gap: 12px; }
+  .readiness .score { font-weight: 900; font-size: 30px; line-height: 1; }
+  .readiness .rl { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; opacity: .85; font-weight: 700; display: block; }
+  .readiness .rv { font-weight: 800; font-size: 14px; }
+  .tabs { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 12px; margin-bottom: 4px; scrollbar-width: thin; position: sticky; top: 0; z-index: 5; background: var(--bg); }
+  .tab { flex: 0 0 auto; background: #fff; border: 1.5px solid var(--line); border-radius: 99px; padding: 10px 15px; font-weight: 800; font-size: 13px; color: var(--ink2); }
+  .tab.active { background: var(--red-deep); color: #fff; border-color: var(--red-deep); }
+  .tabpanel { display: none; }
+  .tabpanel.active { display: block; }
+  .lead { font-size: 16px; color: var(--ink2); }
+  .statgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 16px 0 6px; }
+  .stat { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+  .stat .k { font-size: 10.5px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--gray); }
+  .stat .v { font-weight: 900; font-size: 20px; margin-top: 6px; }
+  .stat .s { font-size: 12px; color: var(--gray); }
+  @media (max-width: 640px) { .statgrid { grid-template-columns: 1fr 1fr; } }
+  .moves { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 640px) { .moves { grid-template-columns: 1fr; } }
+  .move { border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+  .move .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  .move h4 { font-size: 15px; margin: 0 0 4px; }
+  .move .cost { font-weight: 900; color: var(--red); margin-bottom: 6px; }
+  .move p { font-size: 13px; color: var(--gray); margin: 0; }
+  .pill { font-size: 10px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; padding: 4px 8px; border-radius: 99px; display: inline-block; white-space: nowrap; }
+  .pill.pro { background: #F0E9FF; color: #5B3AB0; }
+  .pill.diy { background: #E6F1FB; color: #185FA5; }
+  .pill.high { background: var(--green-bg); color: var(--green); }
+  .pill.med { background: #EEF0F2; color: #556; }
+  .pill.stage { background: var(--green-bg); color: var(--green); }
+  .pill.update { background: #FFF2E0; color: #B06A00; }
+  .pill.fix { background: #FDEAEA; color: var(--red); }
+  .pill.money { background: #FFE9A8; color: #7A5600; }
+  .notbox { background: var(--green-bg); border: 1px solid #CFE8D8; border-radius: 12px; padding: 14px 16px; margin: 16px 0; }
+  .notbox h4 { margin: 0 0 6px; color: var(--green); font-size: 16px; }
+  .notbox p { margin: 0; font-size: 14px; color: #2C5C40; }
+  .callout { font-size: 14.5px; color: var(--ink2); border-left: 3px solid var(--red); padding: 4px 0 4px 14px; margin: 14px 0; }
+  .amber { background: var(--amber-bg); border: 1px solid #F0DFAE; border-radius: 12px; padding: 14px 16px; margin: 16px 0; font-size: 14px; color: #5F4A12; }
+  .amber b { color: #3F3108; }
+  .room { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin-bottom: 12px; display: grid; grid-template-columns: 170px 1fr; }
+  .room .ph { background-size: cover; background-position: center; min-height: 150px; }
+  .room .body { padding: 14px 16px; }
+  @media (max-width: 560px) { .room { grid-template-columns: 1fr; } .room .ph { min-height: 170px; } }
+  .room .top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+  .room .rn { font-weight: 900; font-size: 16px; }
+  .room .meta { margin-left: auto; font-size: 13px; color: var(--gray); font-weight: 700; }
+  .room ul { margin: 6px 0; padding-left: 18px; font-size: 14px; color: var(--ink2); }
+  .room li { margin-bottom: 4px; }
+  .room .buyers { background: var(--bg); border-radius: 10px; padding: 10px 12px; font-size: 13.5px; color: var(--ink2); }
+  .proj { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; display: flex; justify-content: space-between; gap: 12px; }
+  .proj .tt { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+  .proj h4 { font-size: 15px; margin: 0; }
+  .proj p { font-size: 13.5px; color: var(--gray); margin: 0; }
+  .proj .sub { font-size: 12px; color: #999; margin-top: 4px; }
+  .proj .cost { font-weight: 900; color: var(--red); white-space: nowrap; }
+  .subtotal { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 18px 0 10px; }
+  .subtotal h3 { margin: 0; }
+  .subtotal .st { font-size: 13px; color: var(--gray); font-weight: 700; }
+  .ostep { display: flex; gap: 12px; margin-bottom: 10px; align-items: flex-start; }
+  .ostep .num { flex: 0 0 28px; width: 28px; height: 28px; border-radius: 50%; background: var(--red-deep); color: #fff; font-weight: 900; font-size: 13px; display: grid; place-items: center; }
+  .ostep p { font-size: 14px; color: var(--ink2); margin: 3px 0 0; }
+  .weekend { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+  .weekend .wh { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+  .weekend .wt { font-weight: 900; }
+  .weekend .sp { font-size: 13px; color: var(--red); font-weight: 700; }
+  .task { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px; }
+  .task label { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .task input { accent-color: var(--red); width: 18px; height: 18px; }
+  .task .dur { color: var(--gray); font-size: 13px; white-space: nowrap; }
+  .darkbox { background: var(--red-deep); color: #fff; border-radius: 12px; padding: 16px 18px; margin: 16px 0; }
+  .darkbox h4 { margin: 0 0 10px; font-size: 16px; }
+  .darkbox div { padding: 5px 0; font-size: 14.5px; }
+  .checkgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; }
+  @media (max-width: 560px) { .checkgrid { grid-template-columns: 1fr; } }
+  .checkgrid label { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; color: var(--ink2); }
+  .checkgrid input { accent-color: var(--green); width: 18px; height: 18px; margin-top: 1px; flex-shrink: 0; }
+  .tblwrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  .rtable th { text-align: left; font-size: 10.5px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--gray); padding: 0 8px 8px; border-bottom: 1px solid var(--line); }
+  .rtable td { padding: 10px 8px; border-bottom: 1px solid var(--line); font-size: 13.5px; vertical-align: top; }
+  .rtable td.rm { font-weight: 800; }
+  .rtable td.num { font-weight: 900; text-align: center; }
+  .shop { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .shop span { color: var(--gray); font-size: 13px; }
+  .shop .sc { font-weight: 900; white-space: nowrap; }
+  .agentcard { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-top: 18px; background: var(--bg); font-size: 14px; color: var(--ink2); }
+  .agentcard b { color: var(--black); }
+  .contact { background: var(--black); color: var(--white); }
+  .contact h2 { color: #fff; }
+  .contact .muted { color: #CFCFCF; }
+  .contact-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+  .contact .more { display: block; color: #fff; margin-top: 14px; font-weight: 700; font-size: 14px; }
+  .actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .disclaimer { font-size: 12px; color: var(--gray); }
+  footer { font-size: 12px; color: var(--gray); padding: 0 4px; }
+  .print-only { display: none; }
+  @media print {
+    header.brand, .no-print, .tabs { display: none !important; }
+    body { background: #fff; }
+    main { max-width: none; padding: 0; }
+    .card { box-shadow: none; border: 1px solid var(--line); }
+    .tabpanel { display: block !important; break-before: page; }
+    .tabpanel:first-of-type { break-before: auto; }
+    .room, .proj, .weekend, .move { break-inside: avoid; }
+    .rep-head, .contact { background: #fff !important; color: #000; }
+    .rep-head h1, .contact h2 { color: #000; }
+    .rep-head .muted, .contact .muted { color: #333; }
+    .readiness { background: #f3f3f3; color: #000; border-color: #ddd; }
+    .print-only { display: block; }
+  }
+</style>
+</head>
+<body>
+<header class="brand">
+  <div class="logo" id="logo">RED 1<small>REALTY</small></div>
+  <div class="agent">
+    <b id="agentName">Will Gagnon</b>
+    <span id="agentTitle">REALTOR® · Red 1 Realty</span>
+  </div>
+  <a class="hdr-call" id="hdrCall" href="#">Call Will</a>
+</header>
+
+<main>
+  <!-- LANDING -->
+  <section id="landing">
+    <div class="card">
+      <p class="eyebrow">Free for homeowners</p>
+      <h1>Home Value <span class="accent">Maximizer</span></h1>
+      <p class="muted" style="font-size:16px">Thinking about selling? Snap photos of your rooms and get a personalized pre-sale game plan in about two minutes: what to fix, what to skip, and how to show your home so it sells for top dollar.</p>
+      <div class="features">
+        <div class="feature"><div class="ico">📸</div><div><b>Room-by-room review</b><span>Each photo gets a readiness score, what buyers will notice, and what to do about it.</span></div></div>
+        <div class="feature"><div class="ico">🛠️</div><div><b>A plan that protects your budget</b><span>Quick wins first, bigger projects only where they pay off, and what to leave alone.</span></div></div>
+        <div class="feature"><div class="ico">📅</div><div><b>Weekend-by-weekend schedule</b><span>A checklist timeline, a final 48-hour list, staging moves and a listing photo plan.</span></div></div>
+      </div>
+      <button class="btn btn-primary btn-block" id="startBtn" style="margin-top:14px">Start my free plan</button>
+      <p class="tiny" style="margin-top:10px">Your photos are used only to build your report and are not stored.</p>
+    </div>
+  </section>
+
+  <!-- INTAKE -->
+  <section id="intake" class="hidden">
+    <div class="card">
+      <p class="eyebrow">Step 1 of 2</p>
+      <h2>Add photos of your home</h2>
+      <p class="muted">Kitchen, bathrooms, bedrooms, living areas, the front of the house, the yard. More rooms make a fuller plan. Up to <span id="maxN">12</span> photos.</p>
+      <label class="drop" id="drop">
+        <div class="big">📷</div>
+        <b id="dropTitle">Take or choose photos</b>
+        <span class="muted">Tap to use your camera or photo library</span>
+        <input type="file" id="photoInput" accept="image/*" multiple hidden>
+      </label>
+      <div class="count" id="count"></div>
+      <div class="thumbs" id="thumbs"></div>
+      <ul class="tips">
+        <li>Shoot each room as-is. The plan is more useful when it sees real life.</li>
+        <li>Stand in a corner and hold the phone level to fit in the most room.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <p class="eyebrow">Step 2 of 2</p>
+      <h2>A little about the home</h2>
+      <label class="field-label" for="address">Property address or city</label>
+      <input class="input" id="address" placeholder="e.g. 123 Main St, Hilliard, OH" autocomplete="street-address">
+      <label class="field-label" for="who">Your first name (optional)</label>
+      <input class="input" id="who" placeholder="For the report cover" autocomplete="given-name">
+      <div class="row2">
+        <div>
+          <label class="field-label" for="timeline">When might you list?</label>
+          <select class="input" id="timeline">
+            <option>Within 30 days</option><option selected>1 to 3 months</option><option>3 to 6 months</option><option>6+ months</option><option>Just exploring</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="budget">Prep budget</label>
+          <select class="input" id="budget">
+            <option>Under $1,000</option><option selected>$1,000 to $5,000</option><option>$5,000 to $15,000</option><option>$15,000+</option><option>Not sure yet</option>
+          </select>
+        </div>
+      </div>
+      <label class="field-label" for="notes">Anything we should know? (optional)</label>
+      <textarea class="input" id="notes" placeholder="Recent updates, things you already plan to fix, rooms you didn't photograph..."></textarea>
+      <button class="btn btn-primary btn-block" id="goBtn" style="margin-top:16px" disabled>Build my plan</button>
+      <div class="err hidden" id="err"></div>
+    </div>
+  </section>
+
+  <!-- LOADING -->
+  <section id="loading" class="hidden">
+    <div class="card loading">
+      <div class="spinner"></div>
+      <h2 id="loadTitle">Walking through your home</h2>
+      <p class="muted" id="loadMsg">Reviewing your photos one room at a time</p>
+      <div class="bar"><div id="barFill"></div></div>
+      <div class="lthumbs" id="lthumbs"></div>
+      <p class="tiny" style="margin-top:14px">This usually takes 1 to 2 minutes. Keep this screen open.</p>
+    </div>
+  </section>
+
+  <!-- REPORT -->
+  <section id="report" class="hidden">
+    <div class="card rep-head">
+      <p class="eyebrow" style="color:#FFB3B3">Pre-Sale Strategy Report</p>
+      <h1 id="repTitle">Sell faster. Sell for more.</h1>
+      <p class="muted" id="repSub"></p>
+      <div class="rmeta">
+        <div class="readiness"><span class="score" id="rdScore"></span><span><span class="rl">Listing readiness</span><span class="rv" id="rdLabel"></span></span></div>
+        <span class="muted" id="repDate"></span>
+      </div>
+    </div>
+    <div class="tabs no-print" id="tabs"></div>
+    <div id="panels"></div>
+
+    <div class="card contact">
+      <p class="eyebrow" style="color:#FF8A8A">Ready for the next step?</p>
+      <h2>Get your free home value report</h2>
+      <p class="muted">Before you spend a dollar, let's look at what homes like yours have actually sold for. I'll walk through your home with this plan, tell you which projects are worth it on your street, and connect you with trusted local pros. No pressure, no obligation.</p>
+      <div class="contact-actions">
+        <a class="btn btn-primary" id="callBtn" href="#">Call</a>
+        <a class="btn btn-light" id="textBtn" href="#">Text</a>
+        <a class="btn btn-light" id="emailBtn" href="#">Email</a>
+      </div>
+      <a class="more" id="searchLink" href="#" target="_blank" rel="noopener">See homes for sale near you →</a>
+    </div>
+
+    <div class="actions no-print">
+      <button class="btn btn-ghost" id="saveBtn">Save PDF</button>
+      <button class="btn btn-ghost" id="shareBtn">Share</button>
+      <button class="btn btn-ghost" id="againBtn">Start over</button>
+    </div>
+    <p class="tiny" id="repNote" style="margin-top:14px"></p>
+    <div class="card disclaimer" style="margin-top:14px">
+      <b>About this report:</b> Generated with the help of AI from the photos and details you provided, for planning and education only. It isn't an appraisal, home inspection or professional advice, and it can miss things a photo doesn't show. Cost ranges are rough national averages; get local quotes before you commit. For pricing, ask for a free comparative market analysis.
+    </div>
+  </section>
+
+  <footer><p id="brokerLine"></p></footer>
+</main>
+
+<script>
+/* ============================================================
+   EDIT THIS BLOCK to brand the app. Everything else reads from it.
+   ============================================================ */
+const CONFIG = {
+  agentName:  "Will Gagnon",
+  agentTitle: "REALTOR® · Red 1 Realty · Working Smarter For You",
+  phone:      "614-571-4697",
+  email:      "willgagnonrealtor@gmail.com",
+  brokerage:  "Red 1 Realty",
+  brokerLine: "Will Gagnon, REALTOR® · Red 1 Realty · Columbus, Ohio · Working Smarter For You · Equal Housing Opportunity",
+  searchUrl:  "https://williamgagnon.red1realty.com",
+  // AI service (Cloudflare Worker + Workers AI). The website uses its own domain; the app calls this URL.
+  apiUrl:     "https://willgagnon.com/api/maximizer",
+  maxPhotos:  12,
+  logoUrl:    "data:image/png;base64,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"
+};
+
+const $ = id => document.getElementById(id);
+const IS_FILE = location.protocol === "file:";
+const API = IS_FILE ? CONFIG.apiUrl : "/api/maximizer";
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const money = n => "$" + Math.round(n).toLocaleString("en-US");
+const range = (lo, hi) => (hi <= 0 ? "$0" : lo === hi ? money(lo) : money(lo) + " - " + money(hi));
+const round = (n, to) => Math.round(n / to) * to;
+
+const ROOM_TYPES = ["Auto-detect", "Kitchen", "Living room", "Family room", "Dining room", "Primary bedroom", "Bedroom", "Bathroom", "Primary bathroom", "Office", "Basement", "Laundry", "Entry / hallway", "Front exterior", "Backyard / patio", "Garage", "Other"];
+
+let photos = [];   // { img, thumb, label }
+let lastReport = null;
+
+/* ---------- Branding ---------- */
+function applyBranding() {
+  $("agentName").textContent = CONFIG.agentName;
+  $("agentTitle").textContent = CONFIG.agentTitle;
+  $("brokerLine").textContent = CONFIG.brokerLine;
+  if (CONFIG.logoUrl && CONFIG.logoUrl.indexOf("__") !== 0) {
+    $("logo").classList.add("has-img");
+    $("logo").innerHTML = '<img src="' + CONFIG.logoUrl + '" alt="' + esc(CONFIG.brokerage) + ' logo">';
+  }
+  const digits = CONFIG.phone.replace(/[^\d+]/g, "");
+  $("hdrCall").href = "tel:" + digits;
+  $("hdrCall").textContent = "Call " + CONFIG.agentName.split(" ")[0];
+  $("callBtn").href = "tel:" + digits;
+  $("searchLink").href = CONFIG.searchUrl;
+  $("maxN").textContent = CONFIG.maxPhotos;
+}
+function show(id) {
+  ["landing", "intake", "loading", "report"].forEach(s => $(s).classList.toggle("hidden", s !== id));
+  window.scrollTo(0, 0);
+}
+
+/* ---------- Photos ---------- */
+function loadImage(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("bad image")); };
+    img.src = url;
+  });
+}
+function drawScaled(img, maxEdge) {
+  const s = Math.min(1, maxEdge / Math.max(img.naturalWidth, img.naturalHeight));
+  const c = document.createElement("canvas");
+  c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
+  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+  return c;
+}
+async function addFiles(list) {
+  const files = [...list].filter(f => /^image\//.test(f.type) || /\.(jpe?g|png|webp|heic)$/i.test(f.name));
+  let bad = 0;
+  for (const f of files) {
+    if (photos.length >= CONFIG.maxPhotos) break;
+    try {
+      const img = await loadImage(f);
+      photos.push({ img, thumb: drawScaled(img, 420).toDataURL("image/jpeg", 0.8), label: "Auto-detect" });
+    } catch (e) { bad++; }
+  }
+  renderThumbs();
+  showErr(bad ? "One or more photos couldn't be opened. Try JPG or PNG." : "");
+}
+function renderThumbs() {
+  $("thumbs").innerHTML = photos.map((p, i) =>
+    '<div class="thumb"><img src="' + p.thumb + '" alt="Photo ' + (i + 1) + '">' +
+    '<button class="x" data-i="' + i + '" aria-label="Remove photo">×</button>' +
+    '<select data-i="' + i + '" aria-label="What room is this?">' + ROOM_TYPES.map(t => '<option' + (t === p.label ? " selected" : "") + '>' + t + '</option>').join("") + '</select></div>').join("");
+  $("count").textContent = photos.length ? photos.length + " of " + CONFIG.maxPhotos + " photos added" + (photos.length < 4 ? " (4 or more gives the best plan)" : "") : "";
+  $("dropTitle").textContent = photos.length >= CONFIG.maxPhotos ? "Photo limit reached" : photos.length ? "Add more rooms" : "Take or choose photos";
+  $("goBtn").disabled = photos.length === 0;
+}
+$("thumbs").addEventListener("click", e => {
+  const b = e.target.closest("button[data-i]"); if (!b) return;
+  photos.splice(+b.dataset.i, 1); renderThumbs();
+});
+$("thumbs").addEventListener("change", e => {
+  const s = e.target.closest("select[data-i]"); if (s) photos[+s.dataset.i].label = s.value;
+});
+$("photoInput").addEventListener("change", e => { addFiles(e.target.files); e.target.value = ""; });
+["dragenter", "dragover"].forEach(ev => $("drop").addEventListener(ev, e => { e.preventDefault(); $("drop").classList.add("drag"); }));
+["dragleave", "drop"].forEach(ev => $("drop").addEventListener(ev, e => { e.preventDefault(); $("drop").classList.remove("drag"); }));
+$("drop").addEventListener("drop", e => addFiles(e.dataTransfer.files));
+function showErr(m) { $("err").textContent = m; $("err").classList.toggle("hidden", !m); }
+
+/* ---------- AI calls ---------- */
+async function post(body, timeoutMs) {
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), timeoutMs);
+  try {
+    const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal: ctl.signal });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.error || ("HTTP " + r.status));
+    return d;
+  } finally { clearTimeout(t); }
+}
+async function analyzeRoom(p, address) {
+  const body = { mode: "room", image: drawScaled(p.img, 1024).toDataURL("image/jpeg", 0.8), label: p.label === "Auto-detect" ? "" : p.label, address };
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try { const d = await post(body, 70000); if (d.room) return d.room; } catch (e) { if (attempt) throw e; }
+  }
+  throw new Error("no room");
+}
+
+$("startBtn").onclick = () => show("intake");
+$("againBtn").onclick = () => { photos = []; renderThumbs(); show("intake"); };
+
+$("goBtn").onclick = async () => {
+  showErr("");
+  const input = {
+    address: $("address").value.trim(), who: $("who").value.trim(),
+    timeline: $("timeline").value, budget: $("budget").value, notes: $("notes").value.trim()
+  };
+  show("loading");
+  $("lthumbs").innerHTML = photos.map((p, i) => '<span id="lt' + i + '" style="background-image:url(' + p.thumb + ')"></span>').join("");
+  $("loadTitle").textContent = "Walking through your home";
+  setBar(3);
+  const results = new Array(photos.length).fill(null);
+  let done = 0, next = 0;
+  async function worker() {
+    while (next < photos.length) {
+      const i = next++;
+      $("lt" + i).className = "on";
+      $("loadMsg").textContent = "Reviewing photo " + (i + 1) + " of " + photos.length;
+      try { results[i] = await analyzeRoom(photos[i], input.address); $("lt" + i).className = "done"; }
+      catch (e) { $("lt" + i).className = "bad"; }
+      done++; setBar(5 + 80 * done / photos.length);
+    }
+  }
+  await Promise.all([worker(), worker(), worker()]);
+
+  const rooms = [];
+  results.forEach((r, i) => { if (r && r.is_home !== false) rooms.push(Object.assign(r, { photo: photos[i].thumb })); });
+  const skipped = results.filter(r => r && r.is_home === false).length;
+  const failed = results.filter(r => !r).length;
+  if (!rooms.length) {
+    show("intake");
+    showErr(failed ? "We couldn't reach the photo reviewer just now. Check your connection and try again, or call " + CONFIG.agentName.split(" ")[0] + " at " + CONFIG.phone + "."
+                   : "Those photos didn't look like rooms of a home. Try clear photos of your rooms or the outside of the house.");
+    return;
+  }
+
+  $("loadTitle").textContent = "Building your game plan";
+  $("loadMsg").textContent = "Sequencing projects and adding up costs";
+  setBar(90);
+  const data = buildReport(rooms, input);
+  let aiText = null;
+  try {
+    const d = await post({
+      mode: "plan", address: input.address, notes: input.notes, timeline: input.timeline, budget: input.budget,
+      score: data.readiness.score, total: data.totalText, agent: CONFIG.agentName + ", " + CONFIG.brokerage,
+      rooms: rooms.map(r => ({ name: r.name, score: r.score, verdict: r.verdict, notes: r.bullets, keep: r.keep })),
+      projects: data.allItems.map(it => ({ title: it.title, cost: it.cost, who: it.tag }))
+    }, 60000);
+    aiText = d.plan || null;
+  } catch (e) { aiText = null; }
+  applyText(data, aiText, rooms);
+  data.note = (skipped ? skipped + " photo" + (skipped > 1 ? "s" : "") + " didn't show a room and " + (skipped > 1 ? "were" : "was") + " skipped. " : "") +
+              (failed ? failed + " photo" + (failed > 1 ? "s" : "") + " couldn't be reviewed. " : "");
+  setBar(100);
+  lastReport = data;
+  renderReport(data);
+  show("report");
+};
+function setBar(p) { $("barFill").style.width = Math.min(100, p) + "%"; }
+
+/* ---------- Plan builder (all the math happens here, so totals always agree) ---------- */
+const CAT = {
+  declutter: { name: "Declutter and depersonalize", order: 1, quick: true, hint: "Rent a storage unit or pod if needed; pack what you won't use before moving." },
+  clean:     { name: "Deep clean", order: 2, quick: true, hint: "Windows, baseboards, grout and fixtures. A one-time pro clean is worth it." },
+  repair:    { name: "Handle visible repairs", order: 3, quick: false, hint: "Buyers and inspectors read small issues as signs of bigger ones." },
+  paint:     { name: "Fresh neutral paint", order: 4, quick: false, hint: "Warm white or soft greige, eggshell finish." },
+  flooring:  { name: "Refresh flooring", order: 5, quick: false, hint: "Clean, repair or replace only what looks damaged in photos." },
+  fixtures:  { name: "Update dated fixtures and hardware", order: 6, quick: true, hint: "Matching finishes room to room look intentional." },
+  exterior:  { name: "Boost curb appeal", order: 7, quick: true, hint: "Mulch, edging, a clean front door and a new mat go a long way." },
+  lighting:  { name: "Brighten the lighting", order: 8, quick: true, hint: "Matching warm LED bulbs (2700K-3000K) in every fixture." },
+  staging:   { name: "Stage and style", order: 9, quick: true, hint: "Fewer, larger pieces; fresh towels, bedding and a few plants." },
+  other:     { name: "Other improvements", order: 6, quick: false, hint: "" }
+};
+const FINAL48 = [
+  "Clear every countertop, including the kitchen sink and bathroom vanities",
+  "Open all blinds and curtains, and turn on every light",
+  "Put away cars, trash bins, hoses and yard toys",
+  "Hide pet bowls, beds, litter boxes and toys",
+  "Make beds with neutral bedding and fold fresh towels",
+  "Put toilet lids down and remove bath mats and shampoo bottles",
+  "Sweep the porch, wipe the front door, set out a new doormat",
+  "Remove family photos, fridge magnets and personal paperwork"
+];
+const SHOP = {
+  lighting: { item: "Warm LED bulbs (2700K-3000K)", desc: "Same color in every room so photos look consistent", lo: 40, hi: 120 },
+  paint: { item: "Neutral wall paint and supplies", desc: "Warm white or soft greige, eggshell; rollers, tape, patch", lo: 150, hi: 450 },
+  staging: { item: "White towels and neutral bedding", desc: "Crisp, simple sets for bathrooms and bedrooms", lo: 80, hi: 250 },
+  declutter: { item: "Storage bins and boxes", desc: "Pack now what you won't need until you move", lo: 40, hi: 120 },
+  clean: { item: "Cleaning supplies", desc: "Glass cleaner, grout brush, magic erasers, microfiber cloths", lo: 30, hi: 80 },
+  exterior: { item: "Mulch, flowers and a new doormat", desc: "Dark mulch and a few potted flowers by the front door", lo: 80, hi: 250 },
+  fixtures: { item: "Cabinet pulls and switch plates", desc: "One finish throughout; matte black or brushed nickel", lo: 60, hi: 250 },
+  plants: { item: "Two or three faux or live plants", desc: "Adds life to the kitchen, living room and entry", lo: 40, hi: 150 }
+};
+function band(score) { return score >= 8.5 ? "Show Stopper" : score >= 6.5 ? "Market Ready" : score >= 3.5 ? "Getting There" : "Needs Work"; }
+function catOf(f) {
+  if (CAT[f.category] && f.category !== "other") return f.category;
+  const t = (f.title || "").toLowerCase();
+  if (/clutter|depersonal|remove|pack|organiz/.test(t)) return "declutter";
+  if (/clean|wash|scrub|grout/.test(t)) return "clean";
+  if (/paint/.test(t)) return "paint";
+  if (/light|bulb|lamp/.test(t)) return "lighting";
+  if (/stag|style|bedding|towel|furniture|rug|pillow|decor/.test(t)) return "staging";
+  if (/repair|fix|patch|replace|caulk|leak/.test(t)) return "repair";
+  if (/floor|carpet/.test(t)) return "flooring";
+  if (/hardware|faucet|fixture|cabinet/.test(t)) return "fixtures";
+  if (/lawn|mulch|landscap|yard|porch|door|siding|gutter/.test(t)) return "exterior";
+  return "other";
+}
+function nextSaturday(offsetWeeks) {
+  const d = new Date(); const add = (6 - d.getDay() + 7) % 7 || 7;
+  d.setDate(d.getDate() + add + 7 * offsetWeeks);
+  return d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+}
+function photoTips(name) {
+  const n = name.toLowerCase();
+  if (/exterior|front|curb/.test(n)) return { timing: "Late morning or golden hour, sun behind the camera", angle: "From the street corner at a slight angle to show depth" };
+  if (/back|yard|patio|deck/.test(n)) return { timing: "Late afternoon light", angle: "From a back corner looking toward the house" };
+  if (/kitchen/.test(n)) return { timing: "Midday, all lights on", angle: "From the doorway corner, camera at chest height" };
+  if (/bath/.test(n)) return { timing: "Daytime, lights on, mirror clear", angle: "From the doorway, avoid catching the camera in the mirror" };
+  if (/bed/.test(n)) return { timing: "Daytime, blinds open", angle: "From the corner opposite the bed" };
+  return { timing: "Daytime, blinds open, lights on", angle: "From the corner that shows the most floor and window" };
+}
+
+function buildReport(rooms, input) {
+  // 1. Merge each room's fixes into one project per category.
+  const groups = {};
+  rooms.forEach(r => (r.fixes || []).forEach(f => {
+    const c = catOf(f);
+    const g = groups[c] || (groups[c] = { cat: c, lo: 0, hi: 0, hours: 0, rooms: [], titles: [], pro: false, high: false, why: "" });
+    g.lo += f.cost_low; g.hi += f.cost_high; g.hours += f.hours || 2;
+    if (g.rooms.indexOf(r.name) < 0) g.rooms.push(r.name);
+    g.titles.push(f.title);
+    if (f.who === "pro") g.pro = true;
+    if (f.impact === "high") g.high = true;
+    if (!g.why && f.why) g.why = f.why;
+  }));
+  const items = Object.values(groups).map(g => {
+    const one = g.titles.length === 1;
+    const lo = round(g.lo, 5), hi = round(Math.max(g.hi, g.lo), 5);
+    const where = g.rooms.slice(0, 4).join(", ") + (g.rooms.length > 4 ? " and more" : "");
+    const tag = g.pro && hi > 400 ? "pro" : "diy";
+    const days = g.hours <= 4 ? "Half a day" : g.hours <= 10 ? "1 day" : g.hours <= 20 ? "1 weekend" : "2+ weekends";
+    return {
+      cat: g.cat, order: CAT[g.cat].order,
+      title: one ? g.titles[0] : CAT[g.cat].name,
+      tag, pri: g.high ? "high" : "med", lo, hi, cost: range(lo, hi),
+      desc: (one ? "" : "Rooms: " + where + ". ") + (g.why || CAT[g.cat].hint),
+      sub: (one ? "Room: " + where + " · " : "") + (tag === "pro" ? "Pro recommended" : "DIY friendly") + " · " + days,
+      days, quick: CAT[g.cat].quick && hi <= 1500
+    };
+  });
+  // Quick wins: cheap, fast categories. High impact: the rest. Always at least one of each when possible.
+  let quick = items.filter(i => i.quick), big = items.filter(i => !i.quick);
+  if (!big.length && quick.length > 3) { quick.sort((a, b) => b.hi - a.hi); big = [quick.shift()]; }
+  if (!quick.length && big.length > 1) { big.sort((a, b) => a.hi - b.hi); quick = [big.shift()]; }
+  quick.sort((a, b) => a.order - b.order); big.sort((a, b) => a.order - b.order);
+  const sum = (arr, k) => arr.reduce((s, x) => s + x[k], 0);
+  const qLo = sum(quick, "lo"), qHi = sum(quick, "hi"), bLo = sum(big, "lo"), bHi = sum(big, "hi");
+  const tLo = qLo + bLo, tHi = qHi + bHi;
+  const all = quick.concat(big).sort((a, b) => a.order - b.order);
+
+  // 2. Scores.
+  const avg = rooms.reduce((s, r) => s + r.score, 0) / rooms.length;
+  const score = avg.toFixed(1);
+  const readyNow = rooms.filter(r => r.verdict === "stage" || r.score >= 7).length;
+  const weekends = Math.max(1, Math.min(6, Math.ceil(all.reduce((s, i) => s + ({ "Half a day": .5, "1 day": 1, "1 weekend": 2, "2+ weekends": 4 }[i.days]), 0) / 2)));
+
+  // 3. Top 3 moves: high impact first, then best value.
+  const top = all.slice().sort((a, b) => (b.pri === "high") - (a.pri === "high") || (a.hi - b.hi)).slice(0, 3);
+
+  // 4. Timeline: spread the ordered projects across the weekends.
+  const wk = [];
+  for (let w = 0; w < weekends; w++) wk.push({ title: "Weekend " + (w + 1) + ": suggested " + nextSaturday(w), tasks: [], lo: 0, hi: 0 });
+  all.forEach((it, i) => {
+    const w = Math.min(weekends - 1, Math.floor(i * weekends / all.length));
+    wk[w].tasks.push({ t: it.title, tag: it.tag, dur: it.days }); wk[w].lo += it.lo; wk[w].hi += it.hi;
+  });
+  const timeline = wk.filter(w => w.tasks.length).map(w => ({ title: w.title, spend: range(w.lo, w.hi), tasks: w.tasks }));
+
+  // 5. Listing prep.
+  const byScore = rooms.slice().sort((a, b) => b.score - a.score);
+  const staging = rooms.slice().sort((a, b) => a.score - b.score).filter(r => r.staging && r.staging.move).slice(0, 6)
+    .map(r => ({ room: r.name, now: r.staging.now || r.bullets[0] || "", move: r.staging.move, cost: range(r.staging.cost_low, r.staging.cost_high), toward: Math.max(r.staging.toward, r.score) + "/10" }));
+  const money2 = byScore.slice(0, 2).map(r => ({ title: r.name, desc: (r.keep && r.keep[0] ? r.keep[0] + ". " : "") + "This is your strongest space, so lead the listing photos with it." }));
+  const plan = byScore.slice(0, 6).map((r, i) => Object.assign({ shot: r.name, money: i < 2 }, photoTips(r.name)));
+  if (!rooms.some(r => /exterior|front/i.test(r.name))) plan.push(Object.assign({ shot: "Front of the house", money: true }, photoTips("front exterior")));
+  const cats = new Set(all.map(i => i.cat)); cats.add("lighting"); cats.add("clean"); cats.add("plants");
+  const shopping = Object.keys(SHOP).filter(k => cats.has(k)).map(k => ({ item: SHOP[k].item, desc: SHOP[k].desc, cost: range(SHOP[k].lo, SHOP[k].hi) }));
+
+  return {
+    input, rooms, allItems: all, totalText: range(tLo, tHi),
+    meta: { location: input.address || "Your home", date: new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }), preparedFor: input.who },
+    readiness: { score, label: band(+score) },
+    stats: [
+      { k: "Listing Readiness", v: score + " / 10", s: band(+score) },
+      { k: "Recommended Spend", v: range(tLo, tHi), s: "Quick wins + bigger projects" },
+      { k: "Photo-Ready Now", v: readyNow + " of " + rooms.length, s: "rooms just need styling" },
+      { k: "Weekends to Ready", v: String(weekends), s: weekends === 1 ? "weekend" : "weekends" }
+    ],
+    top,
+    quick: { items: quick, subtotal: range(qLo, qHi), running: range(qLo, qHi) },
+    big: { items: big, subtotal: range(bLo, bHi), running: range(tLo, tHi) },
+    order: all.map(i => ({ title: i.title, note: orderNote(i.cat) })),
+    timeline,
+    shortOnTime: top.concat(all.filter(i => top.indexOf(i) < 0)).slice(0, 4).map(i => i.title + " (" + i.cost + ")"),
+    final48: FINAL48,
+    staging, money2, plan, shopping
+  };
+}
+function orderNote(cat) {
+  return {
+    declutter: "Do this first. You can't judge paint or lighting in a crowded room, and it's free.",
+    clean: "Once rooms are clear, a deep clean shows what really needs fixing.",
+    repair: "Handle repairs before paint so you only paint once.",
+    paint: "Paint after repairs and before new fixtures, lighting and staging.",
+    flooring: "Floors go after paint so drips and ladders don't damage new work.",
+    fixtures: "Swap fixtures and hardware once walls are done.",
+    exterior: "Curb appeal work fits any weekend with good weather; finish it before photos.",
+    lighting: "Bulbs and lamps go in near the end so you can judge the finished rooms.",
+    staging: "Style last, right before photos, so everything looks fresh.",
+    other: "Fit this in once the basics are done."
+  }[cat] || "";
+}
+function applyText(d, ai, rooms) {
+  const best = rooms.slice().sort((a, b) => b.score - a.score)[0];
+  const worst = rooms.slice().sort((a, b) => a.score - b.score)[0];
+  const keeps = rooms.flatMap(r => (r.keep || []).slice(0, 1).map(k => k + " (" + r.name + ")")).slice(0, 4);
+  const first = CONFIG.agentName.split(" ")[0];
+  const fb = {
+    headline: +d.readiness.score >= 6.5 ? "Close to market ready, with a few smart touches" : "Good bones, a few weekends from ready",
+    summary: "Your " + best.name.toLowerCase() + " is already one of the strongest spaces in the home. The biggest opportunity is the " + worst.name.toLowerCase() + ", which scored " + worst.score + "/10 today. Most of what we found is cleaning, decluttering, paint and styling, not renovation. Before you spend on anything bigger, ask " + CONFIG.agentName + " for a free comparative market analysis so the work matches what buyers pay in your area.",
+    keep_text: keeps.length ? "Leave these alone: " + keeps.join("; ") + ". Put that money toward the quick wins instead." : "Skip big remodels before listing. Buyers rarely pay back a new kitchen or bathroom dollar for dollar; put that money toward the quick wins instead.",
+    callouts: ["Buyers decide whether to tour from the listing photos, so clear, bright, uncluttered rooms do most of the selling.", "Before spending on any big project, get pricing from " + first + ". Your street's recent sales decide what's worth it."],
+    plan_note: "It's tempting to remodel before selling, but big projects rarely return what they cost and can delay your listing. Finish the quick wins, then talk with " + first + " before committing to anything over a few thousand dollars.",
+    market_rewards: ["Move-in ready presentation: buyers pay for homes that feel cared for and easy to live in.", "Light, neutral spaces that let buyers picture their own furniture and life there.", "Strong first impressions online and at the front door, since that's where most buyers decide to tour."],
+    market_note: "The best return here comes from decluttering, cleaning, paint and lighting. Save bigger projects for after you see your pricing."
+  };
+  const t = {};
+  Object.keys(fb).forEach(k => { t[k] = ai && ai[k] && (!Array.isArray(ai[k]) || ai[k].length) ? ai[k] : fb[k]; });
+  d.text = t; d.aiText = !!ai;
+}
+
+/* ---------- Report ---------- */
+const pill = (cls, txt) => '<span class="pill ' + cls + '">' + txt + '</span>';
+const PRI = { high: "High impact", med: "Medium impact" };
+function agentCard(msg) {
+  return '<div class="agentcard">' + esc(msg) + '<br><b>' + esc(CONFIG.agentName) + ', ' + esc(CONFIG.brokerage) + '</b> · ' + esc(CONFIG.phone) + ' · ' + esc(CONFIG.email) + '</div>';
+}
+function renderReport(D) {
+  const T = D.text;
+  $("repTitle").textContent = T.headline;
+  $("repSub").textContent = (D.meta.preparedFor ? "Prepared for " + D.meta.preparedFor + " · " : "") + D.meta.location + " · " + D.rooms.length + " rooms reviewed";
+  $("repDate").textContent = D.meta.date;
+  $("rdScore").textContent = D.readiness.score;
+  $("rdLabel").textContent = D.readiness.label;
+
+  const tabs = [["overview", "Overview"], ["rooms", "Room Analysis"], ["plan", "Improvement Plan"], ["timeline", "Timeline"], ["listing", "Listing Prep"], ["market", "Market Smarts"]];
+  $("tabs").innerHTML = tabs.map((t, i) => '<button class="tab' + (i ? "" : " active") + '" data-t="' + t[0] + '">' + t[1] + '</button>').join("");
+  const P = {};
+
+  P.overview = '<p class="eyebrow">Overview</p><h2>' + esc(T.headline) + '</h2><p class="lead">' + esc(T.summary) + '</p>' +
+    '<div class="statgrid">' + D.stats.map(s => '<div class="stat"><div class="k">' + esc(s.k) + '</div><div class="v">' + esc(s.v) + '</div><div class="s">' + esc(s.s) + '</div></div>').join("") + '</div>' +
+    '<h3>Your top ' + D.top.length + ' moves</h3><div class="moves">' + D.top.map(m => '<div class="move"><div class="tags">' + pill(m.tag, m.tag) + pill(m.pri, PRI[m.pri]) + '</div><h4>' + esc(m.title) + '</h4><div class="cost">' + esc(m.cost) + '</div><p>' + esc(m.desc) + '</p></div>').join("") + '</div>' +
+    '<div class="notbox"><h4>Where NOT to spend</h4><p>' + esc(T.keep_text) + '</p></div>' +
+    T.callouts.map(c => '<p class="callout">' + esc(c) + '</p>').join("") +
+    agentCard("Want me to walk through this plan with you in person? Fifteen minutes, no obligation.");
+
+  P.rooms = '<p class="eyebrow">Room analysis</p><h2>Room by room</h2><p class="muted">' + D.rooms.length + ' rooms scored on how they\'ll look to buyers today.</p>' +
+    '<div class="tblwrap print-only"><table class="rtable"><thead><tr><th>Room</th><th>Score</th><th>Verdict</th></tr></thead><tbody>' +
+    D.rooms.map(r => '<tr><td class="rm">' + esc(r.name) + '</td><td class="num">' + r.score + '/10</td><td>' + r.verdict.toUpperCase() + '</td></tr>').join("") + '</tbody></table></div>' +
+    D.rooms.map(r => {
+      const inv = (r.fixes || []).reduce((a, f) => [a[0] + f.cost_low, a[1] + f.cost_high], [0, 0]);
+      return '<div class="room"><div class="ph" style="background-image:url(' + r.photo + ')"></div><div class="body"><div class="top"><span class="rn">' + esc(r.name) + '</span>' + pill(r.verdict, r.verdict) + '<span class="meta">' + r.score + '/10 · ' + range(inv[0], inv[1]) + '</span></div><ul>' +
+        r.bullets.map(b => '<li>' + esc(b) + '</li>').join("") + '</ul>' + (r.buyers ? '<div class="buyers"><b>What buyers will think:</b> ' + esc(r.buyers) + '</div>' : "") + '</div></div>';
+    }).join("") +
+    '<p class="tiny"><b>Stage</b> = just tidy and style · <b>Update</b> = cosmetic work · <b>Fix</b> = needs real attention</p>';
+
+  function tier(title, o) {
+    if (!o.items.length) return "";
+    return '<div class="subtotal"><h3>' + title + '</h3><span class="st">Subtotal ' + o.subtotal + ' · Running total ' + o.running + '</span></div>' +
+      o.items.map(it => '<div class="proj"><div><div class="tt"><h4>' + esc(it.title) + '</h4>' + pill(it.tag, it.tag) + pill(it.pri, PRI[it.pri]) + '</div><p>' + esc(it.desc) + '</p><div class="sub">' + esc(it.sub) + '</div></div><div class="cost">' + esc(it.cost) + '</div></div>').join("");
+  }
+  P.plan = '<p class="eyebrow">Improvement plan</p><h2>What to do, and what it costs</h2><p class="muted">Total recommended spend: <b>' + D.totalText + '</b>. Ranges are rough national averages; your quotes may differ.</p>' +
+    tier("Quick wins", D.quick) + tier("Bigger-impact projects", D.big) +
+    '<h3>Do it in this order</h3>' + D.order.map((o, i) => '<div class="ostep"><span class="num">' + (i + 1) + '</span><p><b>' + esc(o.title) + '.</b> ' + esc(o.note) + '</p></div>').join("") +
+    '<div class="amber">' + esc(T.plan_note) + '</div>' +
+    agentCard("Need a painter, cleaner or handyman? I can recommend trusted local pros and sanity-check any quote.");
+
+  P.timeline = '<p class="eyebrow">Timeline</p><h2>Your weekend-by-weekend schedule</h2><p class="muted">Dates are suggestions. Check tasks off as you go.</p>' +
+    D.timeline.map(w => '<div class="weekend"><div class="wh"><span class="wt">' + esc(w.title) + '</span><span class="sp">Est. spend ' + esc(w.spend) + '</span></div>' +
+      w.tasks.map(t => '<div class="task"><label><input type="checkbox"> ' + esc(t.t) + ' ' + pill(t.tag, t.tag) + '</label><span class="dur">' + esc(t.dur) + '</span></div>').join("") + '</div>').join("") +
+    '<div class="darkbox"><h4>Short on time? Do these ' + D.shortOnTime.length + ' things first.</h4>' + D.shortOnTime.map(s => '<div>✓ ' + esc(s) + '</div>').join("") + '</div>' +
+    '<h3>The final 48 hours before photos</h3><div class="checkgrid">' + D.final48.map(f => '<label><input type="checkbox"> ' + esc(f) + '</label>').join("") + '</div>' +
+    agentCard("I can walk the home with you the day before photos to catch anything we missed.");
+
+  P.listing = '<p class="eyebrow">Listing prep</p><h2>Stage it, then shoot it</h2>' +
+    (D.staging.length ? '<h3>' + D.staging.length + ' staging moves</h3><div class="tblwrap"><table class="rtable"><thead><tr><th>Room</th><th>Today</th><th>Staging move</th><th>Cost</th><th>Gets to</th></tr></thead><tbody>' +
+      D.staging.map(s => '<tr><td class="rm">' + esc(s.room) + '</td><td>' + esc(s.now) + '</td><td>' + esc(s.move) + '</td><td>' + esc(s.cost) + '</td><td class="num">' + esc(s.toward) + '</td></tr>').join("") + '</tbody></table></div>' : "") +
+    '<div class="amber"><b>📸 The shots that will do the selling</b><br>' + D.money2.map(m => '<b>' + esc(m.title) + ':</b> ' + esc(m.desc)).join("<br>") + '</div>' +
+    '<h3>Your ' + D.plan.length + '-shot photo plan</h3><div class="tblwrap"><table class="rtable"><thead><tr><th>Shot</th><th>Timing</th><th>Angle</th></tr></thead><tbody>' +
+      D.plan.map(s => '<tr><td class="rm">' + esc(s.shot) + ' ' + (s.money ? pill("money", "Money shot") : "") + '</td><td>' + esc(s.timing) + '</td><td>' + esc(s.angle) + '</td></tr>').join("") + '</tbody></table></div>' +
+    '<h3>Shopping list</h3>' + D.shopping.map(s => '<div class="shop"><div><b>' + esc(s.item) + '</b><br><span>' + esc(s.desc) + '</span></div><div class="sc">' + esc(s.cost) + '</div></div>').join("") +
+    agentCard("When you list with me, professional photos are part of the plan. Send me a picture of each finished room for a quick thumbs-up.");
+
+  P.market = '<p class="eyebrow">Market smarts</p><h2>What today\'s buyers reward</h2>' +
+    T.market_rewards.map(r => '<p class="callout">' + esc(r) + '</p>').join("") +
+    '<div class="amber">' + esc(T.market_note) + '</div>' +
+    '<div class="notbox"><h4>Pricing is the biggest lever of all</h4><p>The right list price matters more than any project on this page. A comparative market analysis looks at real recent sales of homes like yours. Ask ' + esc(CONFIG.agentName) + ' for yours; it\'s free.</p></div>' +
+    agentCard("Curious what homes like yours actually sold for? I can pull the real numbers for your street this week.");
+
+  $("panels").innerHTML = tabs.map((t, i) => '<div class="card tabpanel' + (i ? "" : " active") + '" id="panel-' + t[0] + '">' + P[t[0]] + '</div>').join("");
+  $("tabs").onclick = e => {
+    const b = e.target.closest(".tab"); if (!b) return;
+    document.querySelectorAll(".tab").forEach(x => x.classList.toggle("active", x === b));
+    document.querySelectorAll(".tabpanel").forEach(x => x.classList.toggle("active", x.id === "panel-" + b.dataset.t));
+    $("tabs").scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const digits = CONFIG.phone.replace(/[^\d+]/g, "");
+  const msg = "Hi " + CONFIG.agentName.split(" ")[0] + ", I used your Home Value Maximizer" + (D.input.address ? " for " + D.input.address : "") +
+    ". Readiness " + D.readiness.score + "/10, plan " + D.totalText + ". Top moves: " + D.top.map(t => t.title).join("; ") + ". Thinking of listing: " + D.input.timeline + ". Can we talk about pricing?";
+  $("textBtn").href = "sms:" + digits + "?&body=" + encodeURIComponent(msg);
+  $("emailBtn").href = "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent("My Home Value Maximizer plan") + "&body=" + encodeURIComponent(msg);
+  $("repNote").textContent = D.note + (D.aiText ? "" : "Summary text uses our standard guidance because the writing assistant was busy; your room scores and plan are still based on your photos.");
+}
+function shareText() {
+  const D = lastReport; if (!D) return "";
+  return "My Home Value Maximizer plan from " + CONFIG.agentName + ", " + CONFIG.brokerage + ":\n" +
+    "Readiness: " + D.readiness.score + "/10 (" + D.readiness.label + ")\nRecommended spend: " + D.totalText + "\nTop moves:\n" +
+    D.top.map((t, i) => (i + 1) + ". " + t.title + " (" + t.cost + ")").join("\n") +
+    "\n\nTry it free: https://willgagnon.com/maximizer";
+}
+$("saveBtn").onclick = () => {
+  if (window.AndroidApp && AndroidApp.print) AndroidApp.print("Home Prep Plan");
+  else window.print();
+};
+$("shareBtn").onclick = async () => {
+  const t = shareText();
+  if (window.AndroidApp && AndroidApp.share) return AndroidApp.share(t);
+  if (navigator.share) { try { await navigator.share({ title: "My Home Value Maximizer plan", text: t }); return; } catch (e) { return; } }
+  try { await navigator.clipboard.writeText(t); $("shareBtn").textContent = "Copied!"; setTimeout(() => $("shareBtn").textContent = "Share", 1800); } catch (e) {}
+};
+
+applyBranding();
+renderThumbs();
+</script>
+</body>
+</html>

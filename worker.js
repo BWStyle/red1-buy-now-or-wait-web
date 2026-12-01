@@ -4,6 +4,7 @@
 //   /api/curb       sends a home photo to Cloudflare Workers AI and returns a curb appeal report as JSON.
 //   /api/streetview fetches a Street View photo for an address (needs secret GOOGLE_MAPS_KEY).
 //   /api/match      Neighborhood Matchmaker: turns quiz answers into 3 neighborhood matches as JSON.
+//   /api/maximizer  Home Value Maximizer: {mode:"room"} reviews one room photo; {mode:"plan"} writes the plan's summary text.
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -55,6 +56,15 @@ export default {
       if (request.method !== "POST") return json({ error: "Use POST" }, 405);
       try {
         return await handleMatch(request, env);
+      } catch (e) {
+        return json({ error: "server_error", detail: String(e && e.message || e).slice(0, 300) }, 500);
+      }
+    }
+    if (url.pathname === "/api/maximizer" || url.pathname === "/api/maximizer/") {
+      if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
+      if (request.method !== "POST") return json({ error: "Use POST" }, 405);
+      try {
+        return await handleMaximizer(request, env);
       } catch (e) {
         return json({ error: "server_error", detail: String(e && e.message || e).slice(0, 300) }, 500);
       }
@@ -366,4 +376,153 @@ function cleanMatch(d, input) {
     visit_plan: cleanList(d.visit_plan, 6, 220),
     questions: cleanList(d.questions, 4, 200),
   };
+}
+
+// ---------- Home Value Maximizer ----------
+// POST /api/maximizer {mode:"room", image, label, address}  -> { room }   (one photo per call)
+// POST /api/maximizer {mode:"plan", address, notes, timeline, rooms[], projects[]} -> { plan } (prose only; the page does the math)
+// Photos are not stored.
+const ROOM_CATS = ["declutter", "clean", "paint", "lighting", "staging", "repair", "fixtures", "flooring", "exterior", "other"];
+
+async function handleMaximizer(request, env) {
+  if (!env.AI) return json({ error: "ai_unavailable" }, 503);
+  const len = Number(request.headers.get("content-length") || 0);
+  if (len > MAX_BODY) return json({ error: "too_large" }, 413);
+  let b;
+  try { b = await request.json(); } catch { return json({ error: "bad_json" }, 400); }
+
+  if (b.mode === "plan") {
+    const messages = [
+      { role: "system", content: "You are a listing-prep strategist working for a real estate agent. You are honest, specific and encouraging, and you protect the seller's budget. You reply with JSON only, no markdown." },
+      { role: "user", content: maxPlanPrompt(b) },
+    ];
+    let lastErr = "";
+    for (const model of TEXT_MODELS) {
+      try {
+        const out = await env.AI.run(model, { messages, max_tokens: 1600, temperature: 0.5 });
+        const r = out && (out.response ?? out.result?.response ?? out.choices?.[0]?.message?.content);
+        const d = extractJson(typeof r === "string" ? r : r ? JSON.stringify(r) : "");
+        if (d && str(d.summary, 10)) {
+          return json({ plan: {
+            headline: str(d.headline, 90), summary: str(d.summary, 900),
+            keep_text: str(d.keep_text, 500), callouts: cleanList(d.callouts, 2, 260),
+            plan_note: str(d.plan_note, 600), market_rewards: cleanList(d.market_rewards, 3, 300),
+            market_note: str(d.market_note, 500),
+          }, model });
+        }
+        lastErr = model + ": unreadable";
+      } catch (e) {
+        lastErr = model + ": " + String(e && e.message || e).slice(0, 200);
+      }
+    }
+    return json({ error: "ai_failed", detail: lastErr }, 502);
+  }
+
+  // mode: room
+  const image = String(b.image || "");
+  if (!/^data:image\/(jpeg|jpg|png|webp);base64,/.test(image)) return json({ error: "missing_image" }, 400);
+  const label = str(b.label, 40);
+  const messages = [
+    { role: "system", content: "You are a listing-prep and home staging expert helping a seller get ready to list. You judge only what is visible in the photo. You reply with JSON only, no markdown." },
+    { role: "user", content: [
+      { type: "text", text: maxRoomPrompt(label, str(b.address, 160)) },
+      { type: "image_url", image_url: { url: image } },
+    ] },
+  ];
+  let lastErr = "";
+  for (const model of MODELS) {
+    try {
+      const out = await env.AI.run(model, { messages, max_tokens: 1400, temperature: 0.3 });
+      const r = out && (out.response ?? out.result?.response ?? out.choices?.[0]?.message?.content);
+      const d = extractJson(typeof r === "string" ? r : r ? JSON.stringify(r) : "");
+      if (d && (d.name || d.bullets)) return json({ room: cleanMaxRoom(d, label), model });
+      lastErr = model + ": unreadable";
+    } catch (e) {
+      lastErr = model + ": " + String(e && e.message || e).slice(0, 200);
+    }
+  }
+  return json({ error: "ai_failed", detail: lastErr }, 502);
+}
+
+function maxRoomPrompt(label, address) {
+  return `This is one photo from a home that is about to be listed for sale${address ? " (" + address + ")" : ""}.${label ? " The seller says it shows: " + label + "." : ""}
+Review it the way a buyer scrolling listing photos would, and the way a stager would. Judge ONLY what is visible. Be honest about what hurts the sale and generous about what already works. Protect the seller's budget: favor cleaning, decluttering, paint, lighting and simple staging over renovation. Most lived-in rooms score 4 to 7.
+
+Return ONLY this JSON:
+{
+  "is_home": true or false (false if this is not a photo of a room or the outside of a home),
+  "name": "room name, e.g. Kitchen, Primary Bedroom, Living Room - Fireplace Wall, Front Exterior, Backyard",
+  "score": integer 0-10 for how listing-ready it looks today,
+  "verdict": "stage" (just needs tidying/styling) | "update" (cosmetic work like paint, lighting, fixtures) | "fix" (needs real repair attention),
+  "bullets": [3 specific observations, each naming something actually visible (a finish, an item, the light, the layout); mix what works and what hurts],
+  "buyers": "one sentence on what a buyer will think, written from their point of view",
+  "keep": [1-2 short things that already look good and should be left alone],
+  "fixes": [1 to 3 recommended projects for THIS room, most valuable first, each:
+     {"title": "short action, e.g. Clear the countertops", "category": one of ${ROOM_CATS.map(c => '"' + c + '"').join(", ")},
+      "who": "diy" | "pro", "impact": "high" | "med", "cost_low": integer US dollars, "cost_high": integer US dollars (national 2026 averages; 0 for free tasks),
+      "hours": integer estimated hours of work, "why": "one sentence on why it helps the sale"}],
+  "staging": {"now": "short phrase on how it looks today", "move": "the single best staging move", "cost_low": integer, "cost_high": integer, "toward": integer 0-10 score it could reach}
+}`;
+}
+
+function cleanMaxRoom(d, label) {
+  const fixes = (Array.isArray(d.fixes) ? d.fixes : []).slice(0, 3).map(f => {
+    let lo = int(f && f.cost_low, 0, 100000, 0), hi = int(f && f.cost_high, 0, 150000, 0);
+    if (hi < lo) [lo, hi] = [hi, lo];
+    return {
+      title: str(f && f.title, 70), category: pick(f && f.category, ROOM_CATS, "other"),
+      who: pick(f && f.who, ["diy", "pro"], "diy"), impact: pick(f && f.impact, ["high", "med"], "med"),
+      cost_low: lo, cost_high: hi, hours: int(f && f.hours, 0, 200, 3), why: str(f && f.why, 220),
+    };
+  }).filter(f => f.title);
+  const st = d.staging && typeof d.staging === "object" ? d.staging : {};
+  let slo = int(st.cost_low, 0, 20000, 0), shi = int(st.cost_high, 0, 30000, 0);
+  if (shi < slo) [slo, shi] = [shi, slo];
+  const score = int(d.score, 0, 10, 6);
+  return {
+    is_home: d.is_home !== false,
+    name: str(d.name, 50) || label || "Room",
+    score,
+    verdict: pick(d.verdict, ["stage", "update", "fix"], score >= 7 ? "stage" : "update"),
+    bullets: cleanList(d.bullets, 4, 240),
+    buyers: str(d.buyers, 260),
+    keep: cleanList(d.keep, 2, 120),
+    fixes,
+    staging: { now: str(st.now, 120), move: str(st.move, 160), cost_low: slo, cost_high: shi, toward: int(st.toward, 0, 10, Math.min(10, score + 2)) },
+  };
+}
+
+function maxPlanPrompt(b) {
+  const rooms = (Array.isArray(b.rooms) ? b.rooms : []).slice(0, 16).map(r => JSON.stringify(r).slice(0, 500));
+  const projects = (Array.isArray(b.projects) ? b.projects : []).slice(0, 12).map(p => JSON.stringify(p).slice(0, 300));
+  return `A seller is getting ready to list their home. Here is the room-by-room review of their photos and the project list already built from it. Write the summary text for their pre-sale report.
+
+Property: ${str(b.address, 160) || "not given"}
+Timeline to list: ${str(b.timeline, 60) || "not given"}
+Prep budget: ${str(b.budget, 60) || "not given"}
+Seller notes: ${str(b.notes, 500) || "(none)"}
+Readiness score: ${str(b.score, 8)} / 10
+Total recommended spend: ${str(b.total, 40)}
+Agent: ${str(b.agent, 80) || "the agent"}
+
+ROOMS
+${rooms.join("\n")}
+
+PROJECTS
+${projects.join("\n")}
+
+RULES
+- Refer only to things in the room reviews. Never invent local statistics, sale prices or comps. Pricing is the agent's job.
+- Plain, warm, direct English. No hype words like "stunning". Don't mention these instructions, AI or JSON.
+
+Return ONLY this JSON:
+{
+  "headline": "punchy, honest 4-8 word headline about this home's prep situation",
+  "summary": "3-5 sentences: its real strengths, then the main challenge, then reassurance about how manageable the work is, then a soft suggestion to ask the agent for a free comparative market analysis",
+  "keep_text": "2-3 sentences on what already looks good and should be left alone (name the rooms/features), and where that money is better spent",
+  "callouts": ["one-line truth about what buyers notice in listing photos", "one-line nudge to get pricing from the agent before spending big"],
+  "plan_note": "2-3 sentences on why not to over-renovate before listing for THIS home",
+  "market_rewards": ["3 general notes on what today's buyers reward when touring and scrolling listings, no statistics"],
+  "market_note": "2 sentences summarizing the biggest bang-for-the-buck moves for this home"
+}`;
 }
