@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#BB0000">
+<title>Family Outing Planner | Red 1 Realty</title>
+<meta name="description" content="Plan a great family outing in minutes: a free, personalized day plan with times, costs, a rainy-day backup and a packing list. From Will Gagnon, REALTOR® with Red 1 Realty.">
+<link rel="icon" type="image/png" href="red1-logo.png">
+<link rel="apple-touch-icon" href="red1-logo.png">
+<style>
+  :root {
+    --red: #BB0000; --red-dark: #8E0000; --red-soft: #FBEAEA;
+    --black: #111111; --gray: #5F5F5F; --line: #E3E3E3; --bg: #F6F6F6; --white: #FFFFFF;
+    --green: #1B7F3B; --amber: #B26B00; --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg); color: var(--black); line-height: 1.45; -webkit-font-smoothing: antialiased;
+  }
+  header.brand {
+    background: var(--black); color: var(--white);
+    padding: calc(14px + env(safe-area-inset-top)) 16px 14px;
+    display: flex; align-items: center; gap: 12px; border-bottom: 4px solid var(--red);
+  }
+  .logo { background: var(--red); color: var(--white); font-weight: 900; border-radius: 8px; padding: 6px 10px; font-size: 15px; line-height: 1.1; text-align: center; flex-shrink: 0; }
+  .logo small { display: block; font-size: 9px; font-weight: 700; letter-spacing: 2px; }
+  .logo.has-img { background: transparent; padding: 0; }
+  .logo img { display: block; width: 46px; height: 46px; }
+  .agent { font-size: 14px; flex: 1; min-width: 0; }
+  .agent b { display: block; font-size: 16px; }
+  .agent span { color: #CFCFCF; font-size: 12px; }
+  .hdr-call { color: var(--white); background: var(--red); text-decoration: none; font-weight: 700; font-size: 13px; padding: 8px 12px; border-radius: 10px; white-space: nowrap; }
+  main { max-width: 680px; margin: 0 auto; padding: 18px 16px 40px; }
+  .card { background: var(--white); border-radius: var(--radius); padding: 22px 18px; box-shadow: 0 1px 3px rgba(0,0,0,.06); margin-bottom: 16px; }
+  .eyebrow { color: var(--red); font-weight: 800; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; margin: 0 0 6px; }
+  h1 { font-size: 30px; line-height: 1.15; margin: 0 0 10px; }
+  h1 .accent { color: var(--red); }
+  h2 { font-size: 22px; line-height: 1.25; margin: 0 0 8px; }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  p { margin: 0 0 12px; }
+  .muted { color: var(--gray); font-size: 14px; }
+  .tiny { color: var(--gray); font-size: 12px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+  .pill { background: var(--red-soft); color: var(--red-dark); border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 600; }
+  button { font: inherit; cursor: pointer; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 12px; padding: 14px 20px; font-weight: 700; font-size: 16px; min-height: 48px; text-decoration: none; }
+  .btn-primary { background: var(--red); color: var(--white); }
+  .btn-primary:active { background: var(--red-dark); }
+  .btn-primary:disabled { background: #D9A3A3; cursor: not-allowed; }
+  .btn-dark { background: var(--black); color: var(--white); }
+  .btn-ghost { background: transparent; color: var(--black); border: 1.5px solid var(--line); }
+  .btn-light { background: var(--white); color: var(--black); }
+  .btn-block { width: 100%; }
+  label.field, .field-label { display: block; font-weight: 700; font-size: 14px; margin: 18px 0 6px; }
+  .input { width: 100%; border: 1.5px solid var(--line); border-radius: 12px; background: var(--white); font: inherit; font-size: 16px; padding: 12px 14px; color: var(--black); outline: 0; }
+  .input:focus { border-color: var(--red); }
+  textarea.input { min-height: 110px; resize: vertical; }
+  select.input { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--gray) 50%), linear-gradient(135deg, var(--gray) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
+  .hidden { display: none !important; }
+  .features { display: grid; gap: 10px; margin: 16px 0 6px; }
+  .feature { display: flex; gap: 12px; align-items: flex-start; }
+  .feature .ico { width: 36px; height: 36px; border-radius: 10px; background: var(--red-soft); display: grid; place-items: center; font-size: 18px; flex-shrink: 0; }
+  .feature b { display: block; font-size: 15px; }
+  .feature span { color: var(--gray); font-size: 13px; }
+
+  /* Stepper */
+  .stepper { display: flex; gap: 6px; margin-bottom: 18px; }
+  .stepper div { flex: 1; text-align: center; font-size: 11px; font-weight: 800; letter-spacing: 1px; color: var(--gray); text-transform: uppercase; }
+  .stepper div::before { content: ""; display: block; height: 6px; border-radius: 99px; background: var(--line); margin-bottom: 6px; }
+  .stepper div.on { color: var(--red); }
+  .stepper div.on::before { background: var(--red); }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .row2 .field-label { margin-top: 18px; }
+
+  /* Range slider (two thumbs) */
+  .price-out { font-size: 24px; font-weight: 900; margin: 2px 0 4px; }
+  .dual { position: relative; height: 34px; }
+  .dual .track { position: absolute; left: 0; right: 0; top: 14px; height: 6px; border-radius: 99px; background: var(--line); }
+  .dual .fill { position: absolute; top: 14px; height: 6px; border-radius: 99px; background: var(--red); }
+  .dual input[type=range] { position: absolute; left: 0; width: 100%; top: 4px; margin: 0; height: 26px; background: none; pointer-events: none; -webkit-appearance: none; appearance: none; }
+  .dual input[type=range]::-webkit-slider-thumb { pointer-events: auto; -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%; background: var(--white); border: 3px solid var(--red); box-shadow: 0 1px 3px rgba(0,0,0,.25); cursor: pointer; }
+  .dual input[type=range]::-moz-range-thumb { pointer-events: auto; width: 22px; height: 22px; border-radius: 50%; background: var(--white); border: 3px solid var(--red); cursor: pointer; }
+  .dual input[type=range]::-moz-range-track { background: none; }
+  .scale { display: flex; justify-content: space-between; font-size: 12px; color: var(--gray); }
+  input.single { width: 100%; accent-color: var(--red); }
+
+  /* Priorities */
+  .prio { display: flex; flex-wrap: wrap; gap: 8px; }
+  .prio button { border: 1.5px solid var(--line); background: var(--white); border-radius: 999px; padding: 9px 13px; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; gap: 7px; }
+  .prio button .n { display: none; width: 20px; height: 20px; border-radius: 50%; background: var(--white); color: var(--red); font-size: 12px; place-items: center; }
+  .prio button.sel { background: var(--red); border-color: var(--red); color: var(--white); }
+  .prio button.sel .n { display: inline-grid; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .seg button { border: 1.5px solid var(--line); background: var(--white); border-radius: 10px; padding: 10px 6px; font-size: 14px; font-weight: 700; }
+  .seg button[aria-pressed="true"] { border-color: var(--red); background: var(--red-soft); color: var(--red-dark); }
+  .nav { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; margin-top: 22px; }
+  .err { color: var(--red); font-weight: 700; font-size: 14px; margin-top: 8px; }
+
+  /* Loading */
+  .loading { text-align: center; padding: 34px 18px; }
+  .spinner { width: 54px; height: 54px; border-radius: 50%; border: 5px solid var(--red-soft); border-top-color: var(--red); margin: 0 auto 18px; animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .lsteps { list-style: none; padding: 0; margin: 16px auto 0; max-width: 340px; text-align: left; display: grid; gap: 8px; }
+  .lsteps li { font-size: 14px; color: #A0A0A0; display: flex; gap: 10px; align-items: center; }
+  .lsteps li::before { content: ""; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--line); flex-shrink: 0; }
+  .lsteps li.on { color: var(--black); font-weight: 700; }
+  .lsteps li.on::before { border-color: var(--red); border-top-color: transparent; animation: spin 1s linear infinite; }
+  .lsteps li.done { color: var(--black); }
+  .lsteps li.done::before { background: var(--red); border-color: var(--red); content: "✓"; color: #fff; font-size: 11px; display: grid; place-items: center; font-weight: 900; }
+
+  /* Report */
+  .rep-head { background: var(--black); color: var(--white); }
+  .rep-head h1 { color: var(--white); }
+  .rep-head .muted { color: #CFCFCF; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+  .facts div { background: #222; border-radius: 10px; padding: 10px; }
+  .facts small { display: block; font-size: 11px; color: #BDBDBD; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+  .facts b { font-size: 15px; }
+  .qs { display: grid; gap: 8px; }
+  .qs a { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; background: var(--bg); border-radius: 12px; padding: 12px; }
+  .qs .rk { width: 30px; height: 30px; border-radius: 50%; background: var(--black); color: #fff; font-weight: 900; display: grid; place-items: center; flex-shrink: 0; font-size: 14px; }
+  .qs .rk.gem { background: var(--amber); }
+  .qs .rk.one { background: var(--red); }
+  .qs .nm { flex: 1; min-width: 0; }
+  .qs .nm b { display: block; font-size: 15px; }
+  .qs .nm span { font-size: 12px; color: var(--gray); font-weight: 700; text-transform: uppercase; letter-spacing: .8px; }
+  .qs .fit { font-weight: 900; font-size: 20px; }
+  .qs .fit small { font-size: 12px; color: var(--gray); }
+  .cmp { margin-top: 18px; display: grid; gap: 14px; }
+  .cmp h4 { margin: 0 0 6px; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--gray); }
+  .cmp .r { display: grid; grid-template-columns: 1fr 2fr 24px; gap: 8px; align-items: center; font-size: 13px; margin-bottom: 4px; }
+  .cmp .r span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cmp .r b { text-align: right; }
+  .bar { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
+  .bar > div { height: 100%; border-radius: 99px; background: var(--red); }
+  .match .top { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; }
+  .ring { --pct: 0; flex-shrink: 0; width: 86px; height: 86px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--red) calc(var(--pct) * 1%), var(--line) 0); }
+  .ring > div { width: 68px; height: 68px; border-radius: 50%; background: var(--white); display: grid; place-items: center; text-align: center; }
+  .ring b { font-size: 26px; line-height: 1; font-weight: 900; }
+  .ring small { display: block; font-size: 10px; color: var(--gray); font-weight: 700; }
+  .match.gem .ring { background: conic-gradient(var(--amber) calc(var(--pct) * 1%), var(--line) 0); }
+  .match.gem .eyebrow { color: var(--amber); }
+  .match h2 { margin-bottom: 2px; }
+  .match .city { font-size: 13px; color: var(--gray); font-weight: 700; }
+  .headline { font-weight: 700; font-size: 16px; }
+  .sc { display: grid; gap: 12px; margin: 16px 0; }
+  .sc .t { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; }
+  .sc .t b:last-child { font-weight: 900; }
+  .sc p { font-size: 13px; color: var(--gray); margin: 3px 0 0; }
+  .boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 6px 0 14px; }
+  .boxes div { background: var(--bg); border-radius: 10px; padding: 11px 12px; }
+  .boxes small { display: block; font-size: 11px; color: var(--gray); font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+  .boxes b { font-size: 16px; display: block; margin: 2px 0; }
+  .boxes p { font-size: 13px; color: var(--gray); margin: 0; }
+  .ok { color: var(--green); } .warn { color: var(--amber); } .bad { color: var(--red); }
+  ul.list { padding-left: 18px; margin: 6px 0 12px; }
+  ul.list li { margin-bottom: 5px; font-size: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 12px; }
+  .chip { font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: var(--bg); }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .links a { font-size: 13px; font-weight: 700; color: var(--black); text-decoration: none; border: 1.5px solid var(--line); border-radius: 999px; padding: 7px 12px; }
+  .links a.hot { background: var(--red); color: #fff; border-color: var(--red); }
+  ol.plan { padding-left: 0; list-style: none; counter-reset: s; margin: 10px 0 0; display: grid; gap: 8px; }
+  ol.plan li { counter-increment: s; display: flex; gap: 10px; font-size: 15px; background: var(--bg); border-radius: 10px; padding: 10px 12px; }
+  ol.plan li::before { content: counter(s); background: var(--red); color: #fff; border-radius: 50%; width: 22px; height: 22px; font-size: 12px; font-weight: 800; display: grid; place-items: center; flex-shrink: 0; margin-top: 1px; }
+  .res a { display: block; color: var(--black); font-weight: 700; padding: 10px 0; border-bottom: 1px solid var(--line); text-decoration: none; font-size: 15px; }
+  .res a span { display: block; font-weight: 400; color: var(--gray); font-size: 13px; }
+  .res a:last-child { border-bottom: 0; }
+  .contact { background: var(--black); color: var(--white); }
+  .contact .muted { color: #CFCFCF; }
+  .contact h2 { color: #fff; }
+  .contact-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+  .contact-actions .btn { padding: 12px 6px; font-size: 14px; }
+  .contact a.more { color: #fff; font-weight: 700; display: inline-block; margin-top: 14px; font-size: 14px; }
+  .actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .actions .btn { padding: 12px 6px; font-size: 14px; }
+  .disclaimer { font-size: 12px; color: var(--gray); }
+  .disclaimer b { color: var(--black); }
+  footer { font-size: 12px; color: var(--gray); padding: 0 4px; }
+  @media (max-width: 380px) {
+    h1 { font-size: 26px; }
+    .hdr-call { display: none; }
+    .facts { grid-template-columns: 1fr 1fr; }
+  }
+  @media print {
+    header.brand, .no-print { display: none !important; }
+    body { background: #fff; }
+    .card { box-shadow: none; border: 1px solid var(--line); break-inside: avoid; }
+    .rep-head, .contact { background: #fff; color: #000; }
+    .rep-head h1, .contact h2 { color: #000; }
+    .rep-head .muted, .contact .muted { color: #333; }
+    .facts div { background: #f3f3f3; } .facts small { color: #555; }
+  }
+  /* ---------- Outing planner additions ---------- */
+  .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .opts button { border: 1.5px solid var(--line); background: var(--white); border-radius: 999px; padding: 9px 13px; font-size: 14px; font-weight: 700; color: var(--black); }
+  .opts button[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: var(--white); }
+  .opts.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .opts.cards button { border-radius: 12px; padding: 12px 10px; text-align: left; }
+  .opts.cards button small { display: block; font-weight: 500; font-size: 12px; opacity: .8; margin-top: 2px; }
+  .counter { display: flex; align-items: center; gap: 14px; }
+  .counter button { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--white); font-size: 22px; font-weight: 800; }
+  .counter b { font-size: 24px; min-width: 28px; text-align: center; }
+  .stepper div { font-size: 10px; letter-spacing: .5px; }
+  h2.q { margin-bottom: 4px; }
+  .wx { display: flex; gap: 14px; align-items: center; }
+  .wx .big { font-size: 44px; line-height: 1; }
+  .wx b { font-size: 20px; display: block; }
+  .tl { list-style: none; margin: 14px 0 0; padding: 0; position: relative; }
+  .tl::before { content: ""; position: absolute; left: 15px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
+  .tl > li { position: relative; padding: 0 0 18px 44px; }
+  .tl > li:last-child { padding-bottom: 0; }
+  .tl .dot { position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; font-size: 15px; }
+  .tl .dot.food { background: var(--black); }
+  .tl .dot.rest { background: var(--amber); }
+  .tl .when { font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--red); }
+  .tl h3 { font-size: 17px; margin: 2px 0 2px; }
+  .tl .where { font-size: 13px; color: var(--gray); font-weight: 700; margin-bottom: 6px; }
+  .tl p { font-size: 14px; margin: 0 0 6px; }
+  .tl .tip { font-size: 13px; background: var(--bg); border-radius: 10px; padding: 8px 10px; margin: 6px 0; }
+  .tl .meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tl .meta a { font-size: 12px; font-weight: 700; color: var(--red); text-decoration: none; }
+  .chip.free { background: #E6F4EA; color: var(--green); }
+  .pack { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
+  .pack label { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; cursor: pointer; }
+  .pack input { accent-color: var(--red); width: 18px; height: 18px; margin: 1px 0 0; flex-shrink: 0; }
+  .pack input:checked + span { text-decoration: line-through; color: var(--gray); }
+  .bk { display: grid; gap: 8px; margin-top: 8px; }
+  .bk div { background: var(--bg); border-radius: 12px; padding: 11px 12px; }
+  .bk b { display: block; font-size: 15px; }
+  .bk span { font-size: 13px; color: var(--gray); }
+  .bk a { font-size: 12px; font-weight: 700; color: var(--red); text-decoration: none; }
+  .home-tie { border: 2px solid var(--red); }
+  @media (max-width: 380px) { .pack { grid-template-columns: 1fr; } .opts.cards { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header class="brand">
+  <div class="logo" id="logo">RED 1<small>REALTY</small></div>
+  <div class="agent">
+    <b id="agentName">Will Gagnon</b>
+    <span id="agentTitle">REALTOR® · Red 1 Realty</span>
+  </div>
+  <a class="hdr-call" id="hdrCall" href="#">Call Will</a>
+</header>
+
+<main>
+  <!-- LANDING -->
+  <section id="landing">
+    <div class="card">
+      <p class="eyebrow">Family Outing Planner</p>
+      <h1>Plan a Great <span class="accent">Family Outing</span></h1>
+      <p>Tell me who's coming, where you are and what sounds fun. You'll get a ready-to-go plan for the day with times, rough costs, a rainy-day backup and a packing list, built around your kids' ages.</p>
+      <div class="pills">
+        <span class="pill">Free</span>
+        <span class="pill">About 2 minutes</span>
+        <span class="pill">No sign-up</span>
+      </div>
+      <div class="features">
+        <div class="feature"><div class="ico">🗓️</div><div><b>A timed game plan</b><span>Stops in order, with travel time, a food break and rest time when little ones need it.</span></div></div>
+        <div class="feature"><div class="ico">💵</div><div><b>Fits your budget</b><span>From free fun to a treat day, with a rough cost for every stop.</span></div></div>
+        <div class="feature"><div class="ico">☔</div><div><b>Weather-ready</b><span>Checks the forecast when your day is close, plus indoor backups just in case.</span></div></div>
+        <div class="feature"><div class="ico">🎒</div><div><b>Packing checklist</b><span>Tap off what you've packed so nobody forgets the snacks.</span></div></div>
+      </div>
+      <button class="btn btn-primary btn-block" id="startBtn" style="margin-top:14px">Plan our outing</button>
+    </div>
+    <div class="card disclaimer">
+      <b>Good to know:</b> Plans are AI-assisted ideas for planning only. Hours, prices, age rules and events change, so check with each place before you go. A parent or guardian should decide what's right for their kids, including supervision, allergies and accessibility.
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="card hidden">
+    <div class="stepper"><div id="st1">Family</div><div id="st2">When</div><div id="st3">Fun</div><div id="st4">Budget</div><div id="st5">Details</div></div>
+
+    <div id="step1">
+      <h2 class="q">Who's coming along?</h2>
+      <p class="muted">Pick every age group in the crew.</p>
+      <span class="field-label">Kids' ages</span>
+      <div class="opts cards" id="ages" data-multi="1">
+        <button type="button" data-v="Toddlers (2-4)">Toddlers<small>Ages 2–4</small></button>
+        <button type="button" data-v="Kids (5-10)">Kids<small>Ages 5–10</small></button>
+        <button type="button" data-v="Tweens (11-13)">Tweens<small>Ages 11–13</small></button>
+        <button type="button" data-v="Teens (14-17)">Teens<small>Ages 14–17</small></button>
+      </div>
+      <span class="field-label">How many kids?</span>
+      <div class="counter"><button type="button" id="kidsMinus" aria-label="Fewer kids">−</button><b id="kidsOut">2</b><button type="button" id="kidsPlus" aria-label="More kids">+</button></div>
+      <label class="field" for="loc">Where are you starting from?</label>
+      <input class="input" id="loc" placeholder="City or ZIP, e.g. Columbus, OH" value="Columbus, OH" autocomplete="address-level2">
+    </div>
+
+    <div id="step2" class="hidden">
+      <h2 class="q">When's the outing?</h2>
+      <p class="muted">If it's within the next two weeks, I'll check the forecast.</p>
+      <span class="field-label">Day</span>
+      <div class="opts" id="day">
+        <button type="button" data-v="today">Today</button>
+        <button type="button" data-v="tomorrow">Tomorrow</button>
+        <button type="button" data-v="sat" aria-pressed="true">This Saturday</button>
+        <button type="button" data-v="sun">This Sunday</button>
+        <button type="button" data-v="pick">Pick a date</button>
+      </div>
+      <input class="input hidden" type="date" id="pickDate" style="margin-top:10px">
+      <span class="field-label">How long?</span>
+      <div class="opts cards" id="length">
+        <button type="button" data-v="Morning (about 3 hours)">Morning<small>About 3 hours</small></button>
+        <button type="button" data-v="Afternoon (about 3-4 hours)">Afternoon<small>About 3–4 hours</small></button>
+        <button type="button" data-v="Full day (6-8 hours)" aria-pressed="true">Full day<small>6–8 hours</small></button>
+        <button type="button" data-v="Evening (about 3 hours)">Evening<small>After dinner fun</small></button>
+      </div>
+    </div>
+
+    <div id="step3" class="hidden">
+      <h2 class="q">What sounds fun?</h2>
+      <p class="muted">Choose as many as you like.</p>
+      <div class="opts" id="interests" data-multi="1">
+        <button type="button" data-v="outdoors">🌳 Parks & nature</button>
+        <button type="button" data-v="animals">🦁 Animals</button>
+        <button type="button" data-v="science">🔬 Museums & science</button>
+        <button type="button" data-v="arts">🎨 Arts & crafts</button>
+        <button type="button" data-v="active">⚽ Active play</button>
+        <button type="button" data-v="water">💦 Water fun</button>
+        <button type="button" data-v="treats">🍦 Food & treats</button>
+        <button type="button" data-v="shows">🎭 Shows & games</button>
+        <button type="button" data-v="seasonal">🍎 Farms & seasonal</button>
+        <button type="button" data-v="books">📚 Books & libraries</button>
+      </div>
+      <span class="field-label">Indoors or outdoors?</span>
+      <div class="opts" id="setting">
+        <button type="button" data-v="Outdoors">Outdoors</button>
+        <button type="button" data-v="Indoors">Indoors</button>
+        <button type="button" data-v="Mix of both" aria-pressed="true">Mix of both</button>
+        <button type="button" data-v="Whatever the weather allows">Let the weather decide</button>
+      </div>
+    </div>
+
+    <div id="step4" class="hidden">
+      <h2 class="q">Pace and budget</h2>
+      <span class="field-label">Energy level</span>
+      <div class="opts" id="energy">
+        <button type="button" data-v="Take it easy">😌 Take it easy</button>
+        <button type="button" data-v="Balanced" aria-pressed="true">🙂 Balanced</button>
+        <button type="button" data-v="Go all out">🚀 Go all out</button>
+      </div>
+      <span class="field-label">Budget for the whole family</span>
+      <div class="opts cards" id="budget">
+        <button type="button" data-v="Free">Free fun<small>$0 except gas & snacks</small></button>
+        <button type="button" data-v="Under $50" aria-pressed="true">Under $50<small>Mostly free + a treat</small></button>
+        <button type="button" data-v="$50-$150">$50–$150<small>One paid attraction</small></button>
+        <button type="button" data-v="$150+">Treat day<small>$150 and up</small></button>
+      </div>
+      <span class="field-label">How far will you drive?</span>
+      <div class="opts" id="drive">
+        <button type="button" data-v="up to 15 minutes">15 min</button>
+        <button type="button" data-v="up to 30 minutes" aria-pressed="true">30 min</button>
+        <button type="button" data-v="up to an hour">Up to an hour</button>
+      </div>
+    </div>
+
+    <div id="step5" class="hidden">
+      <h2 class="q">Anything I should plan around?</h2>
+      <p class="muted">Optional, but it helps.</p>
+      <div class="opts" id="needs" data-multi="1">
+        <button type="button" data-v="Stroller friendly">Stroller friendly</button>
+        <button type="button" data-v="Nap or rest time">Nap / rest time</button>
+        <button type="button" data-v="Food allergies">Food allergies</button>
+        <button type="button" data-v="Sensory friendly">Sensory friendly</button>
+        <button type="button" data-v="Wheelchair accessible">Wheelchair accessible</button>
+        <button type="button" data-v="Bringing the dog">Bringing the dog</button>
+        <button type="button" data-v="Grandparents coming">Grandparents coming</button>
+      </div>
+      <label class="field" for="notes">Anything else? <span class="tiny">(birthday, picky eaters, must-sees...)</span></label>
+      <textarea class="input" id="notes" placeholder="e.g. It's our daughter's 7th birthday and she loves dinosaurs. Home by 5 for dinner."></textarea>
+    </div>
+
+    <p class="err hidden" id="quizErr"></p>
+    <div class="nav">
+      <button class="btn btn-ghost" id="backBtn">Back</button>
+      <button class="btn btn-primary" id="nextBtn">Continue</button>
+    </div>
+  </section>
+
+  <!-- LOADING -->
+  <section id="loading" class="card loading hidden">
+    <div class="spinner"></div>
+    <h2>Planning your outing</h2>
+    <p class="muted">This usually takes 15 to 30 seconds.</p>
+    <ul class="lsteps" id="lsteps">
+      <li>Checking the forecast</li>
+      <li>Finding fun spots for your ages</li>
+      <li>Fitting it to your budget</li>
+      <li>Timing the day</li>
+      <li>Packing your checklist</li>
+    </ul>
+  </section>
+
+  <!-- REPORT -->
+  <section id="report" class="hidden">
+    <div class="card rep-head">
+      <p class="eyebrow">Your Family Outing Plan</p>
+      <h1 id="repTitle">Our Family Outing</h1>
+      <p class="muted" id="repSub"></p>
+      <div class="facts" id="facts"></div>
+    </div>
+
+    <div class="card hidden" id="wxCard">
+      <p class="eyebrow">Forecast</p>
+      <div class="wx" id="wx"></div>
+    </div>
+
+    <div class="card">
+      <p class="eyebrow">Why this plan works</p>
+      <p id="summary" style="margin:0"></p>
+    </div>
+
+    <div class="card">
+      <p class="eyebrow">The game plan</p>
+      <h2>Your day, stop by stop</h2>
+      <ol class="tl" id="timeline"></ol>
+    </div>
+
+    <div class="card" id="backupCard">
+      <p class="eyebrow">Plan B</p>
+      <h2>If the weather turns</h2>
+      <div class="bk" id="backup"></div>
+    </div>
+
+    <div class="card">
+      <p class="eyebrow">Before you go</p>
+      <h2>Packing checklist</h2>
+      <ul class="pack" id="packing"></ul>
+      <h3 style="margin-top:18px">Parent tips</h3>
+      <ul class="list" id="tips"></ul>
+    </div>
+
+    <div class="card home-tie">
+      <p class="eyebrow">Fun close to home</p>
+      <h2>Want days like this right around the corner?</h2>
+      <p class="muted">The right neighborhood puts parks, trails, libraries and ice cream within a few minutes of your front door. I help Central Ohio families find homes near the things they love to do.</p>
+      <div class="links">
+        <a class="hot" id="matchLink" href="https://willgagnon.com/match" target="_blank" rel="noopener">🏡 Find my best-fit neighborhood</a>
+        <a id="searchLink2" href="#" target="_blank" rel="noopener">Browse homes for sale</a>
+      </div>
+    </div>
+
+    <div class="card contact">
+      <p class="eyebrow">Questions about moving?</p>
+      <h2>Let's talk, no pressure</h2>
+      <p class="muted">Thinking about more space, a bigger yard or a shorter drive to the fun stuff? Call, text or email me anytime.</p>
+      <div class="contact-actions">
+        <a class="btn btn-primary" id="callBtn" href="#">Call</a>
+        <a class="btn btn-light" id="textBtn" href="#">Text</a>
+        <a class="btn btn-light" id="emailBtn" href="#">Email</a>
+      </div>
+      <a class="more" id="searchLink" href="#" target="_blank" rel="noopener">Browse homes for sale in Central Ohio →</a>
+    </div>
+
+    <div class="actions no-print">
+      <button class="btn btn-ghost" id="saveBtn">Save PDF</button>
+      <button class="btn btn-ghost" id="shareBtn">Share</button>
+      <button class="btn btn-ghost" id="againBtn">New plan</button>
+    </div>
+    <p class="tiny" id="repNote" style="margin-top:14px"></p>
+    <div class="card disclaimer" style="margin-top:14px">
+      <b>About this plan:</b> Generated with the help of AI for planning and fun. It may contain mistakes or out-of-date details. Costs are rough estimates for the whole family, and hours, prices, age limits, accessibility and events change, so confirm with each place before you go. A parent or guardian should decide what's suitable and safe, including supervision, allergies and current conditions. Forecast data from Open-Meteo.
+    </div>
+  </section>
+
+  <footer>
+    <p id="brokerLine"></p>
+  </footer>
+</main>
+
+<script>
+/* ============================================================
+   EDIT THIS BLOCK to brand the app. Everything else reads from it.
+   ============================================================ */
+const CONFIG = {
+  agentName:  "Will Gagnon",
+  agentTitle: "REALTOR® · Red 1 Realty · Working Smarter For You",
+  phone:      "614-571-4697",
+  email:      "willgagnonrealtor@gmail.com",
+  brokerage:  "Red 1 Realty",
+  brokerLine: "Will Gagnon, REALTOR® · Red 1 Realty · Columbus, Ohio · Working Smarter For You · Equal Housing Opportunity",
+  searchUrl:  "https://williamgagnon.red1realty.com",
+  matchUrl:   "https://willgagnon.com/match",
+  // Planning service (Cloudflare Worker + Workers AI). The website uses its own domain; the app calls this URL.
+  apiUrl:     "https://willgagnon.com/api/outing",
+  logoUrl:    "data:image/png;base64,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"
+};
+
+const $ = id => document.getElementById(id);
+const IS_FILE = location.protocol === "file:";
+const API = IS_FILE ? CONFIG.apiUrl : "/api/outing";
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+const INTEREST_LABEL = {
+  outdoors: "Parks & nature", animals: "Animals", science: "Museums & science", arts: "Arts & crafts", active: "Active play",
+  water: "Water fun", treats: "Food & treats", shows: "Shows & games", seasonal: "Farms & seasonal", books: "Books & libraries"
+};
+
+/* ---------- Central Ohio starter spots ----------
+   Well-known, long-standing places. Used as suggestions for the AI and for the offline plan.
+   t = interests, a = age groups (T toddler, K kid, W tween, E teen), c = rough whole-family cost [low, high],
+   i = indoor, k = kind, m = months open (1-12) when seasonal. Costs are Claude's rough estimates; check before you go. */
+const SPOTS = [
+  { n: "Columbus Zoo and Aquarium", ar: "Powell", t: ["animals", "outdoors"], a: "TKWE", c: [90, 180], i: false, k: "activity", d: "Big animal habitats, an aquarium and rides; plan at least half a day." },
+  { n: "COSI", ar: "Downtown Columbus", t: ["science", "active"], a: "TKWE", c: [70, 140], i: true, k: "activity", d: "Hands-on science exhibits for every age, with a dedicated little kids' area." },
+  { n: "Franklin Park Conservatory and Botanical Gardens", ar: "Near East Side", t: ["outdoors", "arts", "science"], a: "TKWE", c: [40, 90], i: true, k: "activity", d: "Indoor biomes, glass art and a children's garden that's great in any weather." },
+  { n: "Columbus Museum of Art", ar: "Downtown Columbus", t: ["arts"], a: "KWE", c: [0, 40], i: true, k: "activity", d: "Galleries plus a hands-on creativity area built for families." },
+  { n: "Ohio History Center and Ohio Village", ar: "North Columbus", t: ["science", "arts"], a: "KWE", c: [30, 70], i: true, k: "activity", d: "Ohio history exhibits and a re-created 1800s village to explore." },
+  { n: "Columbus Metropolitan Library, Main Library", ar: "Downtown Columbus", t: ["books", "arts"], a: "TKWE", c: [0, 0], i: true, k: "activity", d: "A bright children's area, story times and the park-like Topiary Park nearby." },
+  { n: "Topiary Park", ar: "Downtown Columbus", t: ["outdoors", "arts"], a: "TKWE", c: [0, 0], i: false, k: "activity", d: "A park with a famous painting re-created in shaped hedges; a quick, quirky stop." },
+  { n: "Scioto Mile and Bicentennial Park fountains", ar: "Downtown Columbus", t: ["water", "outdoors"], a: "TKWE", c: [0, 0], i: false, k: "activity", d: "Riverfront paths and big splash fountains in warm weather.", m: [5, 6, 7, 8, 9] },
+  { n: "Columbus Commons", ar: "Downtown Columbus", t: ["outdoors", "shows", "active"], a: "TKW", c: [0, 10], i: false, k: "activity", d: "Open lawn, a carousel and free events in the warmer months." },
+  { n: "Scioto Audubon Metro Park", ar: "Brewery District", t: ["outdoors", "active", "animals"], a: "TKWE", c: [0, 0], i: false, k: "activity", d: "Wetland boardwalks, bird watching, a big playground and an outdoor climbing wall." },
+  { n: "Highbanks Metro Park", ar: "Lewis Center", t: ["outdoors", "animals"], a: "TKWE", c: [0, 0], i: false, k: "activity", d: "Trails, a nature center, a natural play area and a bald eagle overlook." },
+  { n: "Blendon Woods Metro Park", ar: "Westerville", t: ["outdoors", "animals"], a: "TKWE", c: [0, 0], i: false, k: "activity", d: "Easy trails, a nature center and wildlife viewing shelters." },
+  { n: "Inniswood Metro Gardens", ar: "Westerville", t: ["outdoors", "books"], a: "TKW", c: [0, 0], i: false, k: "activity", d: "Gardens and a storybook-themed children's garden made for exploring." },
+  { n: "Battelle Darby Creek Metro Park", ar: "Galloway", t: ["outdoors", "animals"], a: "TKWE", c: [0, 0], i: false, k: "activity", d: "See the bison herd, visit the nature center and splash in the creek." },
+  { n: "Glacier Ridge Metro Park", ar: "Plain City", t: ["outdoors", "active"], a: "TKWE", c: [0, 0], i: false, k: "activity", d: "Wide paths for bikes and strollers, wetlands and a big playground." },
+  { n: "Slate Run Living Historical Farm", ar: "Canal Winchester", t: ["animals", "seasonal", "outdoors"], a: "TKW", c: [0, 0], i: false, k: "activity", d: "A working 1880s farm with animals and chores to watch and try." },
+  { n: "Lynd Fruit Farm", ar: "Pataskala", t: ["seasonal", "outdoors", "treats"], a: "TKWE", c: [20, 60], i: false, k: "activity", d: "Seasonal U-pick fruit, a farm market and fall fun.", m: [6, 7, 8, 9, 10] },
+  { n: "Zoombezi Bay", ar: "Powell", t: ["water", "active"], a: "TKWE", c: [120, 250], i: false, k: "activity", d: "Water park with slides, a lazy river and a toddler splash zone.", m: [6, 7, 8] },
+  { n: "Alum Creek State Park beach", ar: "Delaware County", t: ["water", "outdoors"], a: "TKWE", c: [0, 0], i: false, k: "activity", d: "A large inland beach with sand, swimming and picnic spots.", m: [6, 7, 8] },
+  { n: "Stratford Ecological Center", ar: "Delaware", t: ["animals", "outdoors", "seasonal"], a: "TKW", c: [0, 0], i: false, k: "activity", d: "Farm animals, gardens and woodland trails on an organic farm." },
+  { n: "Dublin's Riverside Crossing Park and Bridge Park", ar: "Dublin", t: ["outdoors", "treats", "active"], a: "TKWE", c: [0, 30], i: false, k: "activity", d: "A riverfront park and pedestrian bridge with places to eat right nearby." },
+  { n: "Hayden Run Falls", ar: "Dublin", t: ["outdoors"], a: "TKWE", c: [0, 0], i: false, k: "activity", d: "A short boardwalk to a pretty waterfall; quick and stroller friendly." },
+  { n: "Schiller Park", ar: "German Village", t: ["outdoors", "shows"], a: "TKWE", c: [0, 0], i: false, k: "activity", d: "Shady lawns, a playground and summer outdoor theater." },
+  { n: "Whetstone Park and Park of Roses", ar: "Clintonville", t: ["outdoors"], a: "TKWE", c: [0, 0], i: false, k: "activity", d: "Rose gardens, river trails and room to run." },
+  { n: "The Book Loft", ar: "German Village", t: ["books"], a: "KWE", c: [0, 40], i: true, k: "activity", d: "A maze of rooms packed with books; let each kid pick one." },
+  { n: "Columbus Clippers game at Huntington Park", ar: "Arena District", t: ["shows", "active"], a: "KWE", c: [40, 110], i: false, k: "activity", d: "Minor league baseball with a family-friendly crowd.", m: [4, 5, 6, 7, 8, 9] },
+  { n: "Easton Town Center", ar: "Northeast Columbus", t: ["treats", "shows", "active"], a: "KWE", c: [0, 60], i: false, k: "activity", d: "Shops, fountains, a movie theater and plenty of places to eat." },
+  { n: "North Market", ar: "Downtown Columbus", t: ["treats"], a: "TKWE", c: [35, 70], i: true, k: "food", d: "A historic food hall where everyone can pick something different." },
+  { n: "Jeni's Splendid Ice Creams", ar: "several Columbus locations", t: ["treats"], a: "TKWE", c: [15, 35], i: true, k: "food", d: "Columbus-born ice cream with free tastes before you choose." },
+  { n: "Graeter's Ice Cream", ar: "several Central Ohio locations", t: ["treats"], a: "TKWE", c: [15, 35], i: true, k: "food", d: "Classic Ohio ice cream parlor, a reliable crowd-pleaser." },
+  { n: "Schmidt's Sausage Haus", ar: "German Village", t: ["treats"], a: "TKWE", c: [50, 90], i: true, k: "food", d: "A long-running German Village spot famous for huge cream puffs." },
+];
+
+/* ---------- State ---------- */
+let step = 1, kids = 2, lastData = null, stepTimer = null;
+
+/* ---------- Branding ---------- */
+function applyBranding() {
+  $("agentName").textContent = CONFIG.agentName;
+  $("agentTitle").textContent = CONFIG.agentTitle;
+  $("brokerLine").textContent = CONFIG.brokerLine;
+  if (CONFIG.logoUrl && CONFIG.logoUrl.indexOf("__") !== 0) {
+    $("logo").classList.add("has-img");
+    $("logo").innerHTML = '<img src="' + CONFIG.logoUrl + '" alt="' + esc(CONFIG.brokerage) + ' logo">';
+  }
+  const digits = CONFIG.phone.replace(/[^\d+]/g, "");
+  $("hdrCall").href = $("callBtn").href = "tel:" + digits;
+  $("hdrCall").textContent = "Call " + CONFIG.agentName.split(" ")[0];
+  $("searchLink").href = $("searchLink2").href = CONFIG.searchUrl;
+  $("matchLink").href = CONFIG.matchUrl;
+}
+
+function show(id) {
+  ["landing", "quiz", "loading", "report"].forEach(s => $(s).classList.toggle("hidden", s !== id));
+  window.scrollTo(0, 0);
+}
+
+/* ---------- Option groups ---------- */
+function wireOpts(id) {
+  const g = $(id), multi = g.dataset.multi === "1";
+  g.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (multi) b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true");
+    else [...g.querySelectorAll("button")].forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    g.dispatchEvent(new Event("change"));
+  });
+}
+const vals = id => [...$(id).querySelectorAll('button[aria-pressed="true"]')].map(b => b.dataset.v);
+const val = id => vals(id)[0] || "";
+
+/* ---------- Dates ---------- */
+const pad = n => String(n).padStart(2, "0");
+const iso = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+function chosenDate() {
+  const v = val("day"), d = new Date();
+  d.setHours(12, 0, 0, 0);
+  if (v === "tomorrow") d.setDate(d.getDate() + 1);
+  else if (v === "sat") d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7));
+  else if (v === "sun") d.setDate(d.getDate() + ((7 - d.getDay()) % 7));
+  else if (v === "pick") {
+    const p = $("pickDate").value;
+    if (!p) return null;
+    const [y, m, dd] = p.split("-").map(Number);
+    return new Date(y, m - 1, dd, 12);
+  }
+  return d;
+}
+const niceDate = d => d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+
+/* ---------- Quiz ---------- */
+function goStep(n) {
+  step = n;
+  [1, 2, 3, 4, 5].forEach(i => {
+    $("step" + i).classList.toggle("hidden", i !== n);
+    $("st" + i).classList.toggle("on", i <= n);
+  });
+  $("nextBtn").textContent = n === 5 ? "Build my outing plan" : "Continue";
+  $("quizErr").classList.add("hidden");
+  window.scrollTo(0, 0);
+}
+function quizError(msg) { $("quizErr").textContent = msg; $("quizErr").classList.remove("hidden"); }
+
+const START = { Morning: "9:30 AM", Afternoon: "1:00 PM", Full: "10:00 AM", Evening: "5:00 PM" };
+function collect() {
+  const d = chosenDate();
+  const length = val("length");
+  const interests = vals("interests");
+  return {
+    location: $("loc").value.trim(),
+    date: d ? iso(d) : "", dateLabel: d ? niceDate(d) : "",
+    ages: vals("ages"), kids,
+    interests: interests.map(k => INTEREST_LABEL[k] || k), interestKeys: interests,
+    setting: val("setting"), energy: val("energy"), length,
+    startTime: START[length.split(" ")[0]] || "10:00 AM",
+    drive: val("drive"), budget: val("budget"),
+    needs: vals("needs"), notes: $("notes").value.trim(),
+  };
+}
+
+function isCentralOhio(loc) {
+  const t = loc.toLowerCase();
+  if (/\b43\d{3}\b/.test(t)) return true;
+  return /columbus|dublin|hilliard|worthington|westerville|upper arlington|grandview|bexley|gahanna|new albany|powell|lewis center|delaware|grove city|pickerington|reynoldsburg|canal winchester|clintonville|german village|short north|sunbury|galena|plain city|marysville|groveport|whitehall|obetz|pataskala|blacklick|galloway|central ohio/.test(t);
+}
+
+/* ---------- Offline plan (used if the AI service can't be reached) ---------- */
+const BUDGET_MAX = { "Free": 0, "Under $50": 50, "$50-$150": 150, "$150+": 9999 };
+function ageCodes(ages) {
+  const m = { Toddlers: "T", Kids: "K", Tweens: "W", Teens: "E" };
+  const c = ages.map(a => m[a.split(" ")[0]]).filter(Boolean);
+  return c.length ? c : ["K"];
+}
+function addMinutes(t, mins) {
+  const m = /(\d+):(\d+)\s*(AM|PM)/i.exec(t); if (!m) return t;
+  let h = (+m[1] % 12) + (/pm/i.test(m[3]) ? 12 : 0), mm = +m[2] + mins;
+  h += Math.floor(mm / 60); mm = ((mm % 60) + 60) % 60;
+  const ap = h >= 12 && h < 24 ? "PM" : "AM", h12 = ((h + 11) % 12) + 1;
+  return h12 + ":" + pad(mm) + " " + ap;
+}
+function localPlan(input) {
+  const central = isCentralOhio(input.location);
+  const codes = ageCodes(input.ages);
+  const max = BUDGET_MAX[input.budget] ?? 50;
+  const month = input.date ? +input.date.slice(5, 7) : new Date().getMonth() + 1;
+  const full = /^Full/.test(input.length);
+  const toddlers = codes.includes("T");
+  const nAct = (toddlers && full ? -1 : 0) + (full ? (input.energy === "Take it easy" ? 2 : 3) : (input.energy === "Go all out" ? 2 : 1));
+  const keys = input.interestKeys.length ? input.interestKeys : ["outdoors", "treats"];
+  const where = input.location || "your area";
+  let acts = [], food = null, treat = null;
+
+  if (central) {
+    const ok = s => codes.some(c => s.a.includes(c)) && (!s.m || s.m.includes(month));
+    const score = s => {
+      let v = s.t.filter(t => keys.includes(t)).length * 3;
+      if (input.setting === "Indoors") v += s.i ? 2 : -3;
+      if (input.setting === "Outdoors") v += s.i ? -2 : 2;
+      if (s.c[0] > max) v -= 6;
+      if (input.needs.includes("Bringing the dog") && s.i) v -= 3;
+      return v + Math.random();
+    };
+    const pool = SPOTS.filter(s => s.k === "activity" && ok(s)).sort((a, b) => score(b) - score(a));
+    let spent = 0;
+    for (const s of pool) {
+      if (acts.length >= nAct) break;
+      if (spent + s.c[0] > max && s.c[0] > 0) continue;
+      acts.push(s); spent += s.c[0];
+    }
+    const meals = SPOTS.filter(s => s.k === "food" && !/ice cream/i.test(s.n) && s.c[0] <= max / 2);
+    food = meals.length ? meals[Math.floor(Math.random() * meals.length)]
+      : { n: "Picnic lunch", ar: acts[0] ? acts[0].ar : where, c: [0, 15], i: false, d: "Pack sandwiches and eat at the park to keep the day nearly free.", generic: true };
+    if (keys.includes("treats") && max > 0) treat = SPOTS.filter(s => /ice cream/i.test(s.n))[Math.floor(Math.random() * 2)];
+  } else {
+    const GEN = {
+      outdoors: ["A big local park with a playground", "Easy walk on a local nature trail"], animals: ["A nature center or petting farm"],
+      science: ["A children's or science museum"], arts: ["A family art studio or museum"], active: ["An adventure playground or bike path"],
+      water: ["A splash pad or public pool"], treats: ["A local bakery or ice cream shop"], shows: ["A family show, ballgame or arcade"],
+      seasonal: ["A farm market or U-pick farm"], books: ["Your public library's children's area"]
+    };
+    const list = keys.flatMap(k => GEN[k] || []).concat(GEN.outdoors);
+    acts = [...new Set(list)].slice(0, nAct).map(n => ({ n, ar: where, c: [0, max ? Math.min(max, 40) : 0], i: /museum|library|studio|arcade/i.test(n), d: "Search near you and check today's hours.", generic: true }));
+    food = { n: "A casual family-friendly lunch spot", ar: where, c: [max ? 30 : 0, max ? 60 : 15], i: true, d: "Or pack a picnic to keep costs down.", generic: true };
+  }
+
+  const schedule = [];
+  let t = input.startTime;
+  const push = (s, kind, mins, why, tip) => {
+    schedule.push({ time: t, duration: mins >= 60 ? (mins / 60) + (mins === 60 ? " hr" : " hrs") : mins + " min", name: s.n, place: s.generic ? "" : s.n, area: s.ar,
+      kind, why, cost_low: s.c[0], cost_high: s.c[1], indoor: !!s.i, tip });
+    t = addMinutes(t, mins + 20);
+  };
+  acts.forEach((s, idx) => {
+    push(s, "activity", full ? 90 : 90, s.d, idx === 0 ? "Arrive early for easier parking and smaller crowds." : "Check hours before you head over.");
+    if (idx === 0 && (full || acts.length === 1)) push(food, "food", 60, food.d, input.needs.includes("Food allergies") ? "Call ahead about allergy options." : "Eat a little early to beat the lunch rush.");
+    if (idx === 0 && toddlers && full) push({ n: "Rest break", ar: "car or a shady bench", c: [0, 0], i: false, generic: true }, "rest", 45, "Little ones recharge so the afternoon goes smoothly.", "A car nap on the drive counts.");
+  });
+  if (!schedule.some(s => s.kind === "food")) push(food, "food", 45, food.d, "A snack stop keeps everyone happy.");
+  if (treat) push(treat, "food", 30, treat.d, "A sweet finish to the day.");
+
+  return {
+    title: central ? "Our Central Ohio Adventure" : "Our Family Fun Day",
+    summary: "Here's a " + (input.length || "day").split(" ")[0].toLowerCase() + " plan built around " + (input.interests.slice(0, 3).join(", ").toLowerCase() || "easy family fun") +
+      ", sized for your crew and your " + (input.budget || "") + " budget. Swap any stop to suit your family.",
+    schedule,
+    backup: central
+      ? SPOTS.filter(s => s.i && s.k === "activity" && codes.some(c => s.a.includes(c)) && !acts.includes(s)).slice(0, 2).map(s => ({ name: s.n, place: s.n, why: s.d }))
+      : [{ name: "Your public library's children's area", place: "", why: "Free, cozy and usually has story times." }, { name: "An indoor play space or children's museum", place: "", why: "Lets kids burn energy out of the rain." }],
+    packing: ["Water bottles", "Snacks", "Sunscreen or rain jackets", "Wipes and hand sanitizer", "Change of clothes", "Phone charger", "Small first-aid kit"]
+      .concat(toddlers ? ["Diapers and a stroller"] : []).concat(keys.includes("water") ? ["Swimsuits and towels"] : []),
+    tips: ["Leave a little open time; the best moments are often unplanned.", "Let each kid pick one thing they're most excited about.", "Snap a photo at every stop for a fun recap tonight."],
+  };
+}
+
+/* ---------- Submit ---------- */
+function startLoadingAnim() {
+  const lis = [...$("lsteps").children];
+  lis.forEach(li => li.className = "");
+  let i = 0;
+  lis[0].className = "on";
+  clearInterval(stepTimer);
+  stepTimer = setInterval(() => {
+    if (i < lis.length - 1) { lis[i].className = "done"; i++; lis[i].className = "on"; }
+  }, 4500);
+}
+
+async function submit() {
+  const input = collect();
+  show("loading");
+  startLoadingAnim();
+  const body = { ...input };
+  delete body.interestKeys;
+  if (isCentralOhio(input.location)) {
+    const month = input.date ? +input.date.slice(5, 7) : new Date().getMonth() + 1;
+    body.candidates = SPOTS.filter(s => !s.m || s.m.includes(month)).map(s =>
+      s.n + " | " + s.ar + " | " + (s.k === "food" ? "food" : s.t.join("/")) + " | " + (s.c[1] ? "$" + s.c[0] + "-" + s.c[1] : "free") + (s.i ? " | indoor" : " | outdoor"));
+  }
+  let plan = null, weather = null, source = "ai";
+  try {
+    const ctl = new AbortController();
+    const to = setTimeout(() => ctl.abort(), 75000);
+    const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal: ctl.signal });
+    clearTimeout(to);
+    const j = await r.json().catch(() => ({}));
+    weather = j.weather || null;
+    if (r.ok && j.plan && j.plan.schedule && j.plan.schedule.length) plan = j.plan;
+  } catch (e) {}
+  if (!plan) { plan = localPlan(input); source = "local"; }
+  clearInterval(stepTimer);
+  lastData = { input, plan, weather, source };
+  renderPlan(lastData);
+  show("report");
+}
+
+/* ---------- Report ---------- */
+const WX_ICON = t => /thunder/i.test(t) ? "⛈️" : /snow/i.test(t) ? "❄️" : /rain|shower|drizzle/i.test(t) ? "🌧️" : /fog/i.test(t) ? "🌫️" : /cloudy/i.test(t) ? (/partly/i.test(t) ? "⛅" : "☁️") : "☀️";
+const mapUrl = (q) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+const costText = (lo, hi) => !hi && !lo ? "Free" : lo === hi ? "~$" + hi : "$" + lo + "–$" + hi;
+
+function renderPlan({ input, plan, weather, source }) {
+  const lo = plan.schedule.reduce((a, s) => a + (s.cost_low || 0), 0);
+  const hi = plan.schedule.reduce((a, s) => a + (s.cost_high || 0), 0);
+  $("repTitle").textContent = plan.title || "Our Family Outing";
+  const who = input.kids + (input.kids === 1 ? " kid" : " kids") + (input.ages.length ? " · " + input.ages.join(", ") : "");
+  $("repSub").textContent = [input.dateLabel, input.location, who].filter(Boolean).join(" · ");
+  $("facts").innerHTML =
+    "<div><small>Starts</small><b>" + esc(plan.schedule[0].time || input.startTime) + "</b></div>" +
+    "<div><small>Stops</small><b>" + plan.schedule.length + "</b></div>" +
+    "<div><small>Est. cost</small><b>" + esc(costText(lo, hi)) + "</b></div>";
+
+  if (weather) {
+    $("wxCard").classList.remove("hidden");
+    $("wx").innerHTML = '<div class="big">' + WX_ICON(weather.text) + "</div><div><b>" + esc(weather.text) + ", " + weather.high + "° / " + weather.low + "°</b>" +
+      '<span class="muted">' + (weather.rain != null ? weather.rain + "% chance of rain · " : "") + esc(weather.place) + "</span></div>";
+  } else $("wxCard").classList.add("hidden");
+
+  $("summary").textContent = plan.summary || "";
+  const ICON = { activity: "★", food: "🍴", rest: "☾" };
+  $("timeline").innerHTML = plan.schedule.map(s => {
+    const q = (s.place || s.name) + " " + (s.area && !/several/i.test(s.area) ? s.area : input.location);
+    const free = !s.cost_low && !s.cost_high;
+    return "<li>" +
+      '<div class="dot ' + s.kind + '">' + ICON[s.kind] + "</div>" +
+      '<div class="when">' + esc(s.time) + (s.duration ? " · " + esc(s.duration) : "") + "</div>" +
+      "<h3>" + esc(s.name) + "</h3>" +
+      (s.area ? '<div class="where">' + esc(s.area) + "</div>" : "") +
+      (s.why ? "<p>" + esc(s.why) + "</p>" : "") +
+      (s.tip ? '<div class="tip">💡 ' + esc(s.tip) + "</div>" : "") +
+      '<div class="meta"><span class="chip' + (free ? " free" : "") + '">' + esc(costText(s.cost_low, s.cost_high)) + "</span>" +
+      (s.kind !== "rest" ? '<span class="chip">' + (s.indoor ? "Indoors" : "Outdoors") + "</span>" : "") +
+      (s.kind !== "rest" ? '<a href="' + mapUrl(q) + '" target="_blank" rel="noopener">Map & hours →</a>' : "") + "</div>" +
+      "</li>";
+  }).join("");
+
+  const bk = plan.backup || [];
+  $("backupCard").classList.toggle("hidden", !bk.length);
+  $("backup").innerHTML = bk.map(b => "<div><b>" + esc(b.name) + "</b><span>" + esc(b.why) + "</span><br>" +
+    '<a href="' + mapUrl((b.place || b.name) + " " + input.location) + '" target="_blank" rel="noopener">Map & hours →</a></div>').join("");
+
+  $("packing").innerHTML = (plan.packing || []).map(p => '<li><label><input type="checkbox"><span>' + esc(p) + "</span></label></li>").join("");
+  $("tips").innerHTML = (plan.tips || []).map(t => "<li>" + esc(t) + "</li>").join("");
+
+  const digits = CONFIG.phone.replace(/[^\d+]/g, "");
+  const msg = "Hi " + CONFIG.agentName.split(" ")[0] + ", I used your Family Outing Planner for " + (input.location || "our area") +
+    ". We're a family of " + input.kids + " kid" + (input.kids === 1 ? "" : "s") + " and I'd love to chat about neighborhoods near this kind of fun.";
+  $("textBtn").href = "sms:" + digits + "?body=" + encodeURIComponent(msg);
+  $("emailBtn").href = "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent("Family Outing Planner") + "&body=" + encodeURIComponent(msg);
+  $("repNote").textContent = source === "local"
+    ? "This plan was built from my built-in ideas because the planning service wasn't reachable. Connect to the internet and make a new plan for a more detailed version."
+    : "";
+}
+
+function shareText() {
+  if (!lastData) return "";
+  const { input, plan } = lastData;
+  return (plan.title || "Our Family Outing") + (input.dateLabel ? " · " + input.dateLabel : "") + "\n" +
+    plan.schedule.map(s => s.time + "  " + s.name).join("\n") +
+    "\nPlanned with " + CONFIG.agentName + "'s free Family Outing Planner: https://willgagnon.com/outing";
+}
+
+/* ---------- Wire up ---------- */
+applyBranding();
+["ages", "day", "length", "interests", "setting", "energy", "budget", "drive", "needs"].forEach(wireOpts);
+$("pickDate").min = iso(new Date());
+$("day").addEventListener("change", () => {
+  $("pickDate").classList.toggle("hidden", val("day") !== "pick");
+  if (val("day") === "pick") $("pickDate").focus();
+});
+$("kidsMinus").onclick = () => { kids = Math.max(1, kids - 1); $("kidsOut").textContent = kids; };
+$("kidsPlus").onclick = () => { kids = Math.min(10, kids + 1); $("kidsOut").textContent = kids; };
+$("startBtn").onclick = () => { show("quiz"); goStep(1); };
+$("backBtn").onclick = () => { if (step === 1) show("landing"); else goStep(step - 1); };
+$("nextBtn").onclick = () => {
+  if (step === 1) {
+    if (!vals("ages").length) return quizError("Pick at least one age group.");
+    if ($("loc").value.trim().length < 2) return quizError("Please enter your city or ZIP.");
+    goStep(2);
+  } else if (step === 2) {
+    if (!chosenDate()) return quizError("Please pick a date.");
+    goStep(3);
+  } else if (step === 3) {
+    if (!vals("interests").length) return quizError("Pick at least one thing that sounds fun.");
+    goStep(4);
+  } else if (step === 4) goStep(5);
+  else submit();
+};
+$("againBtn").onclick = () => { show("quiz"); goStep(1); };
+$("saveBtn").onclick = () => {
+  if (window.AndroidApp && AndroidApp.print) AndroidApp.print("Family Outing Plan");
+  else window.print();
+};
+$("shareBtn").onclick = async () => {
+  const t = shareText();
+  if (window.AndroidApp && AndroidApp.share) return AndroidApp.share(t);
+  if (navigator.share) { try { await navigator.share({ title: "Our Family Outing Plan", text: t }); } catch (e) {} return; }
+  try { await navigator.clipboard.writeText(t); $("shareBtn").textContent = "Copied!"; setTimeout(() => $("shareBtn").textContent = "Share", 1800); } catch (e) {}
+};
+</script>
+</body>
+</html>

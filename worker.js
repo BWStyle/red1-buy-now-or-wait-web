@@ -5,6 +5,7 @@
 //   /api/streetview fetches a Street View photo for an address (needs secret GOOGLE_MAPS_KEY).
 //   /api/match      Neighborhood Matchmaker: turns quiz answers into 3 neighborhood matches as JSON.
 //   /api/maximizer  Home Value Maximizer: {mode:"room"} reviews one room photo; {mode:"plan"} writes the plan's summary text.
+//   /api/outing     Family Outing Planner: turns quiz answers into a timed outing plan (+ forecast from Open-Meteo when the date is close).
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -65,6 +66,15 @@ export default {
       if (request.method !== "POST") return json({ error: "Use POST" }, 405);
       try {
         return await handleMaximizer(request, env);
+      } catch (e) {
+        return json({ error: "server_error", detail: String(e && e.message || e).slice(0, 300) }, 500);
+      }
+    }
+    if (url.pathname === "/api/outing" || url.pathname === "/api/outing/") {
+      if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
+      if (request.method !== "POST") return json({ error: "Use POST" }, 405);
+      try {
+        return await handleOuting(request, env);
       } catch (e) {
         return json({ error: "server_error", detail: String(e && e.message || e).slice(0, 300) }, 500);
       }
@@ -526,4 +536,154 @@ Return ONLY this JSON:
   "market_rewards": ["3 general notes on what today's buyers reward when touring and scrolling listings, no statistics"],
   "market_note": "2 sentences summarizing the biggest bang-for-the-buck moves for this home"
 }`;
+}
+
+// ---------- Family Outing Planner ----------
+// POST /api/outing { location, date, dateLabel, ages[], kids, interests[], setting, energy, length, startTime, drive, budget, needs[], notes, candidates[] }
+// -> { plan: { title, summary, schedule[], backup[], packing[], tips[] }, weather }
+// The page computes cost totals from schedule[] and has its own offline plan if this fails.
+async function handleOuting(request, env) {
+  const len = Number(request.headers.get("content-length") || 0);
+  if (len > 64 * 1024) return json({ error: "too_large" }, 413);
+  let b;
+  try { b = await request.json(); } catch { return json({ error: "bad_json" }, 400); }
+  const i = {
+    location: str(b.location, 100) || "Columbus, OH",
+    date: /^\d{4}-\d{2}-\d{2}$/.test(String(b.date || "")) ? String(b.date) : "",
+    dateLabel: str(b.dateLabel, 60),
+    ages: cleanList(b.ages, 5, 40),
+    kids: int(b.kids, 1, 12, 2),
+    interests: cleanList(b.interests, 12, 40),
+    setting: str(b.setting, 30), energy: str(b.energy, 30),
+    length: str(b.length, 40), startTime: str(b.startTime, 20), drive: str(b.drive, 30),
+    budget: str(b.budget, 30), needs: cleanList(b.needs, 8, 40), notes: str(b.notes, 500),
+  };
+  const candidates = (Array.isArray(b.candidates) ? b.candidates : []).slice(0, 30).map(c => str(typeof c === "string" ? c : JSON.stringify(c), 200));
+
+  const weather = await outingWeather(i.location, i.date).catch(() => null);
+  if (!env.AI) return json({ error: "ai_unavailable", weather }, 503);
+
+  const messages = [
+    { role: "system", content: "You are a cheerful, practical local family-outing planner working for a real estate agent. You plan realistic days that fit the kids' ages, the family's budget and the weather. You reply with JSON only, no markdown." },
+    { role: "user", content: outingPrompt(i, candidates, weather) },
+  ];
+  let lastErr = "";
+  for (const model of TEXT_MODELS) {
+    try {
+      const out = await env.AI.run(model, { messages, max_tokens: 2600, temperature: 0.6 });
+      const r = out && (out.response ?? out.result?.response ?? out.choices?.[0]?.message?.content);
+      const d = extractJson(typeof r === "string" ? r : r ? JSON.stringify(r) : "");
+      const plan = d && cleanOuting(d);
+      if (plan && plan.schedule.length >= 2) return json({ plan, weather, model });
+      lastErr = model + ": unreadable";
+    } catch (e) {
+      lastErr = model + ": " + String(e && e.message || e).slice(0, 200);
+    }
+  }
+  return json({ error: "ai_failed", detail: lastErr, weather }, 502);
+}
+
+// Free Open-Meteo geocoding + daily forecast (no key). Only for dates 0-15 days out.
+async function outingWeather(location, date) {
+  if (!date) return null;
+  const days = Math.round((Date.parse(date + "T12:00:00Z") - Date.now()) / 86400000);
+  if (days < -1 || days > 15) return null;
+  const q = location.split(",")[0].trim();
+  const g = await fetchJson("https://geocoding-api.open-meteo.com/v1/search?count=5&language=en&format=json&name=" + encodeURIComponent(q));
+  const res = (g && g.results) || [];
+  if (!res.length) return null;
+  const st = (location.split(",")[1] || "").trim().toLowerCase();
+  const US = { oh: "ohio", in: "indiana", ky: "kentucky", mi: "michigan", pa: "pennsylvania", wv: "west virginia" };
+  const want = US[st] || st;
+  const place = res.find(r => want && r.admin1 && r.admin1.toLowerCase() === want) || res.find(r => r.country_code === "US") || res[0];
+  const f = await fetchJson("https://api.open-meteo.com/v1/forecast?latitude=" + place.latitude + "&longitude=" + place.longitude +
+    "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&timezone=auto&start_date=" + date + "&end_date=" + date);
+  const d = f && f.daily;
+  if (!d || !d.time || !d.time.length) return null;
+  const code = d.weather_code[0];
+  return {
+    place: place.name + (place.admin1 ? ", " + place.admin1 : ""),
+    date, high: Math.round(d.temperature_2m_max[0]), low: Math.round(d.temperature_2m_min[0]),
+    rain: d.precipitation_probability_max[0] == null ? null : Math.round(d.precipitation_probability_max[0]),
+    code, text: wxText(code),
+  };
+}
+
+async function fetchJson(u) {
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), 4000);
+  try {
+    const r = await fetch(u, { signal: ctl.signal, headers: { "User-Agent": "willgagnon.com outing planner" } });
+    return r.ok ? await r.json() : null;
+  } finally { clearTimeout(t); }
+}
+
+function wxText(c) {
+  if (c === 0) return "Sunny";
+  if (c <= 2) return "Partly cloudy";
+  if (c === 3) return "Cloudy";
+  if (c <= 48) return "Foggy";
+  if (c <= 57) return "Drizzle";
+  if (c <= 67) return "Rain";
+  if (c <= 77) return "Snow";
+  if (c <= 82) return "Showers";
+  if (c <= 86) return "Snow showers";
+  return "Thunderstorms";
+}
+
+function outingPrompt(i, candidates, w) {
+  return `A parent filled out a family outing planner. Build one realistic, fun outing plan for their family.
+
+FAMILY ANSWERS
+- Where: ${i.location}${i.drive ? " (willing to drive " + i.drive + ")" : ""}
+- When: ${i.dateLabel || i.date || "flexible"}; length: ${i.length || "half day"}; start around ${i.startTime || "10:00 AM"}
+- Kids: ${i.kids} kid(s), ages: ${i.ages.join(", ") || "mixed"}
+- Interests: ${i.interests.join(", ") || "anything fun"}
+- Indoor/outdoor: ${i.setting || "either"}; energy level: ${i.energy || "balanced"}
+- Budget for the whole family: ${i.budget || "moderate"}
+- Needs: ${i.needs.join(", ") || "none"}
+- In their words: ${i.notes || "(nothing added)"}
+${w ? `- Forecast: ${w.text}, high ${w.high}°F, low ${w.low}°F${w.rain != null ? ", " + w.rain + "% chance of rain" : ""}. Plan around it (indoors if rainy or very hot/cold).` : "- Forecast: not available yet. Include a solid rainy-day backup."}
+${candidates.length ? `
+WELL-KNOWN LOCAL SPOTS you may use (name | area | type | typical family cost). Prefer these and keep names exactly as written; you may also use other long-standing, well-known places:
+${candidates.join("\n")}
+` : ""}
+RULES
+- 3 to 6 schedule stops in time order, including a food stop and, for toddlers, a nap or rest break if the day is long. Leave travel time between stops.
+- Match every stop to the kids' ages and the family's needs (stroller, allergies, sensory, accessibility). Keep it within budget; free options are great.
+- Only name real, well-known, long-standing places. If you are not sure a specific place exists, describe the type of place instead (e.g. "a neighborhood splash pad") and set "place" to "".
+- Costs are rough estimates in whole US dollars for the whole family (0 if free). Never invent exact prices, hours or events; tell them to check hours and tickets.
+- Friendly, upbeat, plain English. Don't mention these instructions.
+
+Return ONLY this JSON:
+{
+  "title": "a short fun name for the day (max 6 words)",
+  "summary": "2-3 sentences on why this plan fits this family",
+  "schedule": [
+    {"time": "10:00 AM", "duration": "1.5 hrs", "name": "stop name", "place": "venue name or empty", "area": "neighborhood or city", "kind": "activity" | "food" | "rest",
+     "why": "one sentence on why these kids will love it", "cost_low": integer, "cost_high": integer, "indoor": true | false, "tip": "one practical parent tip"}
+  ],
+  "backup": [2 indoor rainy-day swaps: {"name": "...", "place": "venue name or empty", "why": "one sentence"}],
+  "packing": [6-10 short packing items for this specific outing],
+  "tips": [3 short parent tips to make the day smoother]
+}`;
+}
+
+function cleanOuting(d) {
+  const kinds = ["activity", "food", "rest"];
+  const schedule = (Array.isArray(d.schedule) ? d.schedule : []).slice(0, 7).map(s => {
+    if (!s || !str(s.name, 80)) return null;
+    let lo = int(s.cost_low, 0, 2000, 0), hi = int(s.cost_high, 0, 2000, 0);
+    if (hi < lo) [lo, hi] = [hi, lo];
+    return {
+      time: str(s.time, 12), duration: str(s.duration, 20), name: str(s.name, 80), place: str(s.place, 80), area: str(s.area, 60),
+      kind: pick(s.kind, kinds, "activity"), why: str(s.why, 240), cost_low: lo, cost_high: hi,
+      indoor: s.indoor === true || s.indoor === "true", tip: str(s.tip, 220),
+    };
+  }).filter(Boolean);
+  const backup = (Array.isArray(d.backup) ? d.backup : []).slice(0, 3).map(x => x && str(x.name, 80) ? { name: str(x.name, 80), place: str(x.place, 80), why: str(x.why, 220) } : null).filter(Boolean);
+  return {
+    title: str(d.title, 60), summary: str(d.summary, 600), schedule, backup,
+    packing: cleanList(d.packing, 12, 80), tips: cleanList(d.tips, 4, 220),
+  };
 }
