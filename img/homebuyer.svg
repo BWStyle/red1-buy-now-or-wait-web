@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#111"/><stop offset="1" stop-color="#5a0000"/></linearGradient></defs>
+<rect width="600" height="300" fill="url(#bg)"/>
+<g stroke="#fff" stroke-opacity=".07"><circle cx="190" cy="190" r="150" fill="none"/><circle cx="190" cy="190" r="190" fill="none"/></g>
+<path d="M80 200 A110 110 0 0 1 300 200" fill="none" stroke="#ffffff" stroke-opacity=".15" stroke-width="26" stroke-linecap="round"/>
+<path d="M80 200 A110 110 0 0 1 270 122" fill="none" stroke="#FF4D4D" stroke-width="26" stroke-linecap="round"/>
+<line x1="190" y1="200" x2="262" y2="140" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="190" cy="200" r="13" fill="#fff"/>
+<text x="190" y="262" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="40" font-weight="900" fill="#fff">82<tspan font-size="20" fill="#cfcfcf">/100</tspan></text>
+<g transform="translate(360 52)"><rect width="200" height="196" rx="16" fill="#fff"/><text x="18" y="34" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="800" fill="#BB0000">NEXT STEPS</text>
+<g font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#222"><circle cx="28" cy="66" r="9" fill="#BB0000"/><path d="M23 66 l4 4 7-7" stroke="#fff" stroke-width="2.5" fill="none"/><text x="46" y="71">Check credit</text><circle cx="28" cy="102" r="9" fill="#BB0000"/><path d="M23 102 l4 4 7-7" stroke="#fff" stroke-width="2.5" fill="none"/><text x="46" y="107">Save down payment</text><circle cx="28" cy="138" r="9" fill="none" stroke="#BB0000" stroke-width="2.5"/><text x="46" y="143">Get pre-approved</text><circle cx="28" cy="174" r="9" fill="none" stroke="#BB0000" stroke-width="2.5"/><text x="46" y="179">Tour homes</text></g></g>
+<g transform="translate(540 30)" fill="#FFD24D"><path d="M0 0 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5z"/></g>
+<g transform="translate(40 40)"><path d="M0 22 L22 4 L44 22 V48 H0Z" fill="#fff"/><path d="M-4 24 L22 2 L48 24" fill="none" stroke="#BB0000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M15 34 a7 7 0 1 1 14 0 v14 h-14z" fill="#BB0000"/></g>
+</svg>
