@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#BB0000">
+<title>Free Home Tools | Will Gagnon, Red 1 Realty</title>
+<meta name="description" content="Free tools for Central Ohio buyers, sellers and families from Will Gagnon, REALTOR® with Red 1 Realty: Buy Now or Wait calculator, Curb Appeal Grader, Neighborhood Matchmaker, Home Value Maximizer and Family Outing Planner.">
+<meta property="og:title" content="Free Home Tools from Will Gagnon, Red 1 Realty">
+<meta property="og:description" content="Five free tools for buying, selling and enjoying life in Central Ohio. No sign-up needed.">
+<meta property="og:image" content="https://willgagnon.com/red1-logo.png">
+<meta property="og:url" content="https://willgagnon.com/">
+<link rel="icon" type="image/png" href="/red1-logo.png">
+<link rel="apple-touch-icon" href="/red1-logo.png">
+<style>
+  :root {
+    --red: #BB0000; --red-dark: #8E0000; --red-soft: #FBEAEA;
+    --black: #111111; --gray: #5F5F5F; --line: #E3E3E3; --bg: #F6F6F6; --white: #FFFFFF;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg); color: var(--black); line-height: 1.45; -webkit-font-smoothing: antialiased;
+  }
+  header.brand {
+    background: var(--black); color: var(--white);
+    padding: calc(14px + env(safe-area-inset-top)) 16px 14px;
+    display: flex; align-items: center; gap: 12px; border-bottom: 4px solid var(--red);
+  }
+  header.brand img { display: block; width: 46px; height: 46px; flex-shrink: 0; }
+  .agent { font-size: 14px; flex: 1; min-width: 0; }
+  .agent b { display: block; font-size: 16px; }
+  .agent span { color: #CFCFCF; font-size: 12px; }
+  .hdr-call { color: var(--white); background: var(--red); text-decoration: none; font-weight: 700; font-size: 13px; padding: 8px 12px; border-radius: 10px; white-space: nowrap; }
+  .hero { background: var(--black); color: var(--white); padding: 28px 16px 34px; text-align: center; }
+  .hero-inner { max-width: 760px; margin: 0 auto; }
+  .eyebrow { color: #FF6B6B; font-weight: 800; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; margin: 0 0 8px; }
+  h1 { font-size: 32px; line-height: 1.12; margin: 0 0 12px; }
+  h1 .accent { color: #FF4D4D; }
+  .hero p { color: #DADADA; margin: 0 auto 6px; max-width: 560px; font-size: 16px; }
+  .pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 16px 0 0; }
+  .pill { background: rgba(255,255,255,.1); color: var(--white); border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 600; }
+  main { max-width: 960px; margin: 0 auto; padding: 22px 16px 40px; }
+  h2 { font-size: 22px; line-height: 1.25; margin: 6px 0 14px; }
+  .grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+  .grid > a { flex: 1 1 100%; }
+  @media (min-width: 640px) { .grid > a { flex: 0 1 calc(50% - 7px); } h1 { font-size: 40px; } }
+  @media (min-width: 920px) { .grid > a { flex: 0 1 calc(33.333% - 10px); } }
+  a.tool {
+    display: flex; flex-direction: column; background: var(--white); color: var(--black); text-decoration: none;
+    border-radius: var(--radius); overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.06);
+    border: 1.5px solid transparent; transition: transform .12s, box-shadow .12s, border-color .12s;
+  }
+  a.tool:hover, a.tool:focus-visible { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.10); border-color: var(--red); outline: 0; }
+  .art { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; background: #222; border-bottom: 4px solid var(--red); }
+  .body { display: flex; flex-direction: column; flex: 1; padding: 18px 18px 20px; }
+  .tool ul { margin: 0 0 16px; padding: 0; list-style: none; flex: 1; }
+  .tool li { position: relative; padding-left: 22px; font-size: 14px; color: var(--black); margin-bottom: 6px; }
+  .tool li::before { content: ""; position: absolute; left: 2px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--red); }
+  .time { display: inline-block; font-size: 12px; font-weight: 700; color: var(--gray); margin-left: 6px; }
+  .tag { color: var(--red); font-weight: 800; font-size: 11px; letter-spacing: 1.3px; text-transform: uppercase; margin: 0 0 4px; }
+  .tool h3 { font-size: 19px; margin: 0 0 6px; }
+  .tool p { color: var(--gray); font-size: 14px; margin: 0 0 12px; }
+  .go { font-weight: 800; color: var(--red); font-size: 15px; }
+  .go::after { content: " \2192"; }
+  .search {
+    margin-top: 22px; background: var(--red); color: var(--white); border-radius: var(--radius); padding: 22px 18px;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .search h2 { margin: 0 0 4px; color: var(--white); }
+  .search p { margin: 0; color: #FFE1E1; font-size: 15px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; padding: 14px 20px; font-weight: 700; font-size: 16px; min-height: 48px; text-decoration: none; }
+  .btn-light { background: var(--white); color: var(--red-dark); }
+  .btn-dark { background: var(--black); color: var(--white); }
+  @media (min-width: 640px) { .search { flex-direction: row; align-items: center; justify-content: space-between; } }
+  .contact { margin-top: 22px; background: var(--white); border-radius: var(--radius); padding: 22px 18px; box-shadow: 0 1px 3px rgba(0,0,0,.06); text-align: center; }
+  .contact h2 { margin: 0 0 6px; }
+  .contact p { color: var(--gray); margin: 0 0 16px; }
+  .actions { display: grid; grid-template-columns: 1fr; gap: 10px; max-width: 520px; margin: 0 auto; }
+  @media (min-width: 520px) { .actions { grid-template-columns: 1fr 1fr 1fr; } }
+  .btn-red { background: var(--red); color: var(--white); }
+  .btn-ghost { background: transparent; color: var(--black); border: 1.5px solid var(--line); }
+  footer { text-align: center; color: var(--gray); font-size: 12px; padding: 0 16px calc(28px + env(safe-area-inset-bottom)); }
+  footer b { color: var(--black); }
+</style>
+</head>
+<body>
+<header class="brand">
+  <img src="/red1-logo.png" alt="Red 1 Realty">
+  <div class="agent"><b>Will Gagnon</b><span>REALTOR® · Red 1 Realty</span></div>
+  <a class="hdr-call" href="tel:+16145714697">Call Will</a>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">Working Smarter For You</p>
+    <h1>Free tools for <span class="accent">smarter moves</span> in Central Ohio</h1>
+    <p>Whether you're buying, selling or just planning a Saturday, pick a tool below and get answers in minutes.</p>
+    <div class="pills"><span class="pill">100% free</span><span class="pill">No sign-up</span><span class="pill">Works on your phone</span></div>
+  </div>
+</section>
+
+<main>
+  <h2>Pick a tool</h2>
+  <div class="grid">
+    <a class="tool" href="/wait/">
+      <img class="art" src="/img/wait.svg" alt="Buy Now or Wait calculator: buy-now vs. wait cost chart" width="600" height="300" loading="lazy">
+      <div class="body">
+        <p class="tag">Buyers<span class="time">· 2 min</span></p>
+        <h3>Buy Now or Wait?</h3>
+        <p>Waiting for rates or prices to drop sounds smart, but it has a cost. Plug in a price and see the real math on buying today versus later.</p>
+        <ul><li>Side-by-side cost of buying now vs. waiting</li><li>Factors in rent, rate changes and appreciation</li><li>Clear bottom line you can share</li></ul>
+        <span class="go">Run the numbers</span>
+      </div>
+    </a>
+    <a class="tool" href="/curb/">
+      <img class="art" src="/img/curb.svg" alt="Curb Appeal Grader: house with an A- grade" width="600" height="300" loading="lazy">
+      <div class="body">
+        <p class="tag">Sellers<span class="time">· 1 min</span></p>
+        <h3>Curb Appeal Grader</h3>
+        <p>Snap a photo of the front of your home and AI grades it like a buyer pulling up for the first time.</p>
+        <ul><li>Letter grade plus a 7-category report card</li><li>Game plan with rough costs for each fix</li><li>Bonus: a friendly "roast my house" mode</li></ul>
+        <span class="go">Grade my house</span>
+      </div>
+    </a>
+    <a class="tool" href="/maximizer/">
+      <img class="art" src="/img/maximizer.svg" alt="Home Value Maximizer: room photos turned into a prep plan" width="600" height="300" loading="lazy">
+      <div class="body">
+        <p class="tag">Sellers<span class="time">· 5 min</span></p>
+        <h3>Home Value Maximizer</h3>
+        <p>Thinking of selling? Upload room photos and get a room-by-room plan to get top dollar without overspending.</p>
+        <ul><li>Readiness score and room-by-room review</li><li>Quick wins vs. bigger projects, with budgets</li><li>Staging moves, photo plan and shopping list</li></ul>
+        <span class="go">Build my prep plan</span>
+      </div>
+    </a>
+    <a class="tool" href="/match/">
+      <img class="art" src="/img/match.svg" alt="Neighborhood Matchmaker: map with ranked neighborhood pins" width="600" height="300" loading="lazy">
+      <div class="body">
+        <p class="tag">Buyers &amp; movers<span class="time">· 3 min</span></p>
+        <h3>Neighborhood Matchmaker</h3>
+        <p>Tell it your budget, must-haves and commute, and it finds the Central Ohio areas that fit you best.</p>
+        <ul><li>Your top 3 matches, including a hidden gem</li><li>Fit scores for each of your priorities</li><li>Map links and a weekend test-drive plan</li></ul>
+        <span class="go">Find my match</span>
+      </div>
+    </a>
+    <a class="tool" href="/outing/">
+      <img class="art" src="/img/outing.svg" alt="Family Outing Planner: sunny day map with a timed plan" width="600" height="300" loading="lazy">
+      <div class="body">
+        <p class="tag">Families<span class="time">· 2 min</span></p>
+        <h3>Family Outing Planner</h3>
+        <p>Pick your kids’ ages, interests and budget and get a ready-to-go day plan, no endless searching.</p>
+        <ul><li>Timed stops with rough costs and map links</li><li>Forecast check plus a rainy-day backup</li><li>Tap-off packing list and parent tips</li></ul>
+        <span class="go">Plan our day</span>
+      </div>
+    </a>
+  </div>
+
+  <section class="search">
+    <div>
+      <h2>Ready to look at homes?</h2>
+      <p>Search every Central Ohio listing, save favorites and get alerts the moment new homes hit the market.</p>
+    </div>
+    <a class="btn btn-light" href="https://williamgagnon.red1realty.com/" target="_blank" rel="noopener">Search homes</a>
+  </section>
+
+  <section class="contact">
+    <h2>Questions? Talk to Will.</h2>
+    <p>Buying, selling or just curious what your home is worth, I'm happy to help.</p>
+    <div class="actions">
+      <a class="btn btn-red" href="tel:+16145714697">Call</a>
+      <a class="btn btn-dark" href="sms:+16145714697">Text</a>
+      <a class="btn btn-ghost" href="mailto:willgagnonrealtor@gmail.com">Email</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><b>Will Gagnon</b>, REALTOR® with Red 1 Realty · Working Smarter For You<br>614-571-4697 · willgagnonrealtor@gmail.com</p>
+  <p>Tool results are estimates for information only, not financial, legal or appraisal advice.</p>
+</footer>
+</body>
+</html>

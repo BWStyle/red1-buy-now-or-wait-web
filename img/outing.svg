@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BB0000"/><stop offset="1" stop-color="#ff6a4d"/></linearGradient></defs>
+<rect width="600" height="300" fill="url(#sky)"/>
+<circle cx="120" cy="90" r="46" fill="#FFE066"/>
+<g stroke="#FFE066" stroke-width="6" stroke-linecap="round"><path d="M120 22v14M120 144v14M52 90h14M174 90h14M72 42l10 10M158 128l10 10M72 138l10-10M158 52l10-10"/></g>
+<path d="M0 230 C120 190 220 200 320 220 S500 190 600 210 V300 H0Z" fill="#8E0000"/>
+<path d="M0 258 C140 236 260 250 380 262 S540 246 600 254 V300 H0Z" fill="#111"/>
+<g transform="translate(470 120)"><path d="M0 110 V40" stroke="#111" stroke-width="10"/><circle cx="0" cy="34" r="38" fill="#2E7D32"/><circle cx="-24" cy="56" r="24" fill="#2E7D32"/><circle cx="24" cy="56" r="24" fill="#2E7D32"/></g>
+<g transform="translate(300 52)"><path d="M0 0 C-30 0 -36 30 -24 50 L0 90 L24 50 C36 30 30 0 0 0Z" fill="#fff"/><path d="M0 90 V150" stroke="#fff" stroke-width="3" stroke-dasharray="4 5"/></g>
+<g transform="translate(375 40)"><path d="M0 0 C-22 0 -26 22 -18 37 L0 66 L18 37 C26 22 22 0 0 0Z" fill="#111"/></g>
+<g transform="translate(200 170)"><rect width="190" height="74" rx="12" fill="#fff"/><g font-family="Arial,Helvetica,sans-serif" font-weight="800"><text x="14" y="28" font-size="13" fill="#BB0000">10:00  Zoo</text><text x="14" y="48" font-size="13" fill="#111">12:30  Picnic lunch</text><text x="14" y="66" font-size="13" fill="#5F5F5F">2:00  Splash pad</text></g></g>
+<g transform="translate(70 196)" fill="#111"><circle cx="0" cy="0" r="9"/><rect x="-8" y="10" width="16" height="30" rx="6"/><circle cx="28" cy="10" r="7"/><rect x="22" y="18" width="12" height="22" rx="5"/></g>
+</svg>

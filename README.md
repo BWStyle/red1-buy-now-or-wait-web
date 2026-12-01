@@ -2,6 +2,7 @@
 
 Free tools from Will Gagnon, REALTOR® with Red 1 Realty, Columbus, Ohio. Deployed to Cloudflare Workers on every push to `main`.
 
+- `/` Tools hub landing page (root index.html; lists every tool + link to the Red 1 home search site)
 - `/wait/` Buy Now or Wait? calculator (static page)
 - `/curb/` Curb Appeal Grader (static page + `/api/curb`)
 - `/match/` Neighborhood Matchmaker (static page + `/api/match`; works offline for Central Ohio from a built-in area guide)
