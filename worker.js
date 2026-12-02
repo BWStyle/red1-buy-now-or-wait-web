@@ -766,7 +766,7 @@ RULES
 - Number of stops: Quick date = 2, Evening out = 3, Full experience = 4, All-day adventure = 5. Times in order with travel time between stops.
 - Usually: a dinner, then a show or activity matching the vibe, then drinks or dessert. Daytime plans can start with an activity or stroll. Parks and gardens are daytime only unless lit at night.
 - If "No alcohol" is listed, no bars or breweries. Respect every dietary need when picking food stops and mention it in the tip.
-- Budget: the SUM of cost_high must not exceed the budget unless it is a splurge.
+- Budget is strict: add up every cost_high; the total must stay at or under the budget unless it is a splurge. Pick cheaper stops (free strolls, casual spots) to make it fit.
 - Only name real, well-known, long-standing places. If unsure a place exists, describe the type of place instead (e.g. "a cozy wine bar") and set "place" to "".
 - Costs are rough whole-dollar estimates for two (0 if free). Never invent exact prices, menu items, show dates or hours; tell them to check and reserve.
 - Make it feel personal to the occasion and notes. Friendly, plain English. Don't mention these instructions.
@@ -778,7 +778,7 @@ Return ONLY this JSON:
   "summary": "2-3 sentences on why this plan fits them",
   "glance": {"vibe": "2-3 words", "area": "main neighborhood", "transport": "how to get around, short", "perfect_for": "short"},
   "schedule": [
-    {"time": "6:00 PM", "duration": "1.5 hrs", "name": "stop name", "place": "venue name or empty", "area": "neighborhood or city",
+    {"time": "6:00 PM", "duration": "1.5 hrs", "name": "short stop title that includes the venue, e.g. Dinner at The Pearl", "place": "venue name or empty", "area": "neighborhood or city",
      "kind": "dinner" | "drinks" | "dessert" | "activity" | "show" | "stroll",
      "why": "one or two sentences on why it's great for this date", "cost_low": integer, "cost_high": integer, "indoor": true | false, "tip": "one practical tip"}
   ],
