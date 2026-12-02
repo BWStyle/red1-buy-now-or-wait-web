@@ -1,0 +1,973 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#BB0000">
+<title>Plan A Night Out | Red 1 Realty</title>
+<meta name="description" content="Plan a night out in minutes: a free, personalized date itinerary with times, rough costs, conversation starters and backup plans. From Will Gagnon, REALTOR® with Red 1 Realty.">
+<link rel="icon" type="image/png" href="red1-logo.png">
+<link rel="apple-touch-icon" href="red1-logo.png">
+<style>
+  :root {
+    --red: #BB0000; --red-dark: #8E0000; --red-soft: #FBEAEA;
+    --black: #111111; --gray: #5F5F5F; --line: #E3E3E3; --bg: #F6F6F6; --white: #FFFFFF;
+    --green: #1B7F3B; --amber: #B26B00; --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg); color: var(--black); line-height: 1.45; -webkit-font-smoothing: antialiased;
+  }
+  header.brand {
+    background: var(--black); color: var(--white);
+    padding: calc(14px + env(safe-area-inset-top)) 16px 14px;
+    display: flex; align-items: center; gap: 12px; border-bottom: 4px solid var(--red);
+  }
+  .logo { background: var(--red); color: var(--white); font-weight: 900; border-radius: 8px; padding: 6px 10px; font-size: 15px; line-height: 1.1; text-align: center; flex-shrink: 0; }
+  .logo small { display: block; font-size: 9px; font-weight: 700; letter-spacing: 2px; }
+  .logo.has-img { background: transparent; padding: 0; }
+  .logo img { display: block; width: 46px; height: 46px; }
+  .agent { font-size: 14px; flex: 1; min-width: 0; }
+  .agent b { display: block; font-size: 16px; }
+  .agent span { color: #CFCFCF; font-size: 12px; }
+  .hdr-call { color: var(--white); background: var(--red); text-decoration: none; font-weight: 700; font-size: 13px; padding: 8px 12px; border-radius: 10px; white-space: nowrap; }
+  main { max-width: 680px; margin: 0 auto; padding: 18px 16px 40px; }
+  .card { background: var(--white); border-radius: var(--radius); padding: 22px 18px; box-shadow: 0 1px 3px rgba(0,0,0,.06); margin-bottom: 16px; }
+  .eyebrow { color: var(--red); font-weight: 800; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; margin: 0 0 6px; }
+  h1 { font-size: 30px; line-height: 1.15; margin: 0 0 10px; }
+  h1 .accent { color: var(--red); }
+  h2 { font-size: 22px; line-height: 1.25; margin: 0 0 8px; }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  p { margin: 0 0 12px; }
+  .muted { color: var(--gray); font-size: 14px; }
+  .tiny { color: var(--gray); font-size: 12px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+  .pill { background: var(--red-soft); color: var(--red-dark); border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 600; }
+  button { font: inherit; cursor: pointer; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 12px; padding: 14px 20px; font-weight: 700; font-size: 16px; min-height: 48px; text-decoration: none; }
+  .btn-primary { background: var(--red); color: var(--white); }
+  .btn-primary:active { background: var(--red-dark); }
+  .btn-primary:disabled { background: #D9A3A3; cursor: not-allowed; }
+  .btn-dark { background: var(--black); color: var(--white); }
+  .btn-ghost { background: transparent; color: var(--black); border: 1.5px solid var(--line); }
+  .btn-light { background: var(--white); color: var(--black); }
+  .btn-block { width: 100%; }
+  label.field, .field-label { display: block; font-weight: 700; font-size: 14px; margin: 18px 0 6px; }
+  .input { width: 100%; border: 1.5px solid var(--line); border-radius: 12px; background: var(--white); font: inherit; font-size: 16px; padding: 12px 14px; color: var(--black); outline: 0; }
+  .input:focus { border-color: var(--red); }
+  textarea.input { min-height: 110px; resize: vertical; }
+  select.input { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--gray) 50%), linear-gradient(135deg, var(--gray) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
+  .hidden { display: none !important; }
+  .features { display: grid; gap: 10px; margin: 16px 0 6px; }
+  .feature { display: flex; gap: 12px; align-items: flex-start; }
+  .feature .ico { width: 36px; height: 36px; border-radius: 10px; background: var(--red-soft); display: grid; place-items: center; font-size: 18px; flex-shrink: 0; }
+  .feature b { display: block; font-size: 15px; }
+  .feature span { color: var(--gray); font-size: 13px; }
+
+  /* Stepper */
+  .stepper { display: flex; gap: 6px; margin-bottom: 18px; }
+  .stepper div { flex: 1; text-align: center; font-size: 11px; font-weight: 800; letter-spacing: 1px; color: var(--gray); text-transform: uppercase; }
+  .stepper div::before { content: ""; display: block; height: 6px; border-radius: 99px; background: var(--line); margin-bottom: 6px; }
+  .stepper div.on { color: var(--red); }
+  .stepper div.on::before { background: var(--red); }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .row2 .field-label { margin-top: 18px; }
+
+  /* Range slider (two thumbs) */
+  .price-out { font-size: 24px; font-weight: 900; margin: 2px 0 4px; }
+  .dual { position: relative; height: 34px; }
+  .dual .track { position: absolute; left: 0; right: 0; top: 14px; height: 6px; border-radius: 99px; background: var(--line); }
+  .dual .fill { position: absolute; top: 14px; height: 6px; border-radius: 99px; background: var(--red); }
+  .dual input[type=range] { position: absolute; left: 0; width: 100%; top: 4px; margin: 0; height: 26px; background: none; pointer-events: none; -webkit-appearance: none; appearance: none; }
+  .dual input[type=range]::-webkit-slider-thumb { pointer-events: auto; -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%; background: var(--white); border: 3px solid var(--red); box-shadow: 0 1px 3px rgba(0,0,0,.25); cursor: pointer; }
+  .dual input[type=range]::-moz-range-thumb { pointer-events: auto; width: 22px; height: 22px; border-radius: 50%; background: var(--white); border: 3px solid var(--red); cursor: pointer; }
+  .dual input[type=range]::-moz-range-track { background: none; }
+  .scale { display: flex; justify-content: space-between; font-size: 12px; color: var(--gray); }
+  input.single { width: 100%; accent-color: var(--red); }
+
+  /* Priorities */
+  .prio { display: flex; flex-wrap: wrap; gap: 8px; }
+  .prio button { border: 1.5px solid var(--line); background: var(--white); border-radius: 999px; padding: 9px 13px; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; gap: 7px; }
+  .prio button .n { display: none; width: 20px; height: 20px; border-radius: 50%; background: var(--white); color: var(--red); font-size: 12px; place-items: center; }
+  .prio button.sel { background: var(--red); border-color: var(--red); color: var(--white); }
+  .prio button.sel .n { display: inline-grid; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .seg button { border: 1.5px solid var(--line); background: var(--white); border-radius: 10px; padding: 10px 6px; font-size: 14px; font-weight: 700; }
+  .seg button[aria-pressed="true"] { border-color: var(--red); background: var(--red-soft); color: var(--red-dark); }
+  .nav { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; margin-top: 22px; }
+  .err { color: var(--red); font-weight: 700; font-size: 14px; margin-top: 8px; }
+
+  /* Loading */
+  .loading { text-align: center; padding: 34px 18px; }
+  .spinner { width: 54px; height: 54px; border-radius: 50%; border: 5px solid var(--red-soft); border-top-color: var(--red); margin: 0 auto 18px; animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .lsteps { list-style: none; padding: 0; margin: 16px auto 0; max-width: 340px; text-align: left; display: grid; gap: 8px; }
+  .lsteps li { font-size: 14px; color: #A0A0A0; display: flex; gap: 10px; align-items: center; }
+  .lsteps li::before { content: ""; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--line); flex-shrink: 0; }
+  .lsteps li.on { color: var(--black); font-weight: 700; }
+  .lsteps li.on::before { border-color: var(--red); border-top-color: transparent; animation: spin 1s linear infinite; }
+  .lsteps li.done { color: var(--black); }
+  .lsteps li.done::before { background: var(--red); border-color: var(--red); content: "✓"; color: #fff; font-size: 11px; display: grid; place-items: center; font-weight: 900; }
+
+  /* Report */
+  .rep-head { background: var(--black); color: var(--white); }
+  .rep-head h1 { color: var(--white); }
+  .rep-head .muted { color: #CFCFCF; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+  .facts div { background: #222; border-radius: 10px; padding: 10px; }
+  .facts small { display: block; font-size: 11px; color: #BDBDBD; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+  .facts b { font-size: 15px; }
+  .qs { display: grid; gap: 8px; }
+  .qs a { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; background: var(--bg); border-radius: 12px; padding: 12px; }
+  .qs .rk { width: 30px; height: 30px; border-radius: 50%; background: var(--black); color: #fff; font-weight: 900; display: grid; place-items: center; flex-shrink: 0; font-size: 14px; }
+  .qs .rk.gem { background: var(--amber); }
+  .qs .rk.one { background: var(--red); }
+  .qs .nm { flex: 1; min-width: 0; }
+  .qs .nm b { display: block; font-size: 15px; }
+  .qs .nm span { font-size: 12px; color: var(--gray); font-weight: 700; text-transform: uppercase; letter-spacing: .8px; }
+  .qs .fit { font-weight: 900; font-size: 20px; }
+  .qs .fit small { font-size: 12px; color: var(--gray); }
+  .cmp { margin-top: 18px; display: grid; gap: 14px; }
+  .cmp h4 { margin: 0 0 6px; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--gray); }
+  .cmp .r { display: grid; grid-template-columns: 1fr 2fr 24px; gap: 8px; align-items: center; font-size: 13px; margin-bottom: 4px; }
+  .cmp .r span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cmp .r b { text-align: right; }
+  .bar { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
+  .bar > div { height: 100%; border-radius: 99px; background: var(--red); }
+  .match .top { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; }
+  .ring { --pct: 0; flex-shrink: 0; width: 86px; height: 86px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--red) calc(var(--pct) * 1%), var(--line) 0); }
+  .ring > div { width: 68px; height: 68px; border-radius: 50%; background: var(--white); display: grid; place-items: center; text-align: center; }
+  .ring b { font-size: 26px; line-height: 1; font-weight: 900; }
+  .ring small { display: block; font-size: 10px; color: var(--gray); font-weight: 700; }
+  .match.gem .ring { background: conic-gradient(var(--amber) calc(var(--pct) * 1%), var(--line) 0); }
+  .match.gem .eyebrow { color: var(--amber); }
+  .match h2 { margin-bottom: 2px; }
+  .match .city { font-size: 13px; color: var(--gray); font-weight: 700; }
+  .headline { font-weight: 700; font-size: 16px; }
+  .sc { display: grid; gap: 12px; margin: 16px 0; }
+  .sc .t { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; }
+  .sc .t b:last-child { font-weight: 900; }
+  .sc p { font-size: 13px; color: var(--gray); margin: 3px 0 0; }
+  .boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 6px 0 14px; }
+  .boxes div { background: var(--bg); border-radius: 10px; padding: 11px 12px; }
+  .boxes small { display: block; font-size: 11px; color: var(--gray); font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+  .boxes b { font-size: 16px; display: block; margin: 2px 0; }
+  .boxes p { font-size: 13px; color: var(--gray); margin: 0; }
+  .ok { color: var(--green); } .warn { color: var(--amber); } .bad { color: var(--red); }
+  ul.list { padding-left: 18px; margin: 6px 0 12px; }
+  ul.list li { margin-bottom: 5px; font-size: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 12px; }
+  .chip { font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: var(--bg); }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .links a { font-size: 13px; font-weight: 700; color: var(--black); text-decoration: none; border: 1.5px solid var(--line); border-radius: 999px; padding: 7px 12px; }
+  .links a.hot { background: var(--red); color: #fff; border-color: var(--red); }
+  ol.plan { padding-left: 0; list-style: none; counter-reset: s; margin: 10px 0 0; display: grid; gap: 8px; }
+  ol.plan li { counter-increment: s; display: flex; gap: 10px; font-size: 15px; background: var(--bg); border-radius: 10px; padding: 10px 12px; }
+  ol.plan li::before { content: counter(s); background: var(--red); color: #fff; border-radius: 50%; width: 22px; height: 22px; font-size: 12px; font-weight: 800; display: grid; place-items: center; flex-shrink: 0; margin-top: 1px; }
+  .res a { display: block; color: var(--black); font-weight: 700; padding: 10px 0; border-bottom: 1px solid var(--line); text-decoration: none; font-size: 15px; }
+  .res a span { display: block; font-weight: 400; color: var(--gray); font-size: 13px; }
+  .res a:last-child { border-bottom: 0; }
+  .contact { background: var(--black); color: var(--white); }
+  .contact .muted { color: #CFCFCF; }
+  .contact h2 { color: #fff; }
+  .contact-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+  .contact-actions .btn { padding: 12px 6px; font-size: 14px; }
+  .contact a.more { color: #fff; font-weight: 700; display: inline-block; margin-top: 14px; font-size: 14px; }
+  .actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .actions .btn { padding: 12px 6px; font-size: 14px; }
+  .disclaimer { font-size: 12px; color: var(--gray); }
+  .disclaimer b { color: var(--black); }
+  footer { font-size: 12px; color: var(--gray); padding: 0 4px; }
+  @media (max-width: 380px) {
+    h1 { font-size: 26px; }
+    .hdr-call { display: none; }
+    .facts { grid-template-columns: 1fr 1fr; }
+  }
+  @media print {
+    header.brand, .no-print { display: none !important; }
+    body { background: #fff; }
+    .card { box-shadow: none; border: 1px solid var(--line); break-inside: avoid; }
+    .rep-head, .contact { background: #fff; color: #000; }
+    .rep-head h1, .contact h2 { color: #000; }
+    .rep-head .muted, .contact .muted { color: #333; }
+    .facts div { background: #f3f3f3; } .facts small { color: #555; }
+  }
+  /* ---------- Outing planner additions ---------- */
+  .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .opts button { border: 1.5px solid var(--line); background: var(--white); border-radius: 999px; padding: 9px 13px; font-size: 14px; font-weight: 700; color: var(--black); }
+  .opts button[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: var(--white); }
+  .opts.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .opts.cards button { border-radius: 12px; padding: 12px 10px; text-align: left; }
+  .opts.cards button small { display: block; font-weight: 500; font-size: 12px; opacity: .8; margin-top: 2px; }
+  .counter { display: flex; align-items: center; gap: 14px; }
+  .counter button { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--white); font-size: 22px; font-weight: 800; }
+  .counter b { font-size: 24px; min-width: 28px; text-align: center; }
+  .stepper div { font-size: 10px; letter-spacing: .5px; }
+  h2.q { margin-bottom: 4px; }
+  .wx { display: flex; gap: 14px; align-items: center; }
+  .wx .big { font-size: 44px; line-height: 1; }
+  .wx b { font-size: 20px; display: block; }
+  .tl { list-style: none; margin: 14px 0 0; padding: 0; position: relative; }
+  .tl::before { content: ""; position: absolute; left: 15px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
+  .tl > li { position: relative; padding: 0 0 18px 44px; }
+  .tl > li:last-child { padding-bottom: 0; }
+  .tl .dot { position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; font-size: 15px; }
+  .tl .dot.food { background: var(--black); }
+  .tl .dot.rest { background: var(--amber); }
+  .tl .when { font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--red); }
+  .tl h3 { font-size: 17px; margin: 2px 0 2px; }
+  .tl .where { font-size: 13px; color: var(--gray); font-weight: 700; margin-bottom: 6px; }
+  .tl p { font-size: 14px; margin: 0 0 6px; }
+  .tl .tip { font-size: 13px; background: var(--bg); border-radius: 10px; padding: 8px 10px; margin: 6px 0; }
+  .tl .meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tl .meta a { font-size: 12px; font-weight: 700; color: var(--red); text-decoration: none; }
+  .chip.free { background: #E6F4EA; color: var(--green); }
+  .pack { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
+  .pack label { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; cursor: pointer; }
+  .pack input { accent-color: var(--red); width: 18px; height: 18px; margin: 1px 0 0; flex-shrink: 0; }
+  .pack input:checked + span { text-decoration: line-through; color: var(--gray); }
+  .bk { display: grid; gap: 8px; margin-top: 8px; }
+  .bk div { background: var(--bg); border-radius: 12px; padding: 11px 12px; }
+  .bk b { display: block; font-size: 15px; }
+  .bk span { font-size: 13px; color: var(--gray); }
+  .bk a { font-size: 12px; font-weight: 700; color: var(--red); text-decoration: none; }
+  .home-tie { border: 2px solid var(--red); }
+  @media (max-width: 380px) { .pack { grid-template-columns: 1fr; } .opts.cards { grid-template-columns: 1fr; } }
+  /* ---------- Night out additions ---------- */
+  .opts.vibes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .opts.vibes button { border-radius: 12px; padding: 12px 4px; text-align: center; font-size: 13px; }
+  .opts.vibes button i { display: block; font-style: normal; font-size: 24px; margin-bottom: 4px; }
+  .sugg { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .sugg button { border: 1.5px dashed var(--line); background: var(--white); border-radius: 999px; padding: 6px 11px; font-size: 13px; font-weight: 700; color: var(--gray); }
+  .sugg button:active { border-color: var(--red); color: var(--red); }
+  .bud-tier { font-size: 13px; font-weight: 800; color: var(--red); text-transform: uppercase; letter-spacing: 1px; }
+  .toggle { display: flex; gap: 12px; align-items: flex-start; background: var(--bg); border-radius: 12px; padding: 12px; margin-top: 10px; cursor: pointer; font-size: 14px; font-weight: 600; }
+  .toggle input { accent-color: var(--red); width: 20px; height: 20px; margin: 0; flex-shrink: 0; }
+  .review { display: grid; gap: 8px; margin: 12px 0; }
+  .review div { display: flex; gap: 12px; align-items: center; background: var(--bg); border-radius: 12px; padding: 11px 12px; font-size: 15px; }
+  .review div i { font-style: normal; font-size: 20px; width: 26px; text-align: center; }
+  .review div b { flex: 1; }
+  .review a { font-size: 13px; font-weight: 700; color: var(--red); cursor: pointer; text-decoration: none; }
+  .tagline { font-size: 17px; font-weight: 700; color: #F2B8B8; margin: -4px 0 10px; }
+  .glance { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+  .glance div { background: #222; border-radius: 10px; padding: 10px; }
+  .glance small { display: block; font-size: 11px; color: #BDBDBD; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+  .glance b { font-size: 14px; }
+  .tl .dot.dinner, .tl .dot.dessert { background: var(--black); }
+  .tl .dot.drinks { background: #6B2C3E; }
+  .tl .dot.stroll { background: var(--green); }
+  ol.starters { padding-left: 0; list-style: none; counter-reset: q; margin: 10px 0 0; display: grid; gap: 8px; }
+  ol.starters li { counter-increment: q; display: flex; gap: 10px; font-size: 15px; background: var(--bg); border-radius: 10px; padding: 12px; }
+  ol.starters li::before { content: counter(q); background: var(--red); color: #fff; border-radius: 50%; width: 24px; height: 24px; font-size: 12px; font-weight: 800; display: grid; place-items: center; flex-shrink: 0; }
+  .bk small { display: block; font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--gray); margin-bottom: 2px; }
+  @media (max-width: 380px) { .opts.vibes { grid-template-columns: repeat(2, 1fr); } .glance { grid-template-columns: 1fr 1fr; } }
+  @media print { .glance div { background: #f3f3f3; } .glance small { color: #555; } .tagline { color: #8E0000; } }
+</style>
+</head>
+<body>
+
+<header class="brand">
+  <div class="logo" id="logo">RED 1<small>REALTY</small></div>
+  <div class="agent">
+    <b id="agentName">Will Gagnon</b>
+    <span id="agentTitle">REALTOR® · Red 1 Realty</span>
+  </div>
+  <a class="hdr-call" id="hdrCall" href="#">Call Will</a>
+</header>
+
+<main>
+  <!-- LANDING -->
+  <section id="landing">
+    <div class="card">
+      <p class="eyebrow">Date Night Planner</p>
+      <h1>Plan A <span class="accent">Night Out</span></h1>
+      <p>Tell me who it's for, the vibe you're after and your budget. You'll get a ready-to-go itinerary with times, rough costs, conversation starters and a backup plan, so all you have to do is show up.</p>
+      <div class="pills">
+        <span class="pill">Free</span>
+        <span class="pill">About 2 minutes</span>
+        <span class="pill">No sign-up</span>
+      </div>
+      <div class="features">
+        <div class="feature"><div class="ico">🗓️</div><div><b>A timed itinerary</b><span>Dinner, a show or an activity, and a nightcap, in order with travel time built in.</span></div></div>
+        <div class="feature"><div class="ico">💵</div><div><b>Fits your budget</b><span>From a cozy $50 night to a big celebration, with a rough cost for every stop.</span></div></div>
+        <div class="feature"><div class="ico">💬</div><div><b>Conversation starters</b><span>Fun questions that fit your vibe, so the talk flows as well as the drinks.</span></div></div>
+        <div class="feature"><div class="ico">☔</div><div><b>Backup plans</b><span>Checks the forecast when your date is close, plus a Plan B if a spot is packed.</span></div></div>
+      </div>
+      <button class="btn btn-primary btn-block" id="startBtn" style="margin-top:14px">Plan our night out</button>
+    </div>
+    <div class="card disclaimer">
+      <b>Good to know:</b> Plans are AI-assisted ideas for planning only. Hours, prices, menus and shows change, so confirm availability, reservations, accessibility and dietary needs with each place before you go. Please drink responsibly and plan a safe ride home.
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="card hidden">
+    <div class="stepper"><div id="st1">Basics</div><div id="st2">Vibe</div><div id="st3">Budget</div><div id="st4">Touches</div><div id="st5">Review</div></div>
+
+    <div id="step1">
+      <h2 class="q">Who's this night out for?</h2>
+      <p class="muted">Let's get the basics down first.</p>
+      <span class="field-label">Date purpose</span>
+      <div class="opts cards" id="purpose">
+        <button type="button" data-v="Me and my partner" aria-pressed="true">Me and my partner<small>Our regular date night</small></button>
+        <button type="button" data-v="Planning for another couple">For another couple<small>A gift or a favor</small></button>
+        <button type="button" data-v="First date">First date<small>Easy, low-pressure</small></button>
+        <button type="button" data-v="Anniversary celebration">Anniversary<small>Make it special</small></button>
+        <button type="button" data-v="Just exploring options">Just exploring<small>Show me ideas</small></button>
+        <button type="button" data-v="Night out with friends">Friends' night<small>Group fun</small></button>
+      </div>
+      <label class="field" for="loc">Where are you located?</label>
+      <input class="input" id="loc" placeholder="City or ZIP, e.g. Columbus, OH" value="Columbus, OH" autocomplete="address-level2">
+      <span class="field-label">When?</span>
+      <div class="opts" id="day">
+        <button type="button" data-v="tonight">Tonight</button>
+        <button type="button" data-v="fri" aria-pressed="true">This Friday</button>
+        <button type="button" data-v="sat">This Saturday</button>
+        <button type="button" data-v="pick">Pick a date</button>
+      </div>
+      <input class="input hidden" type="date" id="pickDate" style="margin-top:10px">
+      <span class="field-label">Time of day</span>
+      <div class="opts" id="tod">
+        <button type="button" data-v="Evening" aria-pressed="true">🌙 Evening</button>
+        <button type="button" data-v="Afternoon">☀️ Afternoon</button>
+        <button type="button" data-v="All day">🗓️ All day</button>
+      </div>
+    </div>
+
+    <div id="step2" class="hidden">
+      <h2 class="q">What kind of vibe are you after?</h2>
+      <p class="muted">Pick all that apply.</p>
+      <div class="opts vibes" id="vibes" data-multi="1">
+        <button type="button" data-v="Artsy"><i>🎨</i>Artsy</button>
+        <button type="button" data-v="Foodie"><i>🍷</i>Foodie</button>
+        <button type="button" data-v="Music"><i>🎵</i>Music</button>
+        <button type="button" data-v="Nature"><i>🌳</i>Nature</button>
+        <button type="button" data-v="Active"><i>⚡</i>Active</button>
+        <button type="button" data-v="Intimate"><i>🕯️</i>Intimate</button>
+        <button type="button" data-v="Culture"><i>🎭</i>Culture</button>
+        <button type="button" data-v="Urban"><i>🌆</i>Urban</button>
+      </div>
+      <label class="field" for="vibeText">Or describe it in your own words <span class="tiny">(optional)</span></label>
+      <input class="input" id="vibeText" placeholder="e.g. cozy and low-key, then dancing">
+      <label class="field" for="interests">Any specific interests? <span class="tiny">(optional)</span></label>
+      <input class="input" id="interests" placeholder="e.g. live jazz, rooftop drinks">
+      <div class="sugg" id="sugg">
+        <button type="button">+ live music</button>
+        <button type="button">+ wine or cocktails</button>
+        <button type="button">+ art galleries</button>
+        <button type="button">+ comedy show</button>
+        <button type="button">+ craft beer</button>
+        <button type="button">+ dessert stop</button>
+        <button type="button">+ games or bowling</button>
+      </div>
+    </div>
+
+    <div id="step3" class="hidden">
+      <h2 class="q">Let's set the practical details</h2>
+      <p class="muted">This helps me pick spots that fit.</p>
+      <span class="field-label">Budget for the date (for two)</span>
+      <div class="price-out" id="budOut">$170</div>
+      <div class="bud-tier" id="budTier">Mid-range</div>
+      <input type="range" class="single" id="budget" min="50" max="500" step="10" value="170" aria-label="Budget">
+      <div class="scale"><span>$50</span><span>$500+</span></div>
+      <p class="tiny" style="margin-top:6px">Covers food, drinks and activities, not rides or tips.</p>
+      <span class="field-label">How much time do you have?</span>
+      <div class="opts cards" id="length">
+        <button type="button" data-v="Quick date (2-3 hours)">Quick date<small>2–3 hours</small></button>
+        <button type="button" data-v="Evening out (4-5 hours)" aria-pressed="true">Evening out<small>4–5 hours</small></button>
+        <button type="button" data-v="Full experience (6+ hours)">Full experience<small>6+ hours</small></button>
+        <button type="button" data-v="All-day adventure">All-day adventure<small>Full day</small></button>
+      </div>
+      <span class="field-label">Any dietary needs?</span>
+      <div class="opts" id="diet" data-multi="1">
+        <button type="button" data-v="Vegetarian">Vegetarian</button>
+        <button type="button" data-v="Vegan">Vegan</button>
+        <button type="button" data-v="Gluten-free">Gluten-free</button>
+        <button type="button" data-v="Dairy-free">Dairy-free</button>
+        <button type="button" data-v="Kosher">Kosher</button>
+        <button type="button" data-v="Halal">Halal</button>
+        <button type="button" data-v="Nut allergy">Nut allergy</button>
+        <button type="button" data-v="Seafood allergy">Seafood allergy</button>
+        <button type="button" data-v="No alcohol">No alcohol</button>
+      </div>
+    </div>
+
+    <div id="step4" class="hidden">
+      <h2 class="q">Add some personal touches</h2>
+      <p class="muted">Optional, but these make it extra special.</p>
+      <label class="field" for="occasion">Is there an occasion to celebrate?</label>
+      <select class="input" id="occasion">
+        <option value="">No occasion, just us</option>
+        <option>Anniversary</option>
+        <option>Birthday</option>
+        <option>Engagement</option>
+        <option>Just because</option>
+        <option>Promotion</option>
+        <option>Reunion</option>
+        <option>New home</option>
+        <option>Other</option>
+      </select>
+      <label class="field" for="notes">Anything I should know about your date?</label>
+      <textarea class="input" id="notes" placeholder="e.g. She loves Italian food and old movies. He doesn't like loud bars."></textarea>
+      <label class="field" for="avoid">Any places you'd like to avoid?</label>
+      <input class="input" id="avoid" placeholder="e.g. somewhere we went last month">
+      <label class="toggle"><input type="checkbox" id="wantStarters" checked><span>Include conversation starters</span></label>
+      <label class="toggle"><input type="checkbox" id="wantBackup" checked><span>Include weather alternatives and backup options</span></label>
+    </div>
+
+    <div id="step5" class="hidden">
+      <h2 class="q">Ready to plan your night out?</h2>
+      <p class="muted">Here's what I'm working with.</p>
+      <div class="review" id="review"></div>
+      <p class="tiny">Your plan will be ready in about 15 to 30 seconds.</p>
+    </div>
+
+    <p class="err hidden" id="quizErr"></p>
+    <div class="nav">
+      <button class="btn btn-ghost" id="backBtn">Back</button>
+      <button class="btn btn-primary" id="nextBtn">Continue</button>
+    </div>
+  </section>
+
+  <!-- LOADING -->
+  <section id="loading" class="card loading hidden">
+    <div class="spinner"></div>
+    <h2>Planning your night out</h2>
+    <p class="muted">This usually takes 15 to 30 seconds.</p>
+    <ul class="lsteps" id="lsteps">
+      <li>Checking the forecast</li>
+      <li>Finding spots that match your vibe</li>
+      <li>Fitting it to your budget</li>
+      <li>Timing the evening</li>
+      <li>Writing your conversation starters</li>
+    </ul>
+    <p class="tiny" id="didYouKnow" style="margin-top:18px"></p>
+  </section>
+
+  <!-- REPORT -->
+  <section id="report" class="hidden">
+    <div class="card rep-head">
+      <p class="eyebrow">Your Night Out</p>
+      <h1 id="repTitle">Our Night Out</h1>
+      <p class="tagline" id="repTag"></p>
+      <p class="muted" id="repSub"></p>
+      <div class="glance" id="glance"></div>
+    </div>
+
+    <div class="card hidden" id="wxCard">
+      <p class="eyebrow">Forecast</p>
+      <div class="wx" id="wx"></div>
+    </div>
+
+    <div class="card">
+      <p class="eyebrow">Why this plan works</p>
+      <p id="summary" style="margin:0"></p>
+    </div>
+
+    <div class="card">
+      <p class="eyebrow">Your evening</p>
+      <h2>Stop by stop</h2>
+      <ol class="tl" id="timeline"></ol>
+    </div>
+
+    <div class="card hidden" id="touchCard">
+      <p class="eyebrow">Make it special</p>
+      <h2>Little touches</h2>
+      <ul class="list" id="touches"></ul>
+    </div>
+
+    <div class="card hidden" id="startersCard">
+      <p class="eyebrow">Conversation starters</p>
+      <h2>Keep the talk flowing</h2>
+      <ol class="starters" id="starters"></ol>
+    </div>
+
+    <div class="card hidden" id="backupCard">
+      <p class="eyebrow">Plan B</p>
+      <h2>Backup plans</h2>
+      <div class="bk" id="backup"></div>
+    </div>
+
+    <div class="card home-tie">
+      <p class="eyebrow">Date night close to home</p>
+      <h2>Want nights like this around the corner?</h2>
+      <p class="muted">The right neighborhood puts great restaurants, music and evening walks a few minutes from your front door. I help Central Ohio buyers find homes near the things they love to do.</p>
+      <div class="links">
+        <a class="hot" id="matchLink" href="https://willgagnon.com/match" target="_blank" rel="noopener">🏡 Find my best-fit neighborhood</a>
+        <a id="searchLink2" href="#" target="_blank" rel="noopener">Browse homes for sale</a>
+      </div>
+    </div>
+
+    <div class="card contact">
+      <p class="eyebrow">Questions about moving?</p>
+      <h2>Let's talk, no pressure</h2>
+      <p class="muted">Thinking about a place closer to the restaurants and nightlife you love? Call, text or email me anytime.</p>
+      <div class="contact-actions">
+        <a class="btn btn-primary" id="callBtn" href="#">Call</a>
+        <a class="btn btn-light" id="textBtn" href="#">Text</a>
+        <a class="btn btn-light" id="emailBtn" href="#">Email</a>
+      </div>
+      <a class="more" id="searchLink" href="#" target="_blank" rel="noopener">Browse homes for sale in Central Ohio →</a>
+    </div>
+
+    <div class="actions no-print">
+      <button class="btn btn-ghost" id="saveBtn">Save PDF</button>
+      <button class="btn btn-ghost" id="shareBtn">Share</button>
+      <button class="btn btn-ghost" id="againBtn">New plan</button>
+    </div>
+    <p class="tiny" id="repNote" style="margin-top:14px"></p>
+    <div class="card disclaimer" style="margin-top:14px">
+      <b>About this plan:</b> Generated with the help of AI for planning and fun. It may contain mistakes or out-of-date details. Costs are rough estimates for two, before rides and tips. Hours, prices, menus, shows, accessibility and dietary options change, so confirm with each venue and reserve ahead where you can. Please drink responsibly and plan a safe ride home. Forecast data from Open-Meteo.
+    </div>
+  </section>
+
+  <footer>
+    <p id="brokerLine"></p>
+  </footer>
+</main>
+
+<script>
+/* ============================================================
+   EDIT THIS BLOCK to brand the app. Everything else reads from it.
+   ============================================================ */
+const CONFIG = {
+  agentName:  "Will Gagnon",
+  agentTitle: "REALTOR® · Red 1 Realty · Working Smarter For You",
+  phone:      "614-571-4697",
+  email:      "willgagnonrealtor@gmail.com",
+  brokerage:  "Red 1 Realty",
+  brokerLine: "Will Gagnon, REALTOR® · Red 1 Realty · Columbus, Ohio · Working Smarter For You · Equal Housing Opportunity",
+  searchUrl:  "https://williamgagnon.red1realty.com",
+  matchUrl:   "https://willgagnon.com/match",
+  // Planning service (Cloudflare Worker + Workers AI). The website uses its own domain; the app calls this URL.
+  apiUrl:     "https://willgagnon.com/api/nightout",
+  logoUrl:    "data:image/png;base64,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"
+};
+
+const $ = id => document.getElementById(id);
+const IS_FILE = location.protocol === "file:";
+const API = IS_FILE ? CONFIG.apiUrl : "/api/nightout";
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+/* ---------- Central Ohio date-night spots ----------
+   Well-known, long-standing places. Used as suggestions for the AI and for the offline plan.
+   k = kind (dinner, drinks, dessert, activity, show, stroll), v = vibes, c = rough cost for two [low, high],
+   i = indoor, day = daytime only (parks, gardens), m = months (1-12) when seasonal.
+   Costs are Claude's rough estimates; check before you go. */
+const SPOTS = [
+  // Dinner
+  { n: "The Pearl", ar: "Short North", k: "dinner", v: ["Foodie", "Urban"], c: [80, 140], i: true, d: "A lively tavern known for oysters and upscale comfort food in the middle of the Short North." },
+  { n: "Lindey's", ar: "German Village", k: "dinner", v: ["Intimate", "Foodie"], c: [90, 160], i: true, d: "A German Village classic with white-tablecloth charm and a cozy patio on brick streets." },
+  { n: "The Refectory Restaurant", ar: "Northwest Columbus", k: "dinner", v: ["Intimate", "Foodie", "Culture"], c: [160, 280], i: true, d: "Long-running French fine dining in a historic building; a top pick for anniversaries." },
+  { n: "Barcelona Restaurant", ar: "German Village", k: "dinner", v: ["Foodie", "Intimate"], c: [80, 140], i: true, d: "Spanish small plates, paella and a romantic courtyard patio." },
+  { n: "Basi Italia", ar: "Victorian Village", k: "dinner", v: ["Intimate", "Foodie"], c: [80, 130], i: true, d: "A tiny, charming Italian spot tucked on a side street with a twinkly patio." },
+  { n: "Marcella's", ar: "Short North", k: "dinner", v: ["Foodie", "Urban"], c: [60, 110], i: true, d: "Buzzy Italian with shareable plates and a good wine list." },
+  { n: "The Top Steak House", ar: "Bexley", k: "dinner", v: ["Intimate", "Music"], c: [110, 190], i: true, d: "A retro steakhouse open since the 1950s, with a piano bar and old-school charm." },
+  { n: "Northstar Cafe", ar: "Short North", k: "dinner", v: ["Foodie", "Urban"], c: [35, 60], i: true, d: "Casual, fresh and reliable; great for a first date or a lower-key night." },
+  { n: "North Market", ar: "Downtown Columbus", k: "dinner", v: ["Foodie", "Urban"], c: [30, 60], i: true, d: "A historic food hall where you can each pick something different and share." },
+  { n: "Schmidt's Sausage Haus", ar: "German Village", k: "dinner", v: ["Foodie", "Culture"], c: [45, 80], i: true, d: "A German Village institution with hearty food and famous cream puffs." },
+  // Drinks
+  { n: "Brothers Drake Meadery", ar: "Near North Side", k: "drinks", v: ["Music", "Urban", "Artsy"], c: [25, 50], i: true, d: "Honey wine, a relaxed bar and frequent live music." },
+  { n: "Land-Grant Brewing", ar: "Franklinton", k: "drinks", v: ["Urban", "Active"], c: [20, 45], i: true, d: "A big, friendly taproom with a beer garden and lawn games." },
+  { n: "Wolf's Ridge Brewing", ar: "Downtown Columbus", k: "drinks", v: ["Foodie", "Urban"], c: [25, 55], i: true, d: "A downtown brewery and restaurant that's easy to pair with a show." },
+  // Dessert
+  { n: "Jeni's Splendid Ice Creams", ar: "Short North", k: "dessert", v: ["Foodie", "Urban"], c: [12, 22], i: true, d: "Columbus-born ice cream with free tastes before you choose." },
+  { n: "Pistacia Vera", ar: "German Village", k: "dessert", v: ["Foodie", "Intimate"], c: [12, 30], i: true, d: "A pretty French-style pastry shop known for macarons." },
+  { n: "Graeter's Ice Cream", ar: "several Central Ohio locations", k: "dessert", v: ["Foodie"], c: [10, 20], i: true, d: "Classic Ohio ice cream, a sweet way to end the night." },
+  // Shows
+  { n: "Ohio Theatre", ar: "Downtown Columbus", k: "show", v: ["Culture", "Music", "Artsy"], c: [60, 200], i: true, d: "A restored 1920s movie palace hosting Broadway tours, the symphony and ballet." },
+  { n: "Lincoln Theatre", ar: "King-Lincoln District", k: "show", v: ["Music", "Culture"], c: [40, 120], i: true, d: "A historic jazz-era theater with concerts and performances." },
+  { n: "Natalie's Grandview", ar: "Grandview", k: "show", v: ["Music", "Foodie", "Intimate"], c: [50, 120], i: true, d: "An intimate music hall with dinner, drinks and live shows most nights." },
+  { n: "Newport Music Hall", ar: "Campus area", k: "show", v: ["Music", "Urban"], c: [50, 120], i: true, d: "A legendary rock club for catching touring bands up close." },
+  { n: "Short North Stage", ar: "Short North", k: "show", v: ["Culture", "Artsy", "Music"], c: [60, 120], i: true, d: "Musicals and plays in the restored Garden Theater." },
+  { n: "Columbus Funny Bone", ar: "Easton", k: "show", v: ["Urban"], c: [40, 100], i: true, d: "Stand-up comedy with drinks and food at your table." },
+  { n: "Gateway Film Center", ar: "Campus area", k: "show", v: ["Artsy", "Culture"], c: [25, 50], i: true, d: "An indie and classic movie house with a bar." },
+  { n: "Studio 35 Cinema & Drafthouse", ar: "Clintonville", k: "show", v: ["Artsy", "Urban"], c: [20, 45], i: true, d: "A neighborhood cinema where you can grab a beer and pizza with your movie." },
+  { n: "Columbus Clippers game at Huntington Park", ar: "Arena District", k: "show", v: ["Active", "Urban"], c: [30, 80], i: false, d: "Minor league baseball, ballpark food and fireworks nights.", m: [4, 5, 6, 7, 8, 9] },
+  // Activities
+  { n: "Columbus Museum of Art", ar: "Downtown Columbus", k: "activity", v: ["Artsy", "Culture"], c: [0, 40], i: true, d: "Galleries, a sculpture garden and an easy-going café." },
+  { n: "Wexner Center for the Arts", ar: "Ohio State campus", k: "activity", v: ["Artsy", "Culture"], c: [0, 30], i: true, d: "Contemporary art, films and performances on campus." },
+  { n: "Franklin Park Conservatory and Botanical Gardens", ar: "Near East Side", k: "activity", v: ["Nature", "Artsy", "Intimate"], c: [30, 60], i: true, d: "Glass art, indoor biomes and gardens; lovely in any weather." },
+  { n: "Pins Mechanical Co.", ar: "Downtown Columbus", k: "activity", v: ["Active", "Urban"], c: [30, 70], i: true, d: "Duckpin bowling, pinball and patio games with a bar." },
+  { n: "16-Bit Bar+Arcade", ar: "Short North", k: "activity", v: ["Active", "Urban"], c: [20, 50], i: true, d: "Free-play retro arcade games and themed cocktails." },
+  { n: "The Book Loft", ar: "German Village", k: "activity", v: ["Artsy", "Intimate", "Culture"], c: [0, 40], i: true, d: "A maze of 30-plus rooms of books; pick one for each other." },
+  { n: "Short North Gallery Hop", ar: "Short North", k: "activity", v: ["Artsy", "Urban"], c: [0, 30], i: false, d: "First Saturday of the month, galleries and shops open late along High Street." },
+  { n: "Columbus Zoo Wildlights", ar: "Powell", k: "activity", v: ["Nature", "Intimate"], c: [40, 80], i: false, d: "Millions of holiday lights at the zoo after dark.", m: [11, 12, 1] },
+  // Strolls (free)
+  { n: "Scioto Mile and Bicentennial Park", ar: "Downtown Columbus", k: "stroll", v: ["Nature", "Urban", "Intimate"], c: [0, 0], i: false, d: "A riverfront walk with skyline views and fountains that glow at night." },
+  { n: "Schiller Park", ar: "German Village", k: "stroll", v: ["Nature", "Intimate", "Culture"], c: [0, 0], i: false, d: "A leafy park with summer outdoor theater and brick-street walks nearby." },
+  { n: "Topiary Park", ar: "Downtown Columbus", k: "stroll", v: ["Artsy", "Nature"], c: [0, 0], i: false, d: "A famous painting re-created in shaped hedges; quirky and quiet.", day: true },
+  { n: "Park of Roses in Whetstone Park", ar: "Clintonville", k: "stroll", v: ["Nature", "Intimate"], c: [0, 0], i: false, d: "Thousands of rose bushes, best in early summer.", day: true, m: [5, 6, 7, 8, 9] },
+  { n: "Inniswood Metro Gardens", ar: "Westerville", k: "stroll", v: ["Nature", "Intimate"], c: [0, 0], i: false, d: "Peaceful gardens and woodland paths.", day: true },
+  { n: "Highbanks Metro Park", ar: "Lewis Center", k: "stroll", v: ["Nature", "Active"], c: [0, 0], i: false, d: "Wooded trails and a river overlook; great for an active afternoon.", day: true },
+];
+
+const DID_YOU_KNOW = [
+  "Couples who keep having date nights tend to report feeling closer. Put the next one on the calendar tonight.",
+  "Trying something new together, like a class or a show you'd never pick, can make a date more memorable.",
+  "Reserving ahead on Friday and Saturday nights saves a lot of waiting around.",
+  "Columbus neighborhoods like German Village, the Short North and Grandview pack dinner, drinks and a walk into a few blocks.",
+];
+
+/* ---------- State ---------- */
+let step = 1, lastData = null, stepTimer = null;
+
+/* ---------- Branding ---------- */
+function applyBranding() {
+  $("agentName").textContent = CONFIG.agentName;
+  $("agentTitle").textContent = CONFIG.agentTitle;
+  $("brokerLine").textContent = CONFIG.brokerLine;
+  if (CONFIG.logoUrl && CONFIG.logoUrl.indexOf("__") !== 0) {
+    $("logo").classList.add("has-img");
+    $("logo").innerHTML = '<img src="' + CONFIG.logoUrl + '" alt="' + esc(CONFIG.brokerage) + ' logo">';
+  }
+  const digits = CONFIG.phone.replace(/[^\d+]/g, "");
+  $("hdrCall").href = $("callBtn").href = "tel:" + digits;
+  $("hdrCall").textContent = "Call " + CONFIG.agentName.split(" ")[0];
+  $("searchLink").href = $("searchLink2").href = CONFIG.searchUrl;
+  $("matchLink").href = CONFIG.matchUrl;
+}
+
+function show(id) {
+  ["landing", "quiz", "loading", "report"].forEach(s => $(s).classList.toggle("hidden", s !== id));
+  window.scrollTo(0, 0);
+}
+
+/* ---------- Option groups ---------- */
+function wireOpts(id) {
+  const g = $(id), multi = g.dataset.multi === "1";
+  g.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (multi) b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true");
+    else [...g.querySelectorAll("button")].forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    g.dispatchEvent(new Event("change"));
+  });
+}
+const vals = id => [...$(id).querySelectorAll('button[aria-pressed="true"]')].map(b => b.dataset.v);
+const val = id => vals(id)[0] || "";
+
+/* ---------- Dates ---------- */
+const pad = n => String(n).padStart(2, "0");
+const iso = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+function chosenDate() {
+  const v = val("day"), d = new Date();
+  d.setHours(12, 0, 0, 0);
+  if (v === "fri") d.setDate(d.getDate() + ((5 - d.getDay() + 7) % 7));
+  else if (v === "sat") d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7));
+  else if (v === "pick") {
+    const p = $("pickDate").value;
+    if (!p) return null;
+    const [y, m, dd] = p.split("-").map(Number);
+    return new Date(y, m - 1, dd, 12);
+  }
+  return d;
+}
+const niceDate = d => d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+
+/* ---------- Budget ---------- */
+const budgetVal = () => +$("budget").value;
+const budgetLabel = v => v >= 500 ? "$500+" : "$" + v;
+const budgetTier = v => v < 100 ? "Budget-friendly" : v < 250 ? "Mid-range" : v < 400 ? "Splurge" : "All out";
+function updateBudget() {
+  const v = budgetVal();
+  $("budOut").textContent = budgetLabel(v);
+  $("budTier").textContent = budgetTier(v);
+}
+
+/* ---------- Quiz ---------- */
+function goStep(n) {
+  step = n;
+  [1, 2, 3, 4, 5].forEach(i => {
+    $("step" + i).classList.toggle("hidden", i !== n);
+    $("st" + i).classList.toggle("on", i <= n);
+  });
+  if (n === 5) renderReview();
+  $("nextBtn").textContent = n === 5 ? "Create my date plan" : "Continue";
+  $("quizErr").classList.add("hidden");
+  window.scrollTo(0, 0);
+}
+function quizError(msg) { $("quizErr").textContent = msg; $("quizErr").classList.remove("hidden"); }
+
+const START = { "Evening": "6:00 PM", "Afternoon": "1:00 PM", "All day": "11:00 AM" };
+function collect() {
+  const d = chosenDate();
+  const tod = val("tod");
+  return {
+    purpose: val("purpose"),
+    location: $("loc").value.trim(),
+    date: d ? iso(d) : "", dateLabel: d ? niceDate(d) : "",
+    timeOfDay: tod, startTime: START[tod] || "6:00 PM",
+    vibes: vals("vibes"), vibeText: $("vibeText").value.trim(), interests: $("interests").value.trim(),
+    budget: budgetVal(), budgetLabel: budgetLabel(budgetVal()), length: val("length"),
+    diet: vals("diet"), occasion: $("occasion").value, notes: $("notes").value.trim(), avoid: $("avoid").value.trim(),
+    starters: $("wantStarters").checked, backup: $("wantBackup").checked,
+  };
+}
+
+function renderReview() {
+  const i = collect();
+  const row = (ico, text, s) => '<div><i>' + ico + "</i><b>" + esc(text) + '</b><a data-go="' + s + '">Edit</a></div>';
+  $("review").innerHTML =
+    row("📍", i.location + (i.dateLabel ? " · " + i.dateLabel : ""), 1) +
+    row("💑", i.purpose + (i.occasion ? " · " + i.occasion : ""), 1) +
+    row("💰", "Budget: " + i.budgetLabel + " (" + budgetTier(i.budget).toLowerCase() + ")", 3) +
+    row("⏱️", i.length.replace(/\s*\(.*\)/, "") + " · " + i.timeOfDay.toLowerCase(), 3) +
+    row("✨", "Vibe: " + ([...i.vibes, i.vibeText].filter(Boolean).join(" + ") || "Surprise me"), 2);
+}
+
+function isCentralOhio(loc) {
+  const t = loc.toLowerCase();
+  if (/\b43\d{3}\b/.test(t)) return true;
+  return /columbus|dublin|hilliard|worthington|westerville|upper arlington|grandview|bexley|gahanna|new albany|powell|lewis center|delaware|grove city|pickerington|reynoldsburg|canal winchester|clintonville|german village|short north|sunbury|galena|plain city|marysville|groveport|whitehall|obetz|pataskala|blacklick|galloway|franklinton|easton|central ohio/.test(t);
+}
+
+/* ---------- Offline plan (used if the AI service can't be reached) ---------- */
+function addMinutes(t, mins) {
+  const m = /(\d+):(\d+)\s*(AM|PM)/i.exec(t); if (!m) return t;
+  let h = (+m[1] % 12) + (/pm/i.test(m[3]) ? 12 : 0), mm = +m[2] + mins;
+  h += Math.floor(mm / 60); mm = ((mm % 60) + 60) % 60;
+  h = ((h % 24) + 24) % 24;
+  const ap = h >= 12 ? "PM" : "AM", h12 = ((h + 11) % 12) + 1;
+  return h12 + ":" + pad(mm) + " " + ap;
+}
+const durText = mins => mins >= 60 ? (mins / 60) + (mins === 60 ? " hr" : " hrs") : mins + " min";
+
+function localPlan(input) {
+  const central = isCentralOhio(input.location);
+  const max = input.budget >= 500 ? 9999 : input.budget;
+  const month = input.date ? +input.date.slice(5, 7) : new Date().getMonth() + 1;
+  const vibes = input.vibes.length ? input.vibes : ["Foodie", "Intimate"];
+  const evening = input.timeOfDay === "Evening";
+  const len = input.length || "";
+  const nStops = /^Quick/.test(len) ? 2 : /^Evening/.test(len) ? 3 : /^Full/.test(len) ? 4 : 5;
+  const noAlcohol = input.diet.includes("No alcohol");
+  const avoid = input.avoid.toLowerCase();
+  const where = input.location || "your area";
+  const order = { 2: ["dinner", "activity"], 3: ["dinner", "activity", "after"], 4: ["stroll", "dinner", "activity", "after"], 5: ["activity", "stroll", "dinner", "show", "after"] }[nStops];
+  const picks = [];
+  let spent = 0;
+
+  if (central) {
+    const used = new Set();
+    const ok = s => !used.has(s.n) && (!s.m || s.m.includes(month)) && !(evening && s.day) && !(avoid && avoid.includes(s.n.toLowerCase().split(" ")[0]));
+    const score = s => s.v.filter(v => vibes.includes(v)).length * 3 + (input.occasion && s.v.includes("Intimate") ? 1 : 0) + Math.random() * 1.5;
+    const pick = (kinds, share) => {
+      const cap = Math.max(0, max * share);
+      const pool = SPOTS.filter(s => kinds.includes(s.k) && ok(s)).sort((a, b) => score(b) - score(a));
+      const s = pool.find(x => x.c[0] <= cap && spent + x.c[0] <= max) || pool.find(x => x.c[0] === 0);
+      if (s) { used.add(s.n); spent += s.c[0]; }
+      return s;
+    };
+    order.forEach(slot => {
+      let s;
+      if (slot === "dinner") s = pick(["dinner"], 0.55);
+      else if (slot === "activity") s = pick(vibes.includes("Music") || vibes.includes("Culture") ? ["show", "activity"] : ["activity", "show"], 0.5);
+      else if (slot === "show") s = pick(["show"], 0.45);
+      else if (slot === "stroll") s = pick(["stroll"], 0);
+      else s = pick(noAlcohol ? ["dessert"] : ["drinks", "dessert"], 0.25);
+      if (s) picks.push(s);
+    });
+  } else {
+    const GEN = {
+      dinner: { n: "A well-reviewed local restaurant", k: "dinner", c: [Math.min(60, max * 0.3), Math.min(120, max * 0.55)], i: true, d: "Pick a spot with a cozy atmosphere and reserve a table." },
+      activity: { n: vibes.includes("Music") ? "A live music venue" : vibes.includes("Artsy") ? "A local art museum or gallery" : vibes.includes("Active") ? "Bowling, mini golf or an arcade bar" : "A local theater or comedy club", k: "activity", c: [20, Math.min(80, max * 0.4)], i: true, d: "Search what's on near you tonight." },
+      show: { n: "A movie or live show", k: "show", c: [25, 60], i: true, d: "Check showtimes and grab tickets ahead." },
+      stroll: { n: "A walk through your downtown or a scenic park", k: "stroll", c: [0, 0], i: false, d: "Free, relaxed and great for talking." },
+      after: { n: noAlcohol ? "A dessert or coffee spot" : "A cozy bar or dessert spot", k: noAlcohol ? "dessert" : "drinks", c: [15, 40], i: true, d: "End the night somewhere quiet enough to talk." },
+    };
+    order.forEach(slot => picks.push({ ...GEN[slot], ar: where, generic: true }));
+  }
+
+  const MINS = { dinner: 90, drinks: 60, dessert: 30, activity: 90, show: 120, stroll: 45 };
+  const schedule = [];
+  let t = input.startTime;
+  picks.forEach(s => {
+    const mins = MINS[s.k] || 60;
+    const tip = s.k === "dinner" ? (input.diet.length ? "Mention " + input.diet.join(", ").toLowerCase() + " when you reserve." : "Reserve ahead, especially on weekends.")
+      : s.k === "show" ? "Check showtimes and buy tickets before you go." : s.k === "stroll" ? "Bring a light jacket; evenings cool off fast." : "Check hours before you head over.";
+    schedule.push({ time: t, duration: durText(mins), name: s.n, place: s.generic ? "" : s.n, area: s.ar, kind: s.k, why: s.d, cost_low: Math.round(s.c[0]), cost_high: Math.round(s.c[1]), indoor: !!s.i, tip });
+    t = addMinutes(t, mins + 15);
+  });
+
+  const area = central && picks.find(p => p.k === "dinner") ? picks.find(p => p.k === "dinner").ar : where;
+  return {
+    title: input.occasion ? (/^[AEIOU]/i.test(input.occasion) ? "An " : "A ") + input.occasion + " to Remember" : central ? "A Night Out in " + area : "Our Night Out",
+    tagline: vibes.slice(0, 2).join(" and ") + " in " + (central ? area : where),
+    summary: "Here's a " + (len.split(" ")[0] || "relaxed").toLowerCase() + " plan built around a " + vibes.join(", ").toLowerCase() +
+      " vibe and your " + input.budgetLabel + " budget. Swap any stop to suit you, and reserve dinner ahead if you can.",
+    glance: { vibe: vibes.slice(0, 2).join(" & "), area: central ? area : where, transport: central ? "Rideshare or park once and walk" : "Drive or rideshare", perfect_for: input.purpose },
+    schedule,
+    touches: [input.occasion ? "Bring a small card for the " + input.occasion.toLowerCase() + " and give it at dinner." : "Put phones away at dinner and really catch up.",
+      "Ask for a quiet table or a patio seat when you reserve.", "Snap one photo together at your favorite stop."],
+    starters: ["What's the best trip you've ever taken, and what made it great?", "If we could master any skill together this year, what would you pick?", "What's a small thing that always makes your day better?"],
+    backup: [
+      { if: "If it rains", then: central ? "Swap any outdoor stop for the Franklin Park Conservatory or the Columbus Museum of Art." : "Swap the outdoor stop for a museum, movie or cozy café.", place: central ? "Franklin Park Conservatory" : "" },
+      { if: "If dinner has a long wait", then: central ? "Head to North Market, where you can each grab something fast and share." : "Grab drinks at the bar or try a nearby casual spot.", place: central ? "North Market" : "" },
+    ],
+  };
+}
+
+/* ---------- Submit ---------- */
+function startLoadingAnim() {
+  const lis = [...$("lsteps").children];
+  lis.forEach(li => li.className = "");
+  let i = 0;
+  lis[0].className = "on";
+  $("didYouKnow").textContent = "💡 " + DID_YOU_KNOW[Math.floor(Math.random() * DID_YOU_KNOW.length)];
+  clearInterval(stepTimer);
+  stepTimer = setInterval(() => {
+    if (i < lis.length - 1) { lis[i].className = "done"; i++; lis[i].className = "on"; }
+  }, 4500);
+}
+
+async function submit() {
+  const input = collect();
+  show("loading");
+  startLoadingAnim();
+  const body = { ...input };
+  if (isCentralOhio(input.location)) {
+    const month = input.date ? +input.date.slice(5, 7) : new Date().getMonth() + 1;
+    body.candidates = SPOTS.filter(s => (!s.m || s.m.includes(month)) && !(input.timeOfDay === "Evening" && s.day)).map(s =>
+      s.n + " | " + s.ar + " | " + s.k + " | " + s.v.join("/") + " | " + (s.c[1] ? "$" + s.c[0] + "-" + s.c[1] + " for two" : "free") + (s.i ? " | indoor" : " | outdoor"));
+  }
+  let plan = null, weather = null, source = "ai";
+  try {
+    const ctl = new AbortController();
+    const to = setTimeout(() => ctl.abort(), 75000);
+    const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal: ctl.signal });
+    clearTimeout(to);
+    const j = await r.json().catch(() => ({}));
+    weather = j.weather || null;
+    if (r.ok && j.plan && j.plan.schedule && j.plan.schedule.length) plan = j.plan;
+  } catch (e) {}
+  if (!plan) { plan = localPlan(input); source = "local"; }
+  clearInterval(stepTimer);
+  lastData = { input, plan, weather, source };
+  renderPlan(lastData);
+  show("report");
+}
+
+/* ---------- Report ---------- */
+const WX_ICON = t => /thunder/i.test(t) ? "⛈️" : /snow/i.test(t) ? "❄️" : /rain|shower|drizzle/i.test(t) ? "🌧️" : /fog/i.test(t) ? "🌫️" : /cloudy/i.test(t) ? (/partly/i.test(t) ? "⛅" : "☁️") : "☀️";
+const mapUrl = (q) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+const costText = (lo, hi) => !hi && !lo ? "Free" : lo === hi ? "~$" + hi : "$" + lo + "–$" + hi;
+const ICON = { dinner: "🍽️", drinks: "🍸", dessert: "🍨", activity: "★", show: "🎭", stroll: "🌙" };
+
+function renderPlan({ input, plan, weather, source }) {
+  const lo = plan.schedule.reduce((a, s) => a + (s.cost_low || 0), 0);
+  const hi = plan.schedule.reduce((a, s) => a + (s.cost_high || 0), 0);
+  const g = plan.glance || {};
+  $("repTitle").textContent = plan.title || "Our Night Out";
+  $("repTag").textContent = plan.tagline || "";
+  $("repTag").classList.toggle("hidden", !plan.tagline);
+  $("repSub").textContent = [input.dateLabel, input.location, input.occasion].filter(Boolean).join(" · ");
+  const cell = (k, v) => v ? "<div><small>" + k + "</small><b>" + esc(v) + "</b></div>" : "";
+  $("glance").innerHTML =
+    cell("Starts", plan.schedule[0].time || input.startTime) +
+    cell("Duration", (input.length || "").replace(/^[^(]*\(|\)$/g, "") || input.length) +
+    cell("Est. cost for two", costText(lo, hi)) +
+    cell("Vibe", g.vibe || input.vibes.slice(0, 2).join(" & ")) +
+    cell("Area", g.area) +
+    cell("Getting around", g.transport);
+
+  if (weather) {
+    $("wxCard").classList.remove("hidden");
+    $("wx").innerHTML = '<div class="big">' + WX_ICON(weather.text) + "</div><div><b>" + esc(weather.text) + ", " + weather.high + "° / " + weather.low + "°</b>" +
+      '<span class="muted">' + (weather.rain != null ? weather.rain + "% chance of rain · " : "") + esc(weather.place) + "</span></div>";
+  } else $("wxCard").classList.add("hidden");
+
+  $("summary").textContent = plan.summary || "";
+  $("timeline").innerHTML = plan.schedule.map(s => {
+    const q = (s.place || s.name) + " " + (s.area && !/several/i.test(s.area) ? s.area : input.location);
+    const free = !s.cost_low && !s.cost_high;
+    return "<li>" +
+      '<div class="dot ' + esc(s.kind) + '">' + (ICON[s.kind] || "★") + "</div>" +
+      '<div class="when">' + esc(s.time) + (s.duration ? " · " + esc(s.duration) : "") + "</div>" +
+      "<h3>" + esc(s.name) + "</h3>" +
+      (s.area ? '<div class="where">' + esc(s.area) + "</div>" : "") +
+      (s.why ? "<p>" + esc(s.why) + "</p>" : "") +
+      (s.tip ? '<div class="tip">💡 ' + esc(s.tip) + "</div>" : "") +
+      '<div class="meta"><span class="chip' + (free ? " free" : "") + '">' + esc(costText(s.cost_low, s.cost_high)) + "</span>" +
+      '<span class="chip">' + (s.indoor ? "Indoors" : "Outdoors") + "</span>" +
+      '<a href="' + mapUrl(q) + '" target="_blank" rel="noopener">Map & hours →</a></div>' +
+      "</li>";
+  }).join("");
+
+  const touches = plan.touches || [];
+  $("touchCard").classList.toggle("hidden", !touches.length);
+  $("touches").innerHTML = touches.map(t => "<li>" + esc(t) + "</li>").join("");
+
+  const st = input.starters ? (plan.starters || []) : [];
+  $("startersCard").classList.toggle("hidden", !st.length);
+  $("starters").innerHTML = st.map(q => "<li>" + esc(q) + "</li>").join("");
+
+  const bk = input.backup ? (plan.backup || []) : [];
+  $("backupCard").classList.toggle("hidden", !bk.length);
+  $("backup").innerHTML = bk.map(b => "<div><small>" + esc(b.if || "Plan B") + "</small><b>" + esc(b.then) + "</b>" +
+    (b.place ? '<a href="' + mapUrl(b.place + " " + input.location) + '" target="_blank" rel="noopener">Map & hours →</a>' : "") + "</div>").join("");
+
+  const digits = CONFIG.phone.replace(/[^\d+]/g, "");
+  const msg = "Hi " + CONFIG.agentName.split(" ")[0] + ", I used your Plan A Night Out tool for " + (input.location || "our area") +
+    " and I'd love to chat about neighborhoods close to this kind of fun.";
+  $("textBtn").href = "sms:" + digits + "?body=" + encodeURIComponent(msg);
+  $("emailBtn").href = "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent("Plan A Night Out") + "&body=" + encodeURIComponent(msg);
+  $("repNote").textContent = source === "local"
+    ? "This plan was built from my built-in ideas because the planning service wasn't reachable. Connect to the internet and make a new plan for a more detailed version."
+    : "";
+}
+
+function shareText() {
+  if (!lastData) return "";
+  const { input, plan } = lastData;
+  return (plan.title || "Our Night Out") + (input.dateLabel ? " · " + input.dateLabel : "") + "\n" +
+    plan.schedule.map(s => s.time + "  " + s.name).join("\n") +
+    "\nPlanned with " + CONFIG.agentName + "'s free Plan A Night Out tool: https://willgagnon.com/nightout";
+}
+
+/* ---------- Wire up ---------- */
+applyBranding();
+["purpose", "day", "tod", "vibes", "length", "diet"].forEach(wireOpts);
+$("pickDate").min = iso(new Date());
+$("day").addEventListener("change", () => {
+  $("pickDate").classList.toggle("hidden", val("day") !== "pick");
+  if (val("day") === "pick") $("pickDate").focus();
+});
+$("budget").addEventListener("input", updateBudget);
+updateBudget();
+$("sugg").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const word = b.textContent.replace(/^\+\s*/, "");
+  const cur = $("interests").value.trim();
+  if (!cur.toLowerCase().includes(word)) $("interests").value = cur ? cur + ", " + word : word;
+  b.remove();
+});
+$("review").addEventListener("click", e => { const a = e.target.closest("a[data-go]"); if (a) goStep(+a.dataset.go); });
+$("startBtn").onclick = () => { show("quiz"); goStep(1); };
+$("backBtn").onclick = () => { if (step === 1) show("landing"); else goStep(step - 1); };
+$("nextBtn").onclick = () => {
+  if (step === 1) {
+    if ($("loc").value.trim().length < 2) return quizError("Please enter your city or ZIP.");
+    if (!chosenDate()) return quizError("Please pick a date.");
+    goStep(2);
+  } else if (step === 2) {
+    if (!vals("vibes").length && !$("vibeText").value.trim()) return quizError("Pick at least one vibe, or describe it in your own words.");
+    goStep(3);
+  } else if (step < 5) goStep(step + 1);
+  else submit();
+};
+$("againBtn").onclick = () => { show("quiz"); goStep(1); };
+$("saveBtn").onclick = () => {
+  if (window.AndroidApp && AndroidApp.print) AndroidApp.print("Plan A Night Out");
+  else window.print();
+};
+$("shareBtn").onclick = async () => {
+  const t = shareText();
+  if (window.AndroidApp && AndroidApp.share) return AndroidApp.share(t);
+  if (navigator.share) { try { await navigator.share({ title: "Our Night Out", text: t }); } catch (e) {} return; }
+  try { await navigator.clipboard.writeText(t); $("shareBtn").textContent = "Copied!"; setTimeout(() => $("shareBtn").textContent = "Share", 1800); } catch (e) {}
+};
+</script>
+</body>
+</html>

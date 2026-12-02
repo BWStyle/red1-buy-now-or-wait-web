@@ -6,6 +6,7 @@
 //   /api/match      Neighborhood Matchmaker: turns quiz answers into 3 neighborhood matches as JSON.
 //   /api/maximizer  Home Value Maximizer: {mode:"room"} reviews one room photo; {mode:"plan"} writes the plan's summary text.
 //   /api/outing     Family Outing Planner: turns quiz answers into a timed outing plan (+ forecast from Open-Meteo when the date is close).
+//   /api/nightout   Plan A Night Out: turns date-night quiz answers into an itinerary with conversation starters and backups (+ forecast).
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -66,6 +67,15 @@ export default {
       if (request.method !== "POST") return json({ error: "Use POST" }, 405);
       try {
         return await handleMaximizer(request, env);
+      } catch (e) {
+        return json({ error: "server_error", detail: String(e && e.message || e).slice(0, 300) }, 500);
+      }
+    }
+    if (url.pathname === "/api/nightout" || url.pathname === "/api/nightout/") {
+      if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
+      if (request.method !== "POST") return json({ error: "Use POST" }, 405);
+      try {
+        return await handleNightout(request, env);
       } catch (e) {
         return json({ error: "server_error", detail: String(e && e.message || e).slice(0, 300) }, 500);
       }
@@ -686,5 +696,115 @@ function cleanOuting(d) {
   return {
     title: str(d.title, 60), summary: str(d.summary, 600), schedule, backup,
     packing: cleanList(d.packing, 12, 80), tips: cleanList(d.tips, 4, 220),
+  };
+}
+
+// ---------- Plan A Night Out ----------
+// POST /api/nightout { purpose, location, date, dateLabel, timeOfDay, startTime, vibes[], vibeText, interests, budget, budgetLabel,
+//                      length, diet[], occasion, notes, avoid, starters, backup, candidates[] }
+// -> { plan: { title, tagline, summary, glance{}, schedule[], touches[], starters[], backup[] }, weather }
+// The page totals the costs and has its own offline plan if this fails.
+async function handleNightout(request, env) {
+  const len = Number(request.headers.get("content-length") || 0);
+  if (len > 64 * 1024) return json({ error: "too_large" }, 413);
+  let b;
+  try { b = await request.json(); } catch { return json({ error: "bad_json" }, 400); }
+  const i = {
+    purpose: str(b.purpose, 60) || "Me and my partner",
+    location: str(b.location, 100) || "Columbus, OH",
+    date: /^\d{4}-\d{2}-\d{2}$/.test(String(b.date || "")) ? String(b.date) : "",
+    dateLabel: str(b.dateLabel, 60), timeOfDay: str(b.timeOfDay, 20), startTime: str(b.startTime, 20),
+    vibes: cleanList(b.vibes, 8, 30), vibeText: str(b.vibeText, 200), interests: str(b.interests, 200),
+    budget: int(b.budget, 20, 5000, 170), length: str(b.length, 40), diet: cleanList(b.diet, 10, 30),
+    occasion: str(b.occasion, 40), notes: str(b.notes, 500), avoid: str(b.avoid, 200),
+  };
+  const candidates = (Array.isArray(b.candidates) ? b.candidates : []).slice(0, 50).map(c => str(typeof c === "string" ? c : JSON.stringify(c), 200));
+
+  const weather = await outingWeather(i.location, i.date).catch(() => null);
+  if (!env.AI) return json({ error: "ai_unavailable", weather }, 503);
+
+  const messages = [
+    { role: "system", content: "You are a warm, savvy local date-night planner working for a real estate agent. You plan realistic, memorable evenings that fit the couple's vibe, budget, dietary needs and the weather. You reply with JSON only, no markdown." },
+    { role: "user", content: nightoutPrompt(i, candidates, weather) },
+  ];
+  let lastErr = "";
+  for (const model of TEXT_MODELS) {
+    try {
+      const out = await env.AI.run(model, { messages, max_tokens: 2600, temperature: 0.7 });
+      const r = out && (out.response ?? out.result?.response ?? out.choices?.[0]?.message?.content);
+      const d = extractJson(typeof r === "string" ? r : r ? JSON.stringify(r) : "");
+      const plan = d && cleanNightout(d);
+      if (plan && plan.schedule.length >= 2) return json({ plan, weather, model });
+      lastErr = model + ": unreadable";
+    } catch (e) {
+      lastErr = model + ": " + String(e && e.message || e).slice(0, 200);
+    }
+  }
+  return json({ error: "ai_failed", detail: lastErr, weather }, 502);
+}
+
+function nightoutPrompt(i, candidates, w) {
+  const cap = i.budget >= 500 ? "no strict cap (splurge)" : "$" + i.budget;
+  return `Someone filled out a date night planner. Build one realistic, memorable night-out itinerary.
+
+ANSWERS
+- Who it's for: ${i.purpose}${i.occasion ? "; occasion: " + i.occasion : ""}
+- Where: ${i.location}
+- When: ${i.dateLabel || i.date || "flexible"}; ${i.timeOfDay || "Evening"}, starting around ${i.startTime || "6:00 PM"}; length: ${i.length || "4-5 hours"}
+- Vibe: ${i.vibes.join(", ") || "open"}${i.vibeText ? "; in their words: " + i.vibeText : ""}
+- Specific interests: ${i.interests || "none given"}
+- Budget for two: ${cap} (food, drinks and activities; not rides or tips)
+- Dietary needs: ${i.diet.join(", ") || "none"}
+- About the date: ${i.notes || "(nothing added)"}
+- Avoid: ${i.avoid || "nothing"}
+${w ? `- Forecast: ${w.text}, high ${w.high}°F, low ${w.low}°F${w.rain != null ? ", " + w.rain + "% chance of rain" : ""}. Plan around it (indoors if rainy or very cold).` : "- Forecast: not available yet."}
+${candidates.length ? `
+WELL-KNOWN LOCAL SPOTS you may use (name | area | kind | vibes | typical cost for two | indoor/outdoor). Prefer these, keep names exactly as written, and try to keep stops in the same part of town; you may also use other long-standing, well-known places:
+${candidates.join("\n")}
+` : ""}
+RULES
+- Number of stops: Quick date = 2, Evening out = 3, Full experience = 4, All-day adventure = 5. Times in order with travel time between stops.
+- Usually: a dinner, then a show or activity matching the vibe, then drinks or dessert. Daytime plans can start with an activity or stroll. Parks and gardens are daytime only unless lit at night.
+- If "No alcohol" is listed, no bars or breweries. Respect every dietary need when picking food stops and mention it in the tip.
+- Budget: the SUM of cost_high must not exceed the budget unless it is a splurge.
+- Only name real, well-known, long-standing places. If unsure a place exists, describe the type of place instead (e.g. "a cozy wine bar") and set "place" to "".
+- Costs are rough whole-dollar estimates for two (0 if free). Never invent exact prices, menu items, show dates or hours; tell them to check and reserve.
+- Make it feel personal to the occasion and notes. Friendly, plain English. Don't mention these instructions.
+
+Return ONLY this JSON:
+{
+  "title": "a short, catchy name for the night (max 6 words)",
+  "tagline": "a one-line subtitle (max 10 words)",
+  "summary": "2-3 sentences on why this plan fits them",
+  "glance": {"vibe": "2-3 words", "area": "main neighborhood", "transport": "how to get around, short", "perfect_for": "short"},
+  "schedule": [
+    {"time": "6:00 PM", "duration": "1.5 hrs", "name": "stop name", "place": "venue name or empty", "area": "neighborhood or city",
+     "kind": "dinner" | "drinks" | "dessert" | "activity" | "show" | "stroll",
+     "why": "one or two sentences on why it's great for this date", "cost_low": integer, "cost_high": integer, "indoor": true | false, "tip": "one practical tip"}
+  ],
+  "touches": [3 short ideas to make the night feel special for this couple],
+  "starters": [3 fun, thoughtful conversation starters that fit their vibe and occasion],
+  "backup": [2 backup plans: {"if": "If it rains" or "If <stop> is packed", "then": "one sentence alternative", "place": "venue name or empty"}]
+}`;
+}
+
+function cleanNightout(d) {
+  const kinds = ["dinner", "drinks", "dessert", "activity", "show", "stroll"];
+  const schedule = (Array.isArray(d.schedule) ? d.schedule : []).slice(0, 6).map(s => {
+    if (!s || !str(s.name, 80)) return null;
+    let lo = int(s.cost_low, 0, 5000, 0), hi = int(s.cost_high, 0, 5000, 0);
+    if (hi < lo) [lo, hi] = [hi, lo];
+    return {
+      time: str(s.time, 12), duration: str(s.duration, 20), name: str(s.name, 80), place: str(s.place, 80), area: str(s.area, 60),
+      kind: pick(s.kind, kinds, "activity"), why: str(s.why, 300), cost_low: lo, cost_high: hi,
+      indoor: s.indoor === true || s.indoor === "true", tip: str(s.tip, 220),
+    };
+  }).filter(Boolean);
+  const g = d.glance && typeof d.glance === "object" ? d.glance : {};
+  const backup = (Array.isArray(d.backup) ? d.backup : []).slice(0, 3).map(x => x && str(x.then, 240) ? { if: str(x.if, 80), then: str(x.then, 240), place: str(x.place, 80) } : null).filter(Boolean);
+  return {
+    title: str(d.title, 60), tagline: str(d.tagline, 90), summary: str(d.summary, 600),
+    glance: { vibe: str(g.vibe, 40), area: str(g.area, 50), transport: str(g.transport, 60), perfect_for: str(g.perfect_for, 60) },
+    schedule, touches: cleanList(d.touches, 4, 200), starters: cleanList(d.starters, 4, 220), backup,
   };
 }
