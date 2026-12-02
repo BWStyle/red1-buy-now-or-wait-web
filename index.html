@@ -25,14 +25,17 @@
     background: var(--bg); color: var(--black); line-height: 1.45; -webkit-font-smoothing: antialiased;
   }
   header.brand {
-    background: var(--black); color: var(--white);
-    padding: calc(22px + env(safe-area-inset-top)) 16px 20px;
-    display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; border-bottom: 4px solid var(--red);
+    background: var(--white); color: var(--black);
+    padding: calc(16px + env(safe-area-inset-top)) 16px 16px;
+    display: flex; align-items: center; justify-content: center; gap: 16px; border-bottom: 4px solid var(--red);
   }
-  header.brand img { display: block; width: 84px; height: 84px; }
-  .agent b { display: block; font-size: 26px; line-height: 1.15; letter-spacing: .3px; }
-  .agent span { display: block; color: #CFCFCF; font-size: 15px; margin-top: 3px; }
-  @media (min-width: 640px) { header.brand img { width: 100px; height: 100px; } .agent b { font-size: 32px; } .agent span { font-size: 17px; } }
+  header.brand img { display: block; height: 50px; width: auto; }
+  .agent { border-left: 2px solid var(--line); padding-left: 16px; }
+  .agent b { display: block; font-size: 20px; line-height: 1.15; }
+  .agent span { display: block; color: var(--gray); font-size: 13px; margin-top: 2px; }
+  .agent i { font-style: normal; display: none; }
+  @media (max-width: 359px) { header.brand { flex-direction: column; gap: 8px; text-align: center; } .agent { border-left: 0; padding-left: 0; } }
+  @media (min-width: 640px) { header.brand { gap: 24px; padding-top: calc(20px + env(safe-area-inset-top)); padding-bottom: 20px; } header.brand img { height: 76px; } .agent { padding-left: 24px; } .agent b { font-size: 28px; } .agent span { font-size: 16px; } .agent i { display: inline; } .agent br.m { display: none; } }
   .hero { background: var(--black); color: var(--white); padding: 26px 16px 34px; text-align: center; }
   .hero-inner { max-width: 760px; margin: 0 auto; }
   .eyebrow { color: #FF6B6B; font-weight: 800; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; margin: 0 0 8px; }
@@ -87,8 +90,8 @@
 </head>
 <body>
 <header class="brand">
-  <img src="/red1-logo.png" alt="Red 1 Realty">
-  <div class="agent"><b>Will Gagnon</b><span>REALTOR® · Red 1 Realty</span></div>
+  <img src="/red-one-realty-logo.png" alt="Red One Realty" width="934" height="251">
+  <div class="agent"><b>Will Gagnon</b><span>REALTOR®<i> · </i><br class="m">Red 1 Realty</span></div>
 </header>
 
 <section class="hero">
